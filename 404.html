@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Olga Gutiérrez</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1f2a33; background:#fbf8f4; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:60px 20px; }
+  a { color:#b5562b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Esta página ya no existe</h1>
+  <p>La web se ha renovado y algunas direcciones antiguas han cambiado. Te llevo a la sección más parecida en unos segundos.</p>
+  <p><a id="destino" href="/">Ir a la portada</a></p>
+</main>
+<script>
+  const base = location.hostname.endsWith("github.io") ? "/olgagutierrez.es/" : "/";
+  const ruta = location.pathname.toLowerCase();
+  let destino = base;
+  if (/blog|conecta-industria|bullying|socialweekend|ciberacoso|poscast|podcast|radio/.test(ruta)) destino = base + "#noticias";
+  else if (/herramientas/.test(ruta)) destino = base + "herramientas-ia/";
+  else if (/contacto/.test(ruta)) destino = base + "#contacto";
+  document.getElementById("destino").href = destino;
+  setTimeout(() => location.replace(destino), 3000);
+</script>
+</body>
+</html>
