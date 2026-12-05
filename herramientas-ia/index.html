@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas de IA para pymes · Olga Gutiérrez</title>
+<meta name="description" content="Tabla de herramientas de inteligencia artificial para pymes con su coste y su cumplimiento del RGPD, elaborada por Olga Gutiérrez González.">
+<style>
+  :root { --tinta:#1f2a33; --suave:#5b6770; --acento:#b5562b; --fondo:#fbf8f4; --linea:#e6dfd6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--tinta); background:var(--fondo); line-height:1.5; }
+  header, main, footer { max-width:1200px; margin:0 auto; padding:0 20px; }
+  header { padding-top:32px; }
+  h1 { margin:0 0 6px; font-size:1.8rem; }
+  a { color:var(--acento); }
+  .autoria { color:var(--suave); margin:0 0 16px; }
+  .filtros { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .filtros input, .filtros select { padding:9px 10px; border:1px solid var(--linea); border-radius:8px; font-size:1rem; background:#fff; }
+  .filtros input { flex:1 1 260px; }
+  #estado { color:var(--suave); margin:8px 0; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:10px; border-bottom:1px solid var(--linea); }
+  th { background:#f1ebe3; position:sticky; top:0; }
+  td.nombre { font-weight:600; min-width:150px; }
+  td.nombre small { display:block; font-weight:400; color:var(--suave); }
+  details summary { cursor:pointer; color:var(--acento); }
+  details p { margin:6px 0; }
+  .envoltura { overflow-x:auto; border:1px solid var(--linea); border-radius:10px; }
+  footer { padding:24px 20px 40px; color:var(--suave); font-size:.92rem; }
+</style>
+</head>
+<body>
+<header>
+  <p><a href="../">← Volver a la web</a></p>
+  <h1>Herramientas de IA para pymes</h1>
+  <p class="autoria">Tabla elaborada y revisada por Olga Gutiérrez González. Incluye para qué sirve cada herramienta, su coste aproximado y si cumple el Reglamento General de Protección de Datos (RGPD).</p>
+</header>
+
+<main>
+  <div class="filtros">
+    <input id="buscar" type="search" placeholder="Buscar herramienta, uso o categoría…" aria-label="Buscar">
+    <select id="categoria" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+    <select id="personales" aria-label="Datos personales"><option value="">¿Datos personales? (todas)</option></select>
+  </div>
+  <p id="estado">Cargando la tabla…</p>
+  <div class="envoltura">
+    <table>
+      <thead>
+        <tr><th>Herramienta</th><th>Para qué sirve</th><th>Coste aproximado</th><th>RGPD</th><th>¿Datos personales?</th><th>¿Datos sensibles?</th><th>Más</th></tr>
+      </thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <p>Los datos se cargan directamente desde la hoja de cálculo de Google donde se mantiene la tabla, por lo que siempre muestran la última versión. Al abrir esta página, tu navegador se conecta a Google para descargarla. Los precios y condiciones cambian a menudo: compruébalos en la web oficial de cada herramienta antes de contratar.</p>
+  <p>Contacto: <a href="mailto:yo@olgagutierrez.es">yo@olgagutierrez.es</a></p>
+</footer>
+
+<script>
+const HOJA = "1IHN5fNRwlea2BKDF6q0uBhRMsBMAp1rvcMx0oZ0xgMM";
+const PESTANA = "Tabla IAs Actualizada";
+const URL_CSV = "https://docs.google.com/spreadsheets/d/" + HOJA + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(PESTANA);
+
+function parsearCSV(texto) {
+  const filas = []; let fila = []; let campo = ""; let comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else comillas = false; }
+      else campo += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ",") { fila.push(campo); campo = ""; }
+    else if (c === "\n") { fila.push(campo); filas.push(fila); fila = []; campo = ""; }
+    else if (c !== "\r") campo += c;
+  }
+  if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
+  return filas;
+}
+
+function columna(cabecera, inicio) {
+  return cabecera.findIndex(h => h.trim().toLowerCase().startsWith(inicio.toLowerCase()));
+}
+
+function celda(texto) { const td = document.createElement("td"); td.textContent = texto || ""; return td; }
+
+let datos = [];
+
+function pintar() {
+  const q = document.getElementById("buscar").value.trim().toLowerCase();
+  const cat = document.getElementById("categoria").value;
+  const per = document.getElementById("personales").value;
+  const cuerpo = document.getElementById("filas");
+  cuerpo.replaceChildren();
+  const visibles = datos.filter(d =>
+    (!cat || d.categoria === cat) &&
+    (!per || d.personales === per) &&
+    (!q || [d.nombre, d.categoria, d.tipo, d.funcion, d.notas].join(" ").toLowerCase().includes(q)));
+  for (const d of visibles) {
+    const tr = document.createElement("tr");
+    const tdN = document.createElement("td"); tdN.className = "nombre";
+    if (/^https?:\/\//.test(d.url)) { const a = document.createElement("a"); a.href = d.url; a.rel = "noopener"; a.textContent = d.nombre; tdN.append(a); }
+    else tdN.textContent = d.nombre;
+    const sm = document.createElement("small"); sm.textContent = d.categoria; tdN.append(sm);
+    tr.append(tdN, celda(d.funcion || d.tipo), celda(d.coste), celda(d.rgpd), celda(d.personales), celda(d.sensibles));
+    const tdM = document.createElement("td");
+    const det = document.createElement("details"); const s = document.createElement("summary"); s.textContent = "Detalles"; det.append(s);
+    for (const [et, val] of [["Lo que la hace sobresalir", d.sobresale], ["Condiciones para datos personales", d.condiciones], ["Nivel necesario", d.nivel], ["¿En qué ayuda a la pyme?", d.ayuda], ["Notas", d.notas], ["Última revisión", d.revision]]) {
+      if (!val) continue;
+      const p = document.createElement("p"); const b = document.createElement("strong"); b.textContent = et + ": "; p.append(b, document.createTextNode(val)); det.append(p);
+    }
+    if (/^https?:\/\//.test(d.video)) { const p = document.createElement("p"); const a = document.createElement("a"); a.href = d.video; a.rel = "noopener"; a.textContent = "Vídeo explicativo"; p.append(a); det.append(p); }
+    tdM.append(det); tr.append(tdM); cuerpo.append(tr);
+  }
+  document.getElementById("estado").textContent = visibles.length + " de " + datos.length + " herramientas";
+}
+
+function opciones(id, valores) {
+  const sel = document.getElementById(id);
+  [...new Set(valores.filter(Boolean))].sort((a, b) => a.localeCompare(b, "es")).forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.append(o); });
+}
+
+fetch(URL_CSV).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(texto => {
+  const filas = parsearCSV(texto);
+  const cab = filas[0];
+  const ix = {
+    nombre: columna(cab, "Herramienta"), categoria: columna(cab, "Categoría"), tipo: columna(cab, "Tipo"),
+    nivel: columna(cab, "Nivel"), coste: columna(cab, "Coste"), funcion: columna(cab, "Funcionalidad"),
+    sobresale: columna(cab, "Lo que la hace"), rgpd: columna(cab, "Cumple RGPD"), condiciones: columna(cab, "Condiciones"),
+    personales: columna(cab, "¿Puedo usar datos"), sensibles: columna(cab, "¿Datos sensibles"), url: columna(cab, "URL oficial"),
+    notas: columna(cab, "Notas"), revision: columna(cab, "Última revisión"), ayuda: columna(cab, "¿En qué ayuda"), video: columna(cab, "URL del vídeo")
+  };
+  datos = filas.slice(1).filter(f => f[ix.nombre] && f[ix.nombre].trim()).map(f => {
+    const d = {}; for (const k in ix) d[k] = ix[k] >= 0 ? (f[ix[k]] || "").trim() : ""; return d;
+  });
+  opciones("categoria", datos.map(d => d.categoria));
+  opciones("personales", datos.map(d => d.personales));
+  ["buscar", "categoria", "personales"].forEach(id => document.getElementById(id).addEventListener("input", pintar));
+  pintar();
+}).catch(() => {
+  const e = document.getElementById("estado");
+  e.textContent = "No se ha podido cargar la tabla. Puedes consultarla directamente en ";
+  const a = document.createElement("a"); a.href = "https://docs.google.com/spreadsheets/d/" + HOJA + "/edit"; a.textContent = "Google Sheets"; e.append(a, ".");
+});
+</script>
+</body>
+</html>
