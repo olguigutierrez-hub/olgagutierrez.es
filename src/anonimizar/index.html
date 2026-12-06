@@ -52,7 +52,7 @@
   .aviso.error{color:#a12622;font-weight:600}
   .aviso.bien{color:#3b6b1f;font-weight:600}
   label.bloque{display:block;margin:14px 0 4px;font-weight:600}
-  select.hoja{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+  select.hoja{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;max-width:100%}
   .herr-head{border-bottom:1px solid var(--line);background:#fff}
   .herr-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   .herr-head nav a{margin-right:16px;font-size:.95rem}
@@ -94,12 +94,16 @@
     <h2 id="t1"><span class="n">1</span>Elige el archivo</h2>
     <label class="soltar" id="zona">
       <strong>Arrastra aquí tu archivo</strong> o pulsa para elegirlo<br>
-      <span class="muted">Excel (.xlsx) o CSV, con una fila de títulos arriba</span>
+      <span class="muted">Excel (.xlsx) o CSV con una tabla: una fila de títulos y una fila por registro</span>
       <input id="archivo" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     </label>
     <div id="eligeHoja" hidden>
       <label class="bloque" for="hoja">El libro tiene varias hojas. ¿Cuál quieres seudonimizar?</label>
       <select id="hoja" class="hoja"></select>
+    </div>
+    <div id="eligeTitulos" hidden>
+      <label class="bloque" for="filaTitulos">Fila con los títulos de las columnas</label>
+      <select id="filaTitulos" class="hoja"></select>
     </div>
     <p id="aviso1" class="aviso" role="status"></p>
   </section>
@@ -156,7 +160,7 @@
       <li>Guarda la clave en tu equipo. Nunca la subas a la IA ni la envíes junto al otro archivo.</li>
       <li>Hay columnas que identifican sin ser un nombre: un puesto único, un pueblo pequeño, una fecha exacta. Generalízalas o elimínalas.</li>
       <li>La detección de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta: los nombres escritos en un comentario no se detectan. Revisa el archivo antes de usarlo.</li>
-      <li>La primera fila se lee como títulos. Las fórmulas se guardan con su resultado y se pierden los formatos.</li>
+      <li>Funciona con tablas (una fila por persona o registro). Un documento con el nombre suelto en una celda, como una declaración o un formulario, no es una tabla: revísalo a mano. Las fórmulas se guardan con su resultado y se pierden los formatos.</li>
       <li>Consulta qué herramientas admiten datos personales en la <a href="/herramientas-ia/">tabla de herramientas de IA</a>.</li>
     </ul>
     <p class="note">¿Necesitas algo parecido adaptado a tu empresa? <a href="/contacto/">Cuéntamelo</a>.</p>

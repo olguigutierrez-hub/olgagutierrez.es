@@ -121,20 +121,57 @@ function textoRico(xml) {
 
 /* ---------- Fechas ---------- */
 
-const FORMATOS_FECHA = new Set([14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 30, 36, 45, 46, 47, 50, 57]);
-
 function esFormatoFecha(codigo) {
   const c = codigo.replace(/"[^"]*"|\\.|\[[^\]]*\]/g, "");
   return /[dmyhs]/i.test(c) && !/[#0?]/.test(c.replace(/s+\.0+/i, ""));
 }
 
-function fechaDesdeSerie(n, es1904, conHora) {
-  const ms = Math.round((n - (es1904 ? 24107 : 25569)) * 86400000);
-  const d = new Date(ms), dos = x => String(x).padStart(2, "0");
-  let s = dos(d.getUTCDate()) + "/" + dos(d.getUTCMonth() + 1) + "/" + d.getUTCFullYear();
-  if (conHora) s += " " + dos(d.getUTCHours()) + ":" + dos(d.getUTCMinutes());
-  if (n < 1) s = dos(d.getUTCHours()) + ":" + dos(d.getUTCMinutes());
-  return s;
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const FORMATOS_INTEGRADOS = { 14: "dd/mm/yyyy", 15: "d-mmm-yy", 16: "d-mmm", 17: "mmm-yy", 18: "hh:mm", 19: "hh:mm:ss", 20: "hh:mm", 21: "hh:mm:ss",
+  22: "dd/mm/yyyy hh:mm", 27: "dd/mm/yyyy", 30: "dd/mm/yyyy", 36: "dd/mm/yyyy", 45: "mm:ss", 46: "[h]:mm:ss", 47: "mm:ss", 50: "dd/mm/yyyy", 57: "dd/mm/yyyy" };
+
+/* Escribe la fecha como la ve la persona en Excel: «dddd» → lunes, «mmmm» → diciembre, « yy» → 21… */
+function fechaDesdeSerie(n, es1904, formato) {
+  const d = new Date(Math.round((n - (es1904 ? 24107 : 25569)) * 86400000)), dos = x => String(x).padStart(2, "0");
+  let cod = formato || "dd/mm/yyyy";
+  // Fecha completa (día y mes): siempre dd/mm/aaaa, aunque Excel la muestre sin año, para no perderlo.
+  // Si el formato enseña una sola parte (« yy», «mmmm», «dddd»), se respeta: suelen ser columnas de año, mes o día.
+  const limpio = cod.replace(/"[^"]*"|\\.|\[[^\]]*\]/g, "").toLowerCase();
+  if (/(^|[^d])d{1,2}([^d]|$)/.test(limpio) && /m/.test(limpio.replace(/h+[^a-z]*m+|m+[^a-z]*s+/g, ""))) {
+    cod = /h/.test(limpio) ? "dd/mm/yyyy hh:mm" : "dd/mm/yyyy";
+  }
+  const piezas = cod.match(/"[^"]*"|\\.|\[[^\]]*\]|yyyy|yy|mmmmm|mmmm|mmm|mm|m|dddd|ddd|dd|d|hh|h|ss|s|AM\/PM|A\/P|./gi) || [];
+  const tipos = piezas.map(p => p.toLowerCase());
+  let salida = "";
+  piezas.forEach((p, i) => {
+    const t = tipos[i];
+    const anterior = tipos.slice(0, i).reverse().find(x => /^[ymdhs]+$/.test(x));
+    const siguiente = tipos.slice(i + 1).find(x => /^[ymdhs]+$/.test(x));
+    const minutos = (t === "m" || t === "mm") && ((anterior && anterior[0] === "h") || (siguiente && siguiente[0] === "s"));
+    if (p[0] === '"') salida += p.slice(1, -1);
+    else if (p[0] === "\\") salida += p.slice(1);
+    else if (p[0] === "[") salida += /^\[h+\]$/i.test(p) ? String(Math.floor(n * 24)) : "";
+    else if (t === "yyyy") salida += d.getUTCFullYear();
+    else if (t === "yy") salida += dos(d.getUTCFullYear() % 100);
+    else if (minutos) salida += t === "mm" ? dos(d.getUTCMinutes()) : d.getUTCMinutes();
+    else if (t === "mmmmm") salida += MESES[d.getUTCMonth()][0];
+    else if (t === "mmmm") salida += MESES[d.getUTCMonth()];
+    else if (t === "mmm") salida += MESES[d.getUTCMonth()].slice(0, 3);
+    else if (t === "mm") salida += dos(d.getUTCMonth() + 1);
+    else if (t === "m") salida += d.getUTCMonth() + 1;
+    else if (t === "dddd") salida += DIAS[d.getUTCDay()];
+    else if (t === "ddd") salida += DIAS[d.getUTCDay()].slice(0, 3);
+    else if (t === "dd") salida += dos(d.getUTCDate());
+    else if (t === "d") salida += d.getUTCDate();
+    else if (t === "hh") salida += dos(d.getUTCHours());
+    else if (t === "h") salida += d.getUTCHours();
+    else if (t === "ss") salida += dos(d.getUTCSeconds());
+    else if (t === "s") salida += d.getUTCSeconds();
+    else if (t === "am/pm" || t === "a/p") salida += "";
+    else salida += p;
+  });
+  return salida.trim();
 }
 
 function numeroComoTexto(v) {
@@ -185,14 +222,14 @@ async function abrirXLSX(buffer) {
   const propios = new Map();
   for (const m of estilos.matchAll(/<(?:\w+:)?numFmt\b([^>]*)\/?>/g)) propios.set(Number(atributo(m[1], "numFmtId")), atributo(m[1], "formatCode") || "");
   const xfs = (estilos.match(/<(?:\w+:)?cellXfs\b[^>]*>([\s\S]*?)<\/(?:\w+:)?cellXfs>/) || ["", ""])[1];
+  // Por estilo de celda: el formato de fecha que usa, o "" si no es una fecha
   const estiloFecha = [...xfs.matchAll(/<(?:\w+:)?xf\b([^>]*?)\/?>/g)].map(m => {
     const id = Number(atributo(m[1], "numFmtId") || 0);
     if (propios.has(id)) {
-      const cod = propios.get(id);
-      return esFormatoFecha(cod) ? (/h/i.test(cod.replace(/"[^"]*"/g, "")) ? "fechahora" : "fecha") : "";
+      const cod = propios.get(id).split(";")[0];
+      return esFormatoFecha(cod) ? cod : "";
     }
-    if (!FORMATOS_FECHA.has(id)) return "";
-    return [18, 19, 20, 21, 45, 46, 47].includes(id) ? "hora" : id === 22 ? "fechahora" : "fecha";
+    return FORMATOS_INTEGRADOS[id] || "";
   });
 
   const hojas = [];
@@ -233,8 +270,8 @@ function leerHoja(xml, compartidas, estiloFecha, es1904) {
       else if (tipo === "b") valor = v === "1" ? "VERDADERO" : v === "0" ? "FALSO" : v;
       else if (tipo === "str" || tipo === "e") valor = v;
       else if (v !== "") {
-        const clase = estiloFecha[Number(atributo(attrs, "s") || 0)];
-        valor = clase ? fechaDesdeSerie(Number(v), es1904, clase !== "fecha") : numeroComoTexto(v);
+        const formato = estiloFecha[Number(atributo(attrs, "s") || 0)];
+        valor = formato ? fechaDesdeSerie(Number(v), es1904, formato) : numeroComoTexto(v);
       }
       while (fila.length < col) fila.push("");
       fila[col] = valor;

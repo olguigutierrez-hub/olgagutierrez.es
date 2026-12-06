@@ -272,8 +272,27 @@ function reidentificar(filasResultado, filasClave) {
   return { filas: salida, sinClave, cambiados };
 }
 
+/* Fila de títulos: la primera (de las 30 primeras) bastante llena y sin números sueltos.
+   Muchos Excel empiezan con un título o unos datos de cabecera antes de la tabla. */
+function detectarCabecera(filas) {
+  const llenas = f => f.filter(v => String(v).trim() !== "").length;
+  const primeras = filas.slice(0, 30);
+  const max = Math.max(0, ...primeras.map(llenas));
+  for (let i = 0; i < primeras.length; i++) {
+    const f = primeras[i], n = llenas(f);
+    if (n >= 2 && n >= max * 0.6 && f.every(v => !/^-?\d+([.,]\d+)?$/.test(String(v).trim()))) return i;
+  }
+  return 0;
+}
+
+/* Quita las columnas sin título y sin ningún dato (las que Excel arrastra a la derecha). */
+function quitarColumnasVacias(cabecera, datos) {
+  const conservar = cabecera.map((h, i) => String(h).trim() !== "" || datos.some(f => String(f[i] == null ? "" : f[i]).trim() !== ""));
+  return { cabecera: cabecera.filter((_, i) => conservar[i]), datos: datos.map(f => f.filter((_, i) => conservar[i])) };
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { decodificar, detectarSeparador, parsearCSV, aCSV, enmascararTexto, sugerirAccion, generalizar, seudonimizar, reidentificar, prefijoColumna };
+  module.exports = { decodificar, detectarSeparador, parsearCSV, aCSV, enmascararTexto, sugerirAccion, generalizar, seudonimizar, reidentificar, prefijoColumna, detectarCabecera, quitarColumnasVacias };
 }
 
 /* ---------- Interfaz ---------- */
@@ -321,14 +340,33 @@ if (typeof document !== "undefined") {
   }
 
   function cargarFilas(filas, nombreArchivo) {
-    if (filas.length < 2) throw new Error("No hay filas de datos debajo de los títulos.");
-    const cabecera = filas[0].map((h, i) => String(h).trim() || "Columna " + (i + 1));
-    const datos = filas.slice(1);
-    estado.cabecera = cabecera; estado.datos = datos;
+    if (filas.length < 2) throw new Error("No hay filas de datos en esta hoja.");
+    estado.filas = filas; estado.nombreHoja = nombreArchivo;
+    const sel = $("filaTitulos"); sel.replaceChildren();
+    filas.slice(0, 30).forEach((f, i) => {
+      const o = document.createElement("option"); o.value = i;
+      const texto = f.filter(v => String(v).trim()).join(" · ");
+      o.textContent = "Fila " + (i + 1) + ": " + (texto.length > 70 ? texto.slice(0, 70) + "…" : texto);
+      sel.append(o);
+    });
+    const n = detectarCabecera(filas);
+    sel.value = n;
+    aplicarCabecera(n);
+  }
+
+  function aplicarCabecera(n) {
+    const filas = estado.filas;
+    if (n >= filas.length - 1) { aviso("aviso1", "Debajo de esa fila no hay datos.", "error"); return; }
+    const limpio = quitarColumnasVacias(filas[n], filas.slice(n + 1));
+    estado.cabecera = limpio.cabecera.map((h, i) => String(h).trim() || "Columna " + (i + 1));
+    estado.datos = limpio.datos;
     pintarColumnas();
-    aviso("aviso1", nombreArchivo + ": " + datos.length + " filas y " + cabecera.length + " columnas.");
+    aviso("aviso1", estado.nombreHoja + ": " + estado.datos.length + " filas y " + estado.cabecera.length + " columnas" + (n ? ". La tabla empieza en la fila " + (n + 1) + "; si no es así, cámbialo." : "."));
+    $("eligeTitulos").hidden = false;
     $("paso2").hidden = false; $("paso3").hidden = true; salidas = null;
   }
+
+  $("filaTitulos").addEventListener("change", e => { if (estado && estado.filas) aplicarCabecera(Number(e.target.value)); });
 
   async function abrir(archivo) {
     borrarTodo(true);
@@ -363,6 +401,7 @@ if (typeof document !== "undefined") {
     try {
       cargarFilas(await libro[Number(e.target.value)].leer(), estado.archivo + " · " + libro[Number(e.target.value)].nombre);
     } catch (err) {
+      $("paso2").hidden = true; $("paso3").hidden = true; $("eligeTitulos").hidden = true; salidas = null;
       aviso("aviso1", "No se ha podido leer la hoja. " + err.message, "error");
     }
   });
@@ -413,6 +452,8 @@ if (typeof document !== "undefined") {
     $("vista").replaceChildren();
     $("hoja").replaceChildren();
     $("eligeHoja").hidden = true;
+    $("filaTitulos").replaceChildren();
+    $("eligeTitulos").hidden = true;
     $("paso2").hidden = true;
     $("paso3").hidden = true;
     $("aviso1").textContent = ""; $("aviso2").textContent = ""; $("aviso3").textContent = "";
