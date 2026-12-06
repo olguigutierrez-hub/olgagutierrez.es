@@ -784,8 +784,8 @@ def p_herramientas():
     tools = [
         ("ok", "Disponible", "Herramientas de IA y RGPD para pymes", "/herramientas-ia/",
          "Más de 60 herramientas de inteligencia artificial: para qué sirve cada una en una pequeña empresa, cuánto cuesta, si cumple el RGPD y vídeos explicativos."),
-        ("ok", "Versión de prueba", "Seudonimizar un archivo antes de usar una IA", "/anonimizar/",
-         "Sustituye nombres, correos, teléfonos y otros datos personales de un CSV por códigos antes de subirlo a una IA. Funciona en tu navegador: el archivo no sale de tu ordenador."),
+        ("ok", "Disponible", "Seudonimizar un Excel antes de usar una IA", "/anonimizar/",
+         "Sustituye nombres, DNI, correos y teléfonos de un Excel o CSV por códigos antes de subirlo a una IA, y recupera después quién es quién con tu clave. Funciona en tu navegador: el archivo no sale de tu ordenador."),
         ("", "En preparación", "Plantilla «Herramientas, propietario y accesos»", None,
          "Hoja de cálculo para saber qué herramientas usa tu empresa, de quién es cada cuenta y quién tiene acceso."),
         ("", "En preparación", "Checklist «¿Mide tu web los contactos?»", None,

@@ -1,4 +1,4 @@
-/* Seudonimizador de archivos CSV — olgagutierrez.es
+/* Seudonimizador de archivos Excel (.xlsx) y CSV — olgagutierrez.es
    Todo el proceso ocurre en el navegador. Este archivo no hace ninguna petición de red
    y la página bloquea cualquier conexión con su política de seguridad de contenido (CSP). */
 "use strict";
@@ -193,10 +193,11 @@ if (typeof document !== "undefined") {
     ["generalizar", "Generalizar"],
     ["eliminar", "Eliminar"]
   ];
-  let estado = null;
+  const MIME_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  let estado = null, salidas = null, libro = null;
 
-  function descargar(nombre, contenido) {
-    const blob = new Blob([contenido], { type: "text/csv;charset=utf-8" });
+  function descargar(nombre, contenido, tipo) {
+    const blob = new Blob([contenido], { type: tipo });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = nombre;
@@ -204,30 +205,71 @@ if (typeof document !== "undefined") {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  function aviso(id, texto, clase) {
+    const el = $(id); el.textContent = texto; el.className = "aviso" + (clase ? " " + clase : "");
+  }
+
+  const esExcel = archivo => /\.xlsx$/i.test(archivo.name) || archivo.type === MIME_XLSX;
+
+  /* Devuelve { filas, sep|null, hojas|null } */
   async function leerArchivo(archivo) {
-    const texto = decodificar(await archivo.arrayBuffer());
+    if (/\.(xls|ods|numbers)$/i.test(archivo.name)) {
+      throw new Error("Este formato no se puede abrir aquí. Guárdalo desde tu programa como Excel (.xlsx) o CSV.");
+    }
+    const buffer = await archivo.arrayBuffer();
+    if (esExcel(archivo)) {
+      const { hojas } = await abrirXLSX(buffer);
+      return { hojas, filas: await hojas[0].leer(), sep: null };
+    }
+    const texto = decodificar(buffer);
     const sep = detectarSeparador(texto);
-    return { filas: parsearCSV(texto, sep), sep };
+    return { filas: parsearCSV(texto, sep), sep, hojas: null };
   }
 
-  function aviso(id, texto, error) {
-    const el = $(id); el.textContent = texto; el.className = error ? "aviso error" : "aviso";
+  function cargarFilas(filas, nombreArchivo) {
+    if (filas.length < 2) throw new Error("No hay filas de datos debajo de los títulos.");
+    const cabecera = filas[0].map((h, i) => String(h).trim() || "Columna " + (i + 1));
+    const datos = filas.slice(1);
+    estado.cabecera = cabecera; estado.datos = datos;
+    pintarColumnas();
+    aviso("aviso1", nombreArchivo + ": " + datos.length + " filas y " + cabecera.length + " columnas.");
+    $("paso2").hidden = false; $("paso3").hidden = true; salidas = null;
   }
 
-  $("archivo").addEventListener("change", async e => {
-    const archivo = e.target.files[0];
-    if (!archivo) return;
+  async function abrir(archivo) {
+    borrarTodo(true);
     try {
-      const { filas, sep } = await leerArchivo(archivo);
-      if (filas.length < 2) throw new Error("El archivo no tiene filas de datos.");
-      const cabecera = filas[0].map((h, i) => h.trim() || "Columna " + (i + 1));
-      const datos = filas.slice(1);
-      estado = { cabecera, datos, sep, nombre: archivo.name.replace(/\.[^.]+$/, "") };
-      pintarColumnas();
-      aviso("aviso1", archivo.name + ": " + datos.length + " filas y " + cabecera.length + " columnas.");
-      $("paso2").hidden = false;
+      const r = await leerArchivo(archivo);
+      estado = { sep: r.sep, excel: !r.sep, nombre: archivo.name.replace(/\.[^.]+$/, ""), archivo: archivo.name };
+      libro = r.hojas;
+      if (libro && libro.length > 1) {
+        const sel = $("hoja"); sel.replaceChildren();
+        libro.forEach((h, i) => { const o = document.createElement("option"); o.value = i; o.textContent = h.nombre; sel.append(o); });
+        $("eligeHoja").hidden = false;
+      }
+      cargarFilas(r.filas, archivo.name);
     } catch (err) {
-      aviso("aviso1", "No se ha podido leer el archivo: " + err.message, true);
+      aviso("aviso1", "No se ha podido leer el archivo. " + err.message, "error");
+    }
+  }
+
+  $("archivo").addEventListener("change", e => { if (e.target.files[0]) abrir(e.target.files[0]); });
+
+  const zona = $("zona");
+  ["dragenter", "dragover"].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); zona.classList.add("encima"); }));
+  ["dragleave", "drop"].forEach(t => zona.addEventListener(t, () => zona.classList.remove("encima")));
+  zona.addEventListener("drop", e => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (f) abrir(f);
+  });
+
+  $("hoja").addEventListener("change", async e => {
+    if (!libro || !estado) return;
+    try {
+      cargarFilas(await libro[Number(e.target.value)].leer(), estado.archivo + " · " + libro[Number(e.target.value)].nombre);
+    } catch (err) {
+      aviso("aviso1", "No se ha podido leer la hoja. " + err.message, "error");
     }
   });
 
@@ -235,86 +277,116 @@ if (typeof document !== "undefined") {
     const cuerpo = $("columnas");
     cuerpo.replaceChildren();
     estado.cabecera.forEach((nombre, i) => {
-      const valores = estado.datos.map(f => f[i] || "");
+      const valores = estado.datos.map(f => (f[i] == null ? "" : String(f[i])));
       const tr = document.createElement("tr");
       const td1 = document.createElement("td"); td1.textContent = nombre;
       const td2 = document.createElement("td"); td2.className = "muestra";
       td2.textContent = valores.filter(v => v.trim()).slice(0, 3).join(" · ");
+      const ej = document.createElement("span"); ej.className = "ej-movil";
+      ej.textContent = valores.filter(v => v.trim()).slice(0, 2).join(" · ");
+      td1.append(ej);
       const td3 = document.createElement("td");
       const sel = document.createElement("select");
       sel.setAttribute("aria-label", "Qué hacer con " + nombre);
-      sel.dataset.col = i;
       for (const [v, t] of ACCIONES) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); }
       sel.value = sugerirAccion(nombre, valores);
+      tr.className = "ac-" + sel.value;
+      sel.addEventListener("change", () => { tr.className = "ac-" + sel.value; $("paso3").hidden = true; salidas = null; });
       td3.append(sel);
       tr.append(td1, td2, td3);
       cuerpo.append(tr);
     });
   }
 
-  let salidas = null;
+  function pintarVista(filas) {
+    const t = $("vista"); t.replaceChildren();
+    const cab = document.createElement("thead"), tr = document.createElement("tr");
+    for (const h of filas[0]) { const th = document.createElement("th"); th.textContent = h; tr.append(th); }
+    cab.append(tr);
+    const cuerpo = document.createElement("tbody");
+    for (const f of filas.slice(1, 6)) {
+      const r = document.createElement("tr");
+      for (const v of f) { const td = document.createElement("td"); td.textContent = v; r.append(td); }
+      cuerpo.append(r);
+    }
+    t.append(cab, cuerpo);
+  }
 
-  function borrarTodo() {
-    estado = null; salidas = null;
+  function borrarTodo(silencio) {
+    estado = null; salidas = null; libro = null;
     $("archivo").value = "";
     $("columnas").replaceChildren();
+    $("vista").replaceChildren();
+    $("hoja").replaceChildren();
+    $("eligeHoja").hidden = true;
     $("paso2").hidden = true;
-    $("descargas").hidden = true;
-    $("aviso1").textContent = "";
+    $("paso3").hidden = true;
+    $("aviso1").textContent = ""; $("aviso2").textContent = ""; $("aviso3").textContent = "";
+    if (silencio) $("aviso4").textContent = "";
   }
 
   function comprobarFin() {
     if (salidas && salidas.pendientes.size === 0) {
       borrarTodo();
-      aviso("aviso4", "Listo. Los datos se han borrado de la página.");
+      aviso("aviso4", "Listo. Los datos se han borrado de la página.", "bien");
     }
+  }
+
+  function empaquetar(filas, nombreHoja) {
+    return estado.excel ? crearXLSX([[nombreHoja, filas]]) : aCSV(filas, estado.sep);
   }
 
   $("generar").addEventListener("click", () => {
     if (!estado) return;
     const acciones = [...document.querySelectorAll("#columnas select")].map(s => s.value);
+    if (acciones.every(a => a === "eliminar")) { aviso("aviso2", "Has eliminado todas las columnas.", "error"); return; }
     const { anonimo, clave } = seudonimizar(estado.cabecera, estado.datos, acciones, { enmascararTextos: $("enmascarar").checked });
     const conClave = clave[0].length > 1;
     salidas = {
-      anonimo: aCSV(anonimo, estado.sep),
-      clave: conClave ? aCSV(clave, estado.sep) : null,
-      nombre: estado.nombre,
+      anonimo: empaquetar(anonimo, "Para la IA"),
+      clave: conClave ? empaquetar(clave, "Clave") : null,
       pendientes: new Set(conClave ? ["anonimo", "clave"] : ["anonimo"])
     };
+    pintarVista(anonimo);
     $("bajarClave").hidden = !conClave;
-    $("descargas").hidden = false;
-    $("aviso4").textContent = "";
-    aviso("aviso2", conClave
-      ? "Preparados: el archivo anónimo (" + (anonimo.length - 1) + " filas, " + (clave.length - 1) + " personas distintas) y la clave. Descarga los dos."
-      : "Preparado el archivo anónimo (" + (anonimo.length - 1) + " filas). No has marcado columnas para sustituir por ID, así que no hay clave.");
-    $("descargas").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("aviso2").textContent = ""; $("aviso4").textContent = "";
+    aviso("aviso3", conClave
+      ? (anonimo.length - 1) + " filas y " + (clave.length - 1) + " personas distintas. Descarga los dos archivos y guarda la clave aparte."
+      : (anonimo.length - 1) + " filas. No has marcado columnas para sustituir por ID, así que no hay clave.");
+    $("paso3").hidden = false;
+    $("paso3").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  const ext = () => (estado.excel ? ".xlsx" : ".csv");
+  const tipo = () => (estado.excel ? MIME_XLSX : "text/csv;charset=utf-8");
 
   $("bajarAnonimo").addEventListener("click", () => {
     if (!salidas) return;
-    descargar(salidas.nombre + "_anonimo.csv", salidas.anonimo);
+    descargar(estado.nombre + "_para_IA" + ext(), salidas.anonimo, tipo());
     salidas.pendientes.delete("anonimo"); comprobarFin();
   });
 
   $("bajarClave").addEventListener("click", () => {
     if (!salidas || !salidas.clave) return;
-    descargar(salidas.nombre + "_CLAVE_no_compartir.csv", salidas.clave);
+    descargar(estado.nombre + "_CLAVE_no_compartir" + ext(), salidas.clave, tipo());
     salidas.pendientes.delete("clave"); comprobarFin();
   });
 
-  $("borrar").addEventListener("click", () => { borrarTodo(); aviso("aviso4", "Datos borrados de la página."); });
+  $("borrar").addEventListener("click", () => { borrarTodo(); aviso("aviso4", "Datos borrados de la página.", "bien"); });
 
   $("reunir").addEventListener("click", async () => {
     const fr = $("resultado").files[0], fc = $("clave").files[0];
-    if (!fr || !fc) { aviso("aviso3", "Elige los dos archivos.", true); return; }
+    if (!fr || !fc) { aviso("aviso5", "Elige los dos archivos.", "error"); return; }
     try {
       const r = await leerArchivo(fr), c = await leerArchivo(fc);
       const { filas, sinClave } = reidentificar(r.filas, c.filas);
-      descargar(fr.name.replace(/\.[^.]+$/, "") + "_identificado.csv", aCSV(filas, r.sep));
-      aviso("aviso3", "Descargado el archivo con los datos originales (" + (filas.length - 1) + " filas" + (sinClave ? "; " + sinClave + " filas sin coincidencia en la clave" : "") + ").");
+      const base = fr.name.replace(/\.[^.]+$/, "") + "_identificado";
+      if (r.sep) descargar(base + ".csv", aCSV(filas, r.sep), "text/csv;charset=utf-8");
+      else descargar(base + ".xlsx", crearXLSX([["Resultados", filas]]), MIME_XLSX);
+      aviso("aviso5", "Descargado el archivo con los datos originales (" + (filas.length - 1) + " filas" + (sinClave ? "; " + sinClave + " filas sin coincidencia en la clave" : "") + ").", "bien");
       $("resultado").value = ""; $("clave").value = "";
     } catch (err) {
-      aviso("aviso3", err.message, true);
+      aviso("aviso5", err.message, "error");
     }
   });
 }

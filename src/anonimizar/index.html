@@ -1,97 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="robots" content="noindex">
-<title>Seudonimizar un archivo antes de usar una IA · Olga Gutiérrez</title>
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Seudonimizar un Excel o CSV antes de usar una IA · Olga Gutiérrez González</title>
+<meta name="description" content="Herramienta gratuita que cambia nombres, DNI, correos y teléfonos de un Excel o CSV por códigos antes de usarlo con una IA. Funciona en tu navegador: el archivo no sale de tu ordenador.">
+<meta name="author" content="Olga Gutiérrez González">
+<link rel="canonical" href="https://olgagutierrez.es/anonimizar/">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
 <style>
-  :root { --tinta:#1f2a33; --suave:#5b6770; --acento:#b5562b; --fondo:#fbf8f4; --linea:#e6dfd6; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--tinta); background:var(--fondo); line-height:1.55; }
-  main { max-width:860px; margin:0 auto; padding:28px 20px 48px; }
-  h1 { font-size:1.7rem; margin:0 0 8px; }
-  h2 { font-size:1.2rem; margin:0 0 10px; }
-  a { color:var(--acento); }
-  .caja { background:#fff; border:1px solid var(--linea); border-radius:10px; padding:18px; margin:18px 0; }
-  .prueba { background:#fff4e5; border:1px solid #f0c48a; border-radius:10px; padding:12px 16px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; }
-  th, td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--linea); }
-  td.muestra { color:var(--suave); font-size:.88rem; word-break:break-word; }
-  select, input[type=file] { font-size:1rem; max-width:100%; }
-  button { font-size:1rem; padding:10px 16px; border:0; border-radius:8px; background:var(--acento); color:#fff; font-weight:600; cursor:pointer; margin-top:12px; }
-  button.secundario { background:#fff; color:var(--acento); border:1px solid var(--acento); }
-  .aviso { margin:10px 0 0; color:var(--suave); }
-  .aviso.error { color:#a12622; }
-  dl { margin:0; } dt { font-weight:600; margin-top:8px; } dd { margin:0 0 0 0; color:var(--suave); }
-  label.bloque { display:block; margin:10px 0 4px; font-weight:600; }
+  .herr{max-width:900px;margin:0 auto;padding:0 22px}
+  .herr .page-head{padding:44px 0 6px}
+  .herr h1{font-size:clamp(1.8rem,4vw,2.6rem)}
+  .herr section{padding:0}
+  .garantias{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;list-style:none;padding:0;margin:22px 0 8px}
+  .garantias li{background:var(--soft);border-radius:12px;padding:12px 14px 12px 40px;position:relative;font-size:.95rem;line-height:1.4}
+  .garantias li::before{content:"";position:absolute;left:14px;top:15px;width:14px;height:8px;border-left:3px solid var(--brand);border-bottom:3px solid var(--brand);transform:rotate(-45deg)}
+  .paso{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px !important;margin:22px 0;box-shadow:0 1px 2px rgba(15,76,92,.04)}
+  .paso h2{font-size:1.3rem;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .paso h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1rem}
+  .soltar{display:block;border:2px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .15s,background .15s}
+  .soltar:hover,.soltar.encima{border-color:var(--accent);background:var(--accent-soft)}
+  .soltar strong{color:var(--brand)}
+  .soltar input{display:block;margin:12px auto 0;max-width:100%}
+  .tabla{overflow-x:auto;margin:14px 0}
+  .tabla table{width:100%;border-collapse:collapse;font-size:.93rem}
+  .tabla th,.tabla td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tabla th{background:var(--paper);font-weight:650}
+  .tabla td.muestra{color:var(--muted);font-size:.86rem;word-break:break-word}
+  .tabla select{font:inherit;font-size:.93rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .tabla tr.ac-id td:first-child{border-left:4px solid var(--accent)}
+  .tabla tr.ac-eliminar td:first-child{border-left:4px solid #a12622}
+  .tabla tr.ac-generalizar td:first-child{border-left:4px solid var(--oro)}
+  .tabla tr.ac-mantener td:first-child{border-left:4px solid var(--line)}
+  .leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 4px;font-size:.9rem}
+  .leyenda div{border-left:4px solid var(--line);padding:2px 0 2px 10px;line-height:1.4}
+  .leyenda b{display:block}
+  .leyenda .l-id{border-color:var(--accent)} .leyenda .l-gen{border-color:var(--oro)} .leyenda .l-eli{border-color:#a12622}
+  .opcion{display:flex;gap:10px;align-items:flex-start;margin:10px 0;line-height:1.45}
+  .opcion input{margin-top:5px}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .acciones .btn{padding:11px 20px}
+  .acciones .btn:not(.primary){background:#fff;color:var(--brand);border-color:var(--brand)}
+  .acciones .btn:not(.primary):hover{background:var(--soft)}
+  .aviso{margin:10px 0 0;color:var(--muted)}
+  .aviso:empty{display:none}
+  .aviso.error{color:#a12622;font-weight:600}
+  .aviso.bien{color:#3b6b1f;font-weight:600}
+  label.bloque{display:block;margin:14px 0 4px;font-weight:600}
+  select.hoja{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+  .herr-head{border-bottom:1px solid var(--line);background:#fff}
+  .herr-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .herr-head nav a{margin-right:16px;font-size:.95rem}
+  .pie{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px}
+  .ej-movil{display:none;color:var(--muted);font-size:.82rem;word-break:break-word;margin-top:2px}
+  @media (max-width:640px){
+    .tabla.columnas th:nth-child(2),.tabla.columnas td.muestra{display:none}
+    .ej-movil{display:block}
+    .tabla.columnas select{max-width:150px}
+  }
+  [hidden]{display:none !important}
 </style>
 </head>
 <body>
-<main>
-  <p><a href="../">← Volver a la web</a></p>
-  <h1>Seudonimizar un archivo antes de usar una IA</h1>
-  <p class="prueba"><strong>Versión de prueba.</strong> Úsala solo con datos inventados hasta que se publique la versión definitiva.</p>
-  <p>Sube un archivo CSV con datos de personas (alumnado, clientes, pacientes…). La herramienta cambia nombres, DNI, correos y teléfonos por un código aleatorio y te da dos archivos: uno sin datos identificativos para trabajar con la IA y una clave para volver a identificar los resultados después.</p>
-  <p><strong>Tus datos no salen de tu equipo.</strong> Todo se hace en tu navegador: la página tiene bloqueada cualquier conexión a internet y no guarda nada. Al descargar, los datos se borran de la página.</p>
+<header class="herr-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Olga Gutiérrez González, inicio">
+      <img class="logo-mark" src="/assets/olga-avatar.webp" width="38" height="38" alt="">
+      <span class="logo-txt">Olga Gutiérrez González<small>Caja de herramientas para pymes</small></span>
+    </a>
+    <nav aria-label="Herramientas"><a href="/herramientas/">← Todas las herramientas</a><a href="/contacto/">Contacto</a></nav>
+  </div>
+</header>
 
-  <section class="caja" id="paso1">
-    <h2>1. Elige el archivo</h2>
-    <p>Formato CSV. Desde Excel: Archivo → Guardar como → «CSV UTF-8 (delimitado por comas)».</p>
-    <input id="archivo" type="file" accept=".csv,.txt,text/csv" aria-label="Archivo CSV">
+<main id="contenido" class="herr">
+  <div class="page-head">
+    <p class="eyebrow">Caja de herramientas · Datos personales</p>
+    <h1>Seudonimiza tu Excel antes de usar una IA</h1>
+    <p class="lead">Cambia nombres, DNI, correos y teléfonos por un código. Trabajas con la IA sin datos personales y después recuperas quién es quién con tu clave.</p>
+    <ul class="garantias">
+      <li><b>Tus datos no salen de tu equipo.</b> Todo ocurre en tu navegador.</li>
+      <li><b>Sin conexión.</b> La página tiene bloqueado cualquier envío a internet.</li>
+      <li><b>Nada se guarda.</b> Al descargar, los datos se borran de la página.</li>
+      <li><b>Excel o CSV.</b> Abre .xlsx directamente, sin convertir.</li>
+    </ul>
+  </div>
+
+  <section class="paso" id="paso1" aria-labelledby="t1">
+    <h2 id="t1"><span class="n">1</span>Elige el archivo</h2>
+    <label class="soltar" id="zona">
+      <strong>Arrastra aquí tu archivo</strong> o pulsa para elegirlo<br>
+      <span class="muted">Excel (.xlsx) o CSV, con una fila de títulos arriba</span>
+      <input id="archivo" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    </label>
+    <div id="eligeHoja" hidden>
+      <label class="bloque" for="hoja">El libro tiene varias hojas. ¿Cuál quieres seudonimizar?</label>
+      <select id="hoja" class="hoja"></select>
+    </div>
     <p id="aviso1" class="aviso" role="status"></p>
   </section>
 
-  <section class="caja" id="paso2" hidden>
-    <h2>2. Decide qué hacer con cada columna</h2>
-    <p>Te propongo una opción según el nombre y el contenido de cada columna. Revísalas antes de generar los archivos.</p>
-    <dl>
-      <dt>Sustituir por ID</dt><dd>Para lo que identifica a la persona (nombre, DNI, correo, teléfono). Todas estas columnas se cambian por un único código por persona, que se guarda en la clave.</dd>
-      <dt>Generalizar</dt><dd>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</dd>
-      <dt>Eliminar</dt><dd>La columna no aparece en ningún archivo.</dd>
-      <dt>Mantener</dt><dd>La columna pasa tal cual al archivo anónimo.</dd>
-    </dl>
-    <div style="overflow-x:auto; margin-top:14px">
+  <section class="paso" id="paso2" aria-labelledby="t2" hidden>
+    <h2 id="t2"><span class="n">2</span>Decide qué hacer con cada columna</h2>
+    <p>Te propongo una opción según el título y el contenido de cada columna. <b>Revísalas</b> antes de seguir.</p>
+    <div class="leyenda">
+      <div class="l-id"><b>Sustituir por ID</b>Lo que identifica a la persona: nombre, DNI, correo, teléfono. Pasa a la clave.</div>
+      <div class="l-gen"><b>Generalizar</b>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</div>
+      <div class="l-eli"><b>Eliminar</b>No aparece en ningún archivo.</div>
+      <div><b>Mantener</b>Pasa tal cual al archivo para la IA.</div>
+    </div>
+    <div class="tabla columnas">
       <table>
         <thead><tr><th>Columna</th><th>Ejemplos</th><th>Qué hacer</th></tr></thead>
         <tbody id="columnas"></tbody>
       </table>
     </div>
-    <label><input id="enmascarar" type="checkbox" checked> Buscar también correos, teléfonos, DNI/NIE, IBAN y tarjetas dentro de las columnas que se mantienen y taparlos</label>
-    <br><button id="generar" type="button">Generar archivos</button>
+    <label class="opcion"><input id="enmascarar" type="checkbox" checked><span>Buscar también correos, teléfonos, DNI/NIE, IBAN y tarjetas <b>dentro</b> de las columnas que se mantienen, y taparlos.</span></label>
+    <div class="acciones"><button id="generar" type="button" class="btn primary">Preparar archivos</button></div>
     <p id="aviso2" class="aviso" role="status"></p>
-    <div id="descargas" hidden>
-      <button id="bajarAnonimo" type="button">Descargar archivo anónimo</button>
-      <button id="bajarClave" type="button" class="secundario">Descargar clave (guárdala, no la compartas)</button>
-      <button id="borrar" type="button" class="secundario">Borrar sin descargar</button>
+  </section>
+
+  <section class="paso" id="paso3" aria-labelledby="t3" hidden>
+    <h2 id="t3"><span class="n">3</span>Revisa y descarga</h2>
+    <p>Así empieza el archivo que puedes usar con la IA. Comprueba que no queda ningún dato que identifique a alguien.</p>
+    <div class="tabla"><table id="vista"></table></div>
+    <p id="aviso3" class="aviso" role="status"></p>
+    <div class="acciones">
+      <button id="bajarAnonimo" type="button" class="btn primary">Descargar archivo para la IA</button>
+      <button id="bajarClave" type="button" class="btn">Descargar clave (no la compartas)</button>
+      <button id="borrar" type="button" class="btn">Borrar sin descargar</button>
     </div>
   </section>
-  <p id="aviso4" class="aviso" role="status"></p>
+  <p id="aviso4" class="aviso bien" role="status"></p>
 
-  <section class="caja" id="paso3">
-    <h2>3. Volver a identificar los resultados</h2>
-    <p>Cuando la IA te devuelva un archivo que conserve la columna ID_registro, únelo con tu clave para recuperar los datos originales.</p>
-    <label class="bloque" for="resultado">Archivo de resultados (CSV con ID_registro)</label>
-    <input id="resultado" type="file" accept=".csv,.txt,text/csv">
+  <section class="paso" id="paso4" aria-labelledby="t4">
+    <h2 id="t4"><span class="n">4</span>Vuelve a identificar los resultados</h2>
+    <p>Cuando la IA te devuelva un archivo que conserve la columna <b>ID_registro</b>, únelo con tu clave para recuperar los datos originales.</p>
+    <label class="bloque" for="resultado">Archivo de resultados (Excel o CSV con ID_registro)</label>
+    <input id="resultado" type="file" accept=".xlsx,.csv,.txt,text/csv">
     <label class="bloque" for="clave">Archivo de clave</label>
-    <input id="clave" type="file" accept=".csv,.txt,text/csv">
-    <br><button id="reunir" type="button">Unir y descargar</button>
-    <p id="aviso3" class="aviso" role="status"></p>
+    <input id="clave" type="file" accept=".xlsx,.csv,.txt,text/csv">
+    <div class="acciones"><button id="reunir" type="button" class="btn primary">Unir y descargar</button></div>
+    <p id="aviso5" class="aviso" role="status"></p>
   </section>
 
-  <section class="caja">
-    <h2>Antes de usarlo, ten en cuenta</h2>
+  <section class="paso" aria-labelledby="t5">
+    <h2 id="t5">Antes de usarlo, ten en cuenta</h2>
     <ul>
-      <li>Esto es <strong>seudonimización</strong>, no anonimización total. Mientras exista la clave, el archivo sigue siendo un dato personal para el Reglamento General de Protección de Datos (RGPD). Reduce mucho el riesgo, pero no sustituye a elegir una herramienta de IA adecuada.</li>
-      <li>Guarda la clave en tu equipo. Nunca la subas a la IA ni la envíes junto al archivo anónimo.</li>
+      <li>Esto es <b>seudonimización</b>, no anonimización total. Mientras exista la clave, el archivo sigue siendo un dato personal para el Reglamento General de Protección de Datos (RGPD). Reduce mucho el riesgo, pero no sustituye a elegir una herramienta de IA adecuada.</li>
+      <li>Guarda la clave en tu equipo. Nunca la subas a la IA ni la envíes junto al otro archivo.</li>
       <li>Hay columnas que identifican sin ser un nombre: un puesto único, un pueblo pequeño, una fecha exacta. Generalízalas o elimínalas.</li>
-      <li>La detección automática de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta. Revisa el archivo anónimo antes de usarlo.</li>
-      <li>Consulta qué herramientas admiten datos personales en la <a href="../herramientas-ia/">tabla de herramientas de IA</a>.</li>
+      <li>La detección de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta: los nombres escritos en un comentario no se detectan. Revisa el archivo antes de usarlo.</li>
+      <li>La primera fila se lee como títulos. Las fórmulas se guardan con su resultado y se pierden los formatos.</li>
+      <li>Consulta qué herramientas admiten datos personales en la <a href="/herramientas-ia/">tabla de herramientas de IA</a>.</li>
     </ul>
+    <p class="note">¿Necesitas algo parecido adaptado a tu empresa? <a href="/contacto/">Cuéntamelo</a>.</p>
   </section>
+
+  <p class="pie">Herramienta gratuita de <a href="/">Olga Gutiérrez González</a>. Sin cookies ni rastreadores. <a href="/privacidad/">Privacidad</a> · <a href="/aviso-legal/">Aviso legal</a></p>
 </main>
+<script src="xlsx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
