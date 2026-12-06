@@ -33,13 +33,14 @@
   .tabla td.muestra{color:var(--muted);font-size:.86rem;word-break:break-word}
   .tabla select{font:inherit;font-size:.93rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
   .tabla tr.ac-id td:first-child{border-left:4px solid var(--accent)}
+  .tabla tr.ac-codigo td:first-child{border-left:4px solid var(--brand-2)}
   .tabla tr.ac-eliminar td:first-child{border-left:4px solid #a12622}
   .tabla tr.ac-generalizar td:first-child{border-left:4px solid var(--oro)}
   .tabla tr.ac-mantener td:first-child{border-left:4px solid var(--line)}
   .leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 4px;font-size:.9rem}
   .leyenda div{border-left:4px solid var(--line);padding:2px 0 2px 10px;line-height:1.4}
   .leyenda b{display:block}
-  .leyenda .l-id{border-color:var(--accent)} .leyenda .l-gen{border-color:var(--oro)} .leyenda .l-eli{border-color:#a12622}
+  .leyenda .l-id{border-color:var(--accent)} .leyenda .l-gen{border-color:var(--oro)} .leyenda .l-eli{border-color:#a12622} .leyenda .l-cod{border-color:var(--brand-2)}
   .opcion{display:flex;gap:10px;align-items:flex-start;margin:10px 0;line-height:1.45}
   .opcion input{margin-top:5px}
   .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -107,10 +108,11 @@
     <h2 id="t2"><span class="n">2</span>Decide qué hacer con cada columna</h2>
     <p>Te propongo una opción según el título y el contenido de cada columna. <b>Revísalas</b> antes de seguir.</p>
     <div class="leyenda">
-      <div class="l-id"><b>Sustituir por ID</b>Lo que identifica a la persona: nombre, DNI, correo, teléfono. Pasa a la clave.</div>
+      <div class="l-id"><b>ID de persona</b>Lo que identifica a la persona de cada fila: nombre, DNI, correo, teléfono. Todo junto se cambia por un único ID_registro.</div>
+      <div class="l-cod"><b>Código</b>Clientes, proveedores, personas de contacto, códigos internos… Cada valor distinto recibe su propio código (CLI-7K3P9Q), siempre el mismo.</div>
       <div class="l-gen"><b>Generalizar</b>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</div>
       <div class="l-eli"><b>Eliminar</b>No aparece en ningún archivo.</div>
-      <div><b>Mantener</b>Pasa tal cual al archivo para la IA.</div>
+      <div><b>Mantener</b>Pasa tal cual al archivo para la IA (con la casilla de abajo, tapando los datos que encuentre dentro).</div>
     </div>
     <div class="tabla columnas">
       <table>
@@ -118,7 +120,7 @@
         <tbody id="columnas"></tbody>
       </table>
     </div>
-    <label class="opcion"><input id="enmascarar" type="checkbox" checked><span>Buscar también correos, teléfonos, DNI/NIE, IBAN y tarjetas <b>dentro</b> de las columnas que se mantienen, y taparlos.</span></label>
+    <label class="opcion"><input id="enmascarar" type="checkbox" checked><span>Buscar <b>dentro</b> de las columnas que se mantienen los nombres y datos de las columnas cambiadas, además de correos, teléfonos, DNI/NIE, IBAN y tarjetas, y taparlos.</span></label>
     <div class="acciones"><button id="generar" type="button" class="btn primary">Preparar archivos</button></div>
     <p id="aviso2" class="aviso" role="status"></p>
   </section>
@@ -138,8 +140,8 @@
 
   <section class="paso" id="paso4" aria-labelledby="t4">
     <h2 id="t4"><span class="n">4</span>Vuelve a identificar los resultados</h2>
-    <p>Cuando la IA te devuelva un archivo que conserve la columna <b>ID_registro</b>, únelo con tu clave para recuperar los datos originales.</p>
-    <label class="bloque" for="resultado">Archivo de resultados (Excel o CSV con ID_registro)</label>
+    <p>Cuando la IA te devuelva un archivo, únelo con tu clave: si conserva la columna <b>ID_registro</b>, vuelven las columnas de la persona, y cualquier código (CLI-…, PER-…) se cambia por el dato original, también dentro de los textos.</p>
+    <label class="bloque" for="resultado">Archivo de resultados (Excel o CSV)</label>
     <input id="resultado" type="file" accept=".xlsx,.csv,.txt,text/csv">
     <label class="bloque" for="clave">Archivo de clave</label>
     <input id="clave" type="file" accept=".xlsx,.csv,.txt,text/csv">

@@ -71,22 +71,29 @@ function enmascararTexto(texto) {
   return t;
 }
 
+/* Reglas por el título de la columna, en orden: gana la primera que encaja. */
 const PISTAS_NOMBRE = [
-  { re: /nombre|apellido|name|alumn|cliente|usuari|persona|contacto|tutor|padre|madre/i, accion: "id" },
-  { re: /dni|nie|nif|pasaporte|documento|ss\b|seguridad social/i, accion: "id" },
-  { re: /mail|correo|tel[eé]f|m[oó]vil|phone|whatsapp/i, accion: "id" },
-  { re: /direcci[oó]n|domicilio|calle|address|iban|cuenta|tarjeta/i, accion: "eliminar" },
-  { re: /nacimiento|fecha|birth/i, accion: "generalizar" },
-  { re: /\bedad\b|age\b/i, accion: "generalizar" },
-  { re: /c[oó]digo postal|\bcp\b|postal/i, accion: "generalizar" }
+  { re: /search|cache|foto|logo|imagen|firma|contrase|password/i, accion: "eliminar" },
+  { re: /\bdni\b|\bnie\b|\bnif\b|\bcif\b|pasaporte|documento|seguridad social|\bss\b|\bnss\b/i, accion: "id" },
+  { re: /mail|correo|tel[eé]f|m[oó]vil|phone|whatsapp|\bfax\b/i, accion: "id" },
+  { re: /direcci[oó]n|domicilio|calle|address|iban|cuenta bancaria|c[oó]digo cuenta|tarjeta|swift|\bbic\b|matr[ií]cula/i, accion: "eliminar" },
+  { re: /instagram|tiktok|twitter|facebook|linkedin|youtube|\bweb\b|\burl\b|redes sociales/i, accion: "eliminar" },
+  { re: /nacimiento|fecha|birth|\bedad\b|\bage\b|c[oó]digo postal|\bcp\b|postal/i, accion: "generalizar" },
+  // Columnas que describen, no identifican: tipo de cliente, canal de contacto…
+  { re: /tipo|motivo|canal|estado|categor|sector|actividad|periodicidad|solicitud|forma de|r[eé]gimen|tarifa|cargo|puesto/i, accion: "mantener" },
+  // Códigos internos que enlazan con otro programa (CRM, ERP…): se cambian por otro código
+  { re: /^id$|\bid\b|c[oó]digo (de )?(cliente|socio|alumn|paciente|emplead|usuari)|n[uú]mero de (cliente|socio|expediente|historia)|expediente/i, accion: "codigo" },
+  { re: /^(nombre|nombres|apellidos?|nombre y apellidos|nombre completo|name|full name)$|apellido|alumn|paciente|usuari|tutor|padre|madre|emplead|trabajador/i, accion: "id" },
+  { re: /cliente|proveedor|persona|contacto|empresa|denominaci|raz[oó]n social|autorizad|titular|responsable|nombre/i, accion: "codigo" }
 ];
 
 function sugerirAccion(nombreColumna, valores) {
+  const muestra = valores.filter(v => v && String(v).trim()).slice(0, 50);
+  if (!muestra.length) return "eliminar"; // columna vacía
   for (const p of PISTAS_NOMBRE) if (p.re.test(nombreColumna)) return p.accion;
-  const muestra = valores.filter(v => v && v.trim()).slice(0, 50);
   // Columnas cuyo contenido entero es un correo, teléfono o documento
-  const entero = v => /^\[[A-ZÁÉÍÓÚ]+\]$/.test(enmascararTexto(v.trim()));
-  if (muestra.length && muestra.filter(entero).length / muestra.length > 0.5) return "id";
+  const entero = v => /^\[[A-ZÁÉÍÓÚ]+\]$/.test(enmascararTexto(String(v).trim()));
+  if (muestra.filter(entero).length / muestra.length > 0.5) return "id";
   return "mantener";
 }
 
@@ -114,73 +121,159 @@ function generalizar(valor, nombreColumna) {
 
 /* ---------- Seudonimización ---------- */
 
-function nuevoId(usados) {
-  const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function nuevoId(usados, prefijo, largo) {
   let id;
   do {
-    const bytes = new Uint8Array(8);
+    const bytes = new Uint8Array(largo || 8);
     crypto.getRandomValues(bytes);
-    id = "R-" + Array.from(bytes, b => alfabeto[b % alfabeto.length]).join("");
+    id = (prefijo || "R") + "-" + Array.from(bytes, b => ALFABETO[b % ALFABETO.length]).join("");
   } while (usados.has(id));
   usados.add(id);
   return id;
 }
 
-/* acciones: array con "mantener" | "id" | "eliminar" | "generalizar" por columna.
-   Devuelve { anonimo: filas, clave: filas } con cabecera en la primera fila. */
+/* Prefijo de 3 letras a partir del título: «Cliente» → CLI, «Persona de contacto» → PER */
+function prefijoColumna(nombre, usados) {
+  const base = String(nombre).normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 3) || "COD";
+  let p = base === "R" ? "RR" : base, n = 2;
+  while (usados.has(p)) p = base.slice(0, 2) + n++;
+  usados.add(p);
+  return p;
+}
+
+const escaparRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const normalizar = v => String(v == null ? "" : v).trim().toLowerCase();
+const CABECERA_CLAVE = ["Código", "Columna", "Valor original"];
+
+/* acciones: por columna, "mantener" | "id" | "codigo" | "eliminar" | "generalizar".
+   - "id": todas esas columnas juntas forman a la persona y se cambian por un único ID_registro.
+   - "codigo": cada valor distinto de la columna se cambia por un código propio (CLI-XXXXXX).
+   La clave es una tabla Código | Columna | Valor original.
+   Devuelve { anonimo, clave, personas, codigos, tapados }. */
 function seudonimizar(cabecera, datos, acciones, opciones) {
   const enmascarar = opciones && opciones.enmascararTextos;
   const nombreId = (opciones && opciones.nombreId) || "ID_registro";
   const colsId = acciones.map((a, i) => (a === "id" ? i : -1)).filter(i => i >= 0);
-  const colsSalida = acciones.map((a, i) => (a === "mantener" || a === "generalizar" ? i : -1)).filter(i => i >= 0);
-  const usados = new Set();
-  const porPersona = new Map();
-  const clave = [[nombreId, ...colsId.map(i => cabecera[i])]];
-  const anonimo = [[...(colsId.length ? [nombreId] : []), ...colsSalida.map(i => cabecera[i])]];
+  const colsSalida = acciones.map((a, i) => (["mantener", "generalizar", "codigo"].includes(a) ? i : -1)).filter(i => i >= 0);
+  const usados = new Set(), prefijos = new Set();
+  const porPersona = new Map(), idsFila = [];
+  const codigos = new Map(); // columna → Map(valor normalizado → código)
+  const clave = [CABECERA_CLAVE];
+  const sustituciones = new Map(); // texto original normalizado → código (para buscarlo dentro de otros textos)
 
+  // 1.ª pasada: asignar ID de persona y códigos
+  for (const i of colsSalida) if (acciones[i] === "codigo") codigos.set(i, { prefijo: prefijoColumna(cabecera[i], prefijos), mapa: new Map() });
   for (const fila of datos) {
-    const salida = [];
     if (colsId.length) {
-      const valoresId = colsId.map(i => (fila[i] || "").trim());
+      const valoresId = colsId.map(i => String(fila[i] == null ? "" : fila[i]).trim());
       const llave = valoresId.map(v => v.toLowerCase()).join("\u0001");
       let id = porPersona.get(llave);
       if (!id) {
-        id = nuevoId(usados);
+        id = nuevoId(usados, "R", 8);
         porPersona.set(llave, id);
-        clave.push([id, ...valoresId]);
+        colsId.forEach((c, k) => {
+          if (!valoresId[k]) return;
+          clave.push([id, cabecera[c], valoresId[k]]);
+          if (!sustituciones.has(valoresId[k].toLowerCase())) sustituciones.set(valoresId[k].toLowerCase(), id);
+        });
       }
-      salida.push(id);
+      idsFila.push(id);
     }
+    for (const [i, c] of codigos) {
+      const v = String(fila[i] == null ? "" : fila[i]).trim();
+      if (!v || c.mapa.has(v.toLowerCase())) continue;
+      const cod = nuevoId(usados, c.prefijo, 6);
+      c.mapa.set(v.toLowerCase(), cod);
+      clave.push([cod, cabecera[i], v]);
+      if (!sustituciones.has(v.toLowerCase())) sustituciones.set(v.toLowerCase(), cod);
+    }
+  }
+
+  // Buscador de esos mismos nombres, correos o códigos dentro de los textos que se mantienen
+  let buscador = null;
+  if (enmascarar && sustituciones.size) {
+    const candidatos = [...sustituciones.keys()].filter(v => v.length >= 4 && !/^\d{1,4}$/.test(v)).sort((a, b) => b.length - a.length);
+    if (candidatos.length) buscador = new RegExp("(?<![\\p{L}\\p{N}])(?:" + candidatos.map(escaparRe).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+  }
+  let tapados = 0;
+  const tapar = texto => {
+    let t = String(texto);
+    if (buscador) t = t.replace(buscador, m => { tapados++; return sustituciones.get(m.toLowerCase()) || "[DATO]"; });
+    const antes = t;
+    t = enmascararTexto(t);
+    if (t !== antes) tapados++;
+    return t;
+  };
+
+  // 2.ª pasada: escribir el archivo para la IA
+  const anonimo = [[...(colsId.length ? [nombreId] : []), ...colsSalida.map(i => cabecera[i])]];
+  datos.forEach((fila, n) => {
+    const salida = colsId.length ? [idsFila[n]] : [];
     for (const i of colsSalida) {
       let v = fila[i] == null ? "" : fila[i];
       if (acciones[i] === "generalizar") v = generalizar(v, cabecera[i]);
-      else if (enmascarar) v = enmascararTexto(v);
+      else if (acciones[i] === "codigo") v = String(v).trim() ? codigos.get(i).mapa.get(String(v).trim().toLowerCase()) : "";
+      else if (enmascarar) v = tapar(v);
       salida.push(v);
     }
     anonimo.push(salida);
-  }
-  return { anonimo, clave };
+  });
+  return { anonimo, clave, personas: porPersona.size, codigos: [...codigos.values()].reduce((s, c) => s + c.mapa.size, 0), tapados };
 }
 
-/* Vuelve a unir un archivo con ID (p. ej., el resultado de una IA) con la clave guardada. */
+/* Vuelve a poner los datos originales en un archivo devuelto por la IA.
+   Añade delante las columnas de la persona (si hay ID_registro) y cambia todos los códigos,
+   también los que la IA haya escrito dentro de un texto. Admite la clave antigua (una fila por persona). */
 function reidentificar(filasResultado, filasClave) {
-  const cabR = filasResultado[0], cabC = filasClave[0];
-  const nombreId = cabC[0];
-  const colR = cabR.findIndex(h => h.trim().toLowerCase() === nombreId.trim().toLowerCase());
-  if (colR < 0) throw new Error("El archivo de resultados no tiene la columna «" + nombreId + "».");
-  const mapa = new Map(filasClave.slice(1).map(f => [f[0], f.slice(1)]));
-  const salida = [[...cabC.slice(1), ...cabR]];
-  let sinClave = 0;
-  for (const f of filasResultado.slice(1)) {
-    const orig = mapa.get((f[colR] || "").trim());
-    if (!orig) sinClave++;
-    salida.push([...(orig || cabC.slice(1).map(() => "")), ...f]);
+  const cabR = filasResultado[0].map(h => String(h));
+  const cabC = filasClave[0].map(h => String(h).trim());
+  const personas = new Map(), valores = new Map(), columnasPersona = [];
+  if (cabC.length === 3 && cabC[0] === CABECERA_CLAVE[0] && cabC[1] === CABECERA_CLAVE[1]) {
+    for (const [cod, col, val] of filasClave.slice(1)) {
+      const c = String(cod).trim();
+      if (!c) continue;
+      if (/^R-/.test(c)) {
+        if (!columnasPersona.includes(col)) columnasPersona.push(col);
+        if (!personas.has(c)) personas.set(c, {});
+        personas.get(c)[col] = val;
+        if (!valores.has(c)) valores.set(c, val);
+      } else valores.set(c, val);
+    }
+  } else {
+    // Clave antigua: ID_registro | columnas de la persona
+    columnasPersona.push(...cabC.slice(1));
+    for (const f of filasClave.slice(1)) {
+      const o = {}; cabC.slice(1).forEach((h, k) => (o[h] = f[k + 1]));
+      personas.set(String(f[0]).trim(), o);
+      valores.set(String(f[0]).trim(), f[1]);
+    }
   }
-  return { filas: salida, sinClave };
+  const colR = cabR.findIndex(h => /^id_registro$/i.test(h.trim()));
+  if (colR < 0 && !valores.size) throw new Error("La clave está vacía.");
+  const patron = /\b[A-Z][A-Z0-9]{0,2}-[A-Z2-9]{6,8}\b/g;
+  let sinClave = 0, cambiados = 0;
+  const salida = [[...(colR >= 0 ? columnasPersona : []), ...cabR]];
+  for (const f of filasResultado.slice(1)) {
+    const izquierda = [];
+    if (colR >= 0) {
+      const p = personas.get(String(f[colR] || "").trim());
+      if (!p) sinClave++;
+      for (const c of columnasPersona) izquierda.push(p ? p[c] ?? "" : "");
+    }
+    const resto = f.map((v, k) => {
+      if (k === colR) return v;
+      return String(v == null ? "" : v).replace(patron, m => (valores.has(m) ? (cambiados++, valores.get(m)) : m));
+    });
+    salida.push([...izquierda, ...resto]);
+  }
+  if (colR < 0 && !cambiados) throw new Error("No se ha encontrado ninguna columna ID_registro ni ningún código de la clave en el archivo de resultados.");
+  return { filas: salida, sinClave, cambiados };
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { decodificar, detectarSeparador, parsearCSV, aCSV, enmascararTexto, sugerirAccion, generalizar, seudonimizar, reidentificar };
+  module.exports = { decodificar, detectarSeparador, parsearCSV, aCSV, enmascararTexto, sugerirAccion, generalizar, seudonimizar, reidentificar, prefijoColumna };
 }
 
 /* ---------- Interfaz ---------- */
@@ -189,7 +282,8 @@ if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const ACCIONES = [
     ["mantener", "Mantener"],
-    ["id", "Sustituir por ID"],
+    ["id", "ID de persona"],
+    ["codigo", "Código"],
     ["generalizar", "Generalizar"],
     ["eliminar", "Eliminar"]
   ];
@@ -340,8 +434,8 @@ if (typeof document !== "undefined") {
     if (!estado) return;
     const acciones = [...document.querySelectorAll("#columnas select")].map(s => s.value);
     if (acciones.every(a => a === "eliminar")) { aviso("aviso2", "Has eliminado todas las columnas.", "error"); return; }
-    const { anonimo, clave } = seudonimizar(estado.cabecera, estado.datos, acciones, { enmascararTextos: $("enmascarar").checked });
-    const conClave = clave[0].length > 1;
+    const { anonimo, clave, personas, codigos, tapados } = seudonimizar(estado.cabecera, estado.datos, acciones, { enmascararTextos: $("enmascarar").checked });
+    const conClave = clave.length > 1;
     salidas = {
       anonimo: empaquetar(anonimo, "Para la IA"),
       clave: conClave ? empaquetar(clave, "Clave") : null,
@@ -350,9 +444,13 @@ if (typeof document !== "undefined") {
     pintarVista(anonimo);
     $("bajarClave").hidden = !conClave;
     $("aviso2").textContent = ""; $("aviso4").textContent = "";
-    aviso("aviso3", conClave
-      ? (anonimo.length - 1) + " filas y " + (clave.length - 1) + " personas distintas. Descarga los dos archivos y guarda la clave aparte."
-      : (anonimo.length - 1) + " filas. No has marcado columnas para sustituir por ID, así que no hay clave.");
+    const partes = [(anonimo.length - 1) + " filas"];
+    if (personas) partes.push(personas + " personas distintas");
+    if (codigos) partes.push(codigos + " valores cambiados por código");
+    if (tapados) partes.push(tapados + " textos con datos tapados");
+    aviso("aviso3", partes.join(", ") + ". " + (conClave
+      ? "Descarga los dos archivos y guarda la clave aparte."
+      : "No has marcado columnas para cambiar por ID o código, así que no hay clave."));
     $("paso3").hidden = false;
     $("paso3").scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -379,11 +477,11 @@ if (typeof document !== "undefined") {
     if (!fr || !fc) { aviso("aviso5", "Elige los dos archivos.", "error"); return; }
     try {
       const r = await leerArchivo(fr), c = await leerArchivo(fc);
-      const { filas, sinClave } = reidentificar(r.filas, c.filas);
+      const { filas, sinClave, cambiados } = reidentificar(r.filas, c.filas);
       const base = fr.name.replace(/\.[^.]+$/, "") + "_identificado";
       if (r.sep) descargar(base + ".csv", aCSV(filas, r.sep), "text/csv;charset=utf-8");
       else descargar(base + ".xlsx", crearXLSX([["Resultados", filas]]), MIME_XLSX);
-      aviso("aviso5", "Descargado el archivo con los datos originales (" + (filas.length - 1) + " filas" + (sinClave ? "; " + sinClave + " filas sin coincidencia en la clave" : "") + ").", "bien");
+      aviso("aviso5", "Descargado el archivo con los datos originales (" + (filas.length - 1) + " filas" + (cambiados ? ", " + cambiados + " códigos recuperados" : "") + (sinClave ? "; " + sinClave + " filas sin coincidencia en la clave" : "") + ").", "bien");
       $("resultado").value = ""; $("clave").value = "";
     } catch (err) {
       aviso("aviso5", err.message, "error");
