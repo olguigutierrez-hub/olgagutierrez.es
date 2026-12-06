@@ -399,3 +399,5 @@ section:has(>.wrap>.callout){padding-top:28px}
 /* Casilla de consentimiento: el texto fluye en una sola columna */
 .form .consent{display:block;position:relative;padding-left:28px}
 .form .consent input{position:absolute;left:0;top:0;margin-top:5px}
+.btn.tel{display:inline-flex;align-items:center;gap:8px}
+.btn.tel svg.i{color:#fff}
