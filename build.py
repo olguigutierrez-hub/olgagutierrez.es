@@ -520,8 +520,8 @@ def p_mentoring():
         </ol>
       </div>
       <div class="card" style="margin-top:20px">
-        <h2>Acreditación</h2>
-        <p>Mentora organizacional acreditada por la Red de Mentoring de España (programa «Mujeres con S», 2022) y mentora acreditada de Gijón Impulsa desde 2016.</p>
+        <h2>Acreditaciones y homologaciones</h2>
+        <p>Mentora organizacional acreditada por la Red de Mentoring de España (programa «Mujeres con S», 2022), mentora acreditada de Gijón Impulsa desde 2016, consultora homologada por la Escuela de Organización Industrial (EOI) en TIC, marketing y creación de empresas y experta homologada en el listado de consultores de la Cámara de Comercio.</p>
       </div>
       <div class="btns"><a class="btn primary" href="/contacto/">Quiero una mentoría</a></div>
     </div>
