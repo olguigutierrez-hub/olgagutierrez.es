@@ -15,9 +15,15 @@ document.addEventListener("DOMContentLoaded",()=>{
     const bar=document.createElement("a");
     bar.className="barra-cta";bar.href="/contacto/#dolor";
     bar.innerHTML='<span>¿Un dolor de cabeza digital?</span><b>Escríbeme</b>';
-    document.body.appendChild(bar);document.body.classList.add("con-barra");
+    const wrap=document.createElement("div");wrap.className="barra-wrap";
+    const wa=document.createElement("a");wa.className="barra-wa";wa.target="_blank";wa.rel="noopener";
+    wa.href="https://wa.me/34985330480?text=Hola%20Olga%2C%20te%20escribo%20desde%20tu%20web";
+    wa.setAttribute("aria-label","Escríbeme por WhatsApp");
+    wa.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 1.8.8-.3 1.6c-3.8.3-7.7-3.6-7.4-7.4l1.6-.3.8 1.8z"/></svg>';
+    wrap.appendChild(bar);wrap.appendChild(wa);
+    document.body.appendChild(wrap);document.body.classList.add("con-barra");
     const foot=document.querySelector(".site-foot");let pie=false;
-    const upd=()=>bar.classList.toggle("ver",window.scrollY>window.innerHeight*0.6&&!pie);
+    const upd=()=>wrap.classList.toggle("ver",window.scrollY>window.innerHeight*0.6&&!pie);
     if(foot&&"IntersectionObserver" in window)new IntersectionObserver(es=>{pie=es[0].isIntersecting;upd()}).observe(foot);
     window.addEventListener("scroll",upd,{passive:true});upd();
   }

@@ -361,19 +361,27 @@ section:has(>.wrap>.callout){padding-top:28px}
   .hero-card .n{min-width:0}
   .hero-card .t{font-size:.84rem}
 }
-/* Barra fija «Escríbeme» (solo móvil) */
-.barra-cta{display:none}
+/* Barra fija «Escríbeme» + WhatsApp (solo móvil) */
+.barra-wrap{display:none}
 @media (max-width:700px){
-  .barra-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;align-items:center;justify-content:space-between;gap:12px;
-    padding:12px 14px 12px 18px;border-radius:16px;background:var(--brand);color:#fff;text-decoration:none;font-size:.92rem;
-    box-shadow:0 14px 30px -12px rgba(15,76,92,.7);transform:translateY(130%);transition:transform .3s ease}
-  .barra-cta.ver{transform:none}
-  .barra-cta b{background:var(--accent);padding:8px 16px;border-radius:999px;white-space:nowrap}
+  .barra-wrap{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;transform:translateY(140%);transition:transform .3s ease}
+  .barra-wrap.ver{transform:none}
+  .barra-cta{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 10px 10px 16px;border-radius:16px;background:var(--brand);color:#fff;text-decoration:none;font-size:.88rem;line-height:1.25;
+    box-shadow:0 14px 30px -12px rgba(15,76,92,.7)}
+  .barra-cta b{background:var(--accent);padding:8px 14px;border-radius:999px;white-space:nowrap}
   .barra-cta:hover{color:#fff}
+  .barra-wa{flex:none;width:56px;border-radius:16px;background:#178444;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(23,132,68,.8)}
+  .barra-wa:hover{background:#11683a;color:#fff}
   body.con-barra .site-foot{padding-bottom:96px}
 }
-@media (prefers-reduced-motion:reduce){.barra-cta{transition:none}}
-@media print{.barra-cta{display:none}}
+@media (max-width:360px){.barra-cta span{display:none}.barra-cta{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.barra-wrap{transition:none}}
+@media print{.barra-wrap{display:none}}
+/* Botón WhatsApp */
+.btn.wa,.btn.wa:not(.primary){background:#178444;border-color:#178444;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.btn.wa:hover{background:#11683a;border-color:#11683a;color:#fff}
+.btn.wa svg.i{color:#fff}
 /* Aro dorado como sello: llamada final, cabeceras interiores y foto de Sobre mí */
 .callout{position:relative;overflow:hidden;isolation:isolate}
 .callout>*{position:relative;z-index:1}
@@ -388,3 +396,6 @@ section:has(>.wrap>.callout){padding-top:28px}
   .page-head.con-aro>.wrap::after{width:70px;height:70px;border-width:8px;right:12px;top:-30px}
   .foto-aro::after{width:70px;height:70px;border-width:10px;right:-16px;top:-16px}
 }
+/* Casilla de consentimiento: el texto fluye en una sola columna */
+.form .consent{display:block;position:relative;padding-left:28px}
+.form .consent input{position:absolute;left:0;top:0;margin-top:5px}
