@@ -99,6 +99,7 @@ def page(path, title, description, body, *, schema=None):
         <ul>
           <li><a href="mailto:{EMAIL}">{ic("mail")} {EMAIL}</a></li>
           <li><a href="{LINKEDIN}" rel="me noopener" target="_blank">{ic("linkedin")} LinkedIn</a></li>
+          <li class="social"><a href="https://x.com/Olguigu" rel="me noopener" target="_blank">X</a> · <a href="https://www.instagram.com/olguigu" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/olguigu" rel="me noopener" target="_blank">Facebook</a></li>
           <li><a href="/contacto/#dolor">¿Cuál es tu mayor dolor de cabeza?</a></li>
         </ul>
       </div>
@@ -134,7 +135,7 @@ PERSON = {
     "email": "mailto:" + EMAIL,
     "jobTitle": "Consultora en transformación digital, gestión de proyectos y gobernanza del dato",
     "address": {"@type": "PostalAddress", "addressLocality": "Gijón", "addressRegion": "Asturias", "addressCountry": "ES"},
-    "sameAs": [LINKEDIN, "https://twitter.com/Olguigu"],
+    "sameAs": [LINKEDIN, "https://x.com/Olguigu", "https://www.instagram.com/olguigu", "https://www.facebook.com/olguigu"],
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de Oviedo"},
     "knowsAbout": ["Transformación digital", "Gobernanza del dato", "Gestión de proyectos", "PMO", "Pymes", "Inteligencia artificial", "RGPD"],
 }
@@ -361,7 +362,7 @@ def p_home():
           <div class="sum"><span class="tag">Transformación digital · Consultoría</span><h3>Consultora independiente, desde 2013</h3><span class="more">Ver detalle</span></div>
         </summary>
         <div class="case-body">
-          <div class="figs"><div class="fig"><b>+30</b><span>proyectos de mentoring</span></div><div class="fig"><b>330 h</b><span>de asesoramiento en Andalucía Emprende (2021)</span></div><div class="fig"><b>2019</b><span>ponente de las oficinas Acelera Pyme</span></div></div>
+          <div class="figs"><div class="fig"><b>+50</b><span>personas emprendedoras y pymes en mentoring</span></div><div class="fig"><b>330 h</b><span>de asesoramiento en Andalucía Emprende (2021)</span></div><div class="fig"><b>2019</b><span>ponente de las oficinas Acelera Pyme</span></div></div>
           <div><p>Consultoría de transformación digital, marketing y calidad para pymes, personas autónomas e instituciones.</p>
           <ul class="ticks"><li>Consultora homologada por la EOI en TIC, marketing y creación de empresas</li><li>Mentora de Gijón Impulsa desde 2016, Andalucía Emprende y Tenerife</li><li>Diseño de planes formativos y proyectos para convocatorias autonómicas y nacionales</li><li>Oficinas Acelera Pyme del COIIAS y de las Cámaras de Gijón y León</li><li>Formación online para el SEXPE con FEVAL (2021-2025) y digitalización del comercio con mentoring 1 a 1 a agentes locales con Extremadura Avante</li><li>Programas de digitalización en Asturias, Andalucía, Extremadura, Canarias, Castilla y León, Cantabria y Madrid</li></ul></div>
         </div>
@@ -390,7 +391,7 @@ def p_home():
       </details>
       <details class="card case-d">
         <summary>
-          <div class="fig key"><b>+30</b><span>proyectos de mentoring acompañados</span></div>
+          <div class="fig key"><b>+50</b><span>personas emprendedoras y pymes acompañadas</span></div>
           <div class="sum"><span class="tag">Mentoring</span><h3>Mentora de emprendimiento, desde 2016</h3><span class="more">Ver detalle</span></div>
         </summary>
         <div class="case-body">
@@ -501,7 +502,7 @@ def p_mentoring():
   <div class="wrap">
     <p class="eyebrow">Mentoring</p>
     <h1>Acompañar a quien emprende</h1>
-    <p class="lead">Desde 2016 acompaño a personas emprendedoras y a pequeñas empresas en programas públicos de Asturias, Andalucía, Extremadura y Canarias. Más de 30 proyectos acompañados, desde la idea hasta la validación con clientes.</p>
+    <p class="lead">Desde 2016 acompaño a personas emprendedoras y a pequeñas empresas en programas públicos de Asturias, Andalucía, Extremadura y Canarias. Más de 50 personas emprendedoras y pymes acompañadas en mentoring individual, desde la idea hasta la validación con clientes, y programas grupales con Gijón Impulsa, Mentiona, FEDA, ASATA y Generación Digital.</p>
     <p class="msg" style="font-style:italic;color:var(--brand);font-size:1.1rem;max-width:62ch">Las preguntas son difíciles de responder, a veces. Pero más difícil es saber hacer las preguntas correctas.</p>
   </div>
 </section>
@@ -528,7 +529,7 @@ def p_mentoring():
 </section>
 """
     return page("/mentoring/", "Mentoring para personas emprendedoras",
-                "Mentora acreditada de Gijón Impulsa desde 2016 y de la Red de Mentoring de España. Más de 30 proyectos acompañados en Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Extremadura Avante, Emprendamos Asturias y Mentiona.",
+                "Mentora acreditada de Gijón Impulsa desde 2016 y de la Red de Mentoring de España. Más de 50 personas emprendedoras y pymes acompañadas en Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Extremadura Avante, Emprendamos Asturias y Mentiona.",
                 body)
 
 
@@ -560,7 +561,7 @@ def p_sobre():
           <li><b>Consultora independiente desde 2013:</b> seguí asesorando a Agencia Domingo y a ASOCIAS.</li>
           <li>Marca personal @olguigu, los proyectos Social Mas y el blog Social House Manager.</li>
           <li>Social media manager de Punto Mom (primera edición) y de Blogever.</li>
-          <li>Comunicación y difusión de <a href="https://www.startupgrind.com/asturias/" target="_blank" rel="noopener">Startup Grind Asturias</a>, <a href="https://www.ted.com/tedx/events/17896" target="_blank" rel="noopener">TEDxGijón</a>, <a href="https://www.ted.com/tedx/events/19533" target="_blank" rel="noopener">TEDxGijón Youth</a> y <a href="https://www.ted.com/tedx/events/20382" target="_blank" rel="noopener">TEDxAvilésWomen</a>.</li>
+          <li>Comunicación y difusión de <a href="https://www.startupgrind.com/asturias/" target="_blank" rel="noopener">Startup Grind Asturias</a>, <a href="https://www.ted.com/tedx/events/17896" target="_blank" rel="noopener">TEDxGijón</a> (2013–2019), <a href="https://www.ted.com/tedx/events/19533" target="_blank" rel="noopener">TEDxGijón Youth</a> y <a href="https://www.ted.com/tedx/events/20382" target="_blank" rel="noopener">TEDxAvilésWomen</a>, y participación en Agile Open Spain 2015.</li>
           <li>Máster en Social Media Management y evaluadora EFQM (2013).</li>
         </ul>
       </li>
@@ -680,7 +681,7 @@ def p_charlas():
   <div class="wrap">
     <div class="section-head"><h2>Entidades con las que he trabajado</h2></div>
     <div class="grid g2">{ents}</div>
-    <p class="muted" style="margin-top:20px">También he colaborado en programas de SEDIA y Red.es, la Oficina de Transformación Digital de Asturias (COIIAS) y el curso online gratuito «Transformación digital y nuevos modelos de negocio».</p>
+    <p class="muted" style="margin-top:20px">También he colaborado en programas de SEDIA y Red.es, la Oficina de Transformación Digital de Asturias (COIIAS) y el curso online gratuito «Transformación digital y nuevos modelos de negocio» del COIIAS (ediciones <a href="https://formacion.coiias.es/course/view.php?id=4" target="_blank" rel="noopener">2021-2023</a> y <a href="https://formacion.coiias.es/course/view.php?id=100" target="_blank" rel="noopener">2023-2025</a>).</p>
   </div>
 </section>
 """
@@ -783,8 +784,8 @@ def p_herramientas():
     tools = [
         ("ok", "Disponible", "Herramientas de IA y RGPD para pymes", "/herramientas-ia/",
          "Más de 60 herramientas de inteligencia artificial: para qué sirve cada una en una pequeña empresa, cuánto cuesta, si cumple el RGPD y vídeos explicativos."),
-        ("", "En preparación", "Minimizador de datos personales", None,
-         "Quita o enmascara los datos personales de un documento antes de compartirlo. Funciona en tu navegador: el archivo no sale de tu ordenador."),
+        ("ok", "Versión de prueba", "Seudonimizar un archivo antes de usar una IA", "/anonimizar/",
+         "Sustituye nombres, correos, teléfonos y otros datos personales de un CSV por códigos antes de subirlo a una IA. Funciona en tu navegador: el archivo no sale de tu ordenador."),
         ("", "En preparación", "Plantilla «Herramientas, propietario y accesos»", None,
          "Hoja de cálculo para saber qué herramientas usa tu empresa, de quién es cada cuenta y quién tiene acceso."),
         ("", "En preparación", "Checklist «¿Mide tu web los contactos?»", None,
@@ -963,7 +964,7 @@ def main():
         f = OUT / old / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(redirect_page(new), encoding="utf-8")
-    urls = [p for p, _ in NAV] + ["/contacto/", "/herramientas-ia/", "/privacidad/", "/aviso-legal/"]
+    urls = [p for p, _ in NAV] + ["/contacto/", "/herramientas-ia/", "/anonimizar/", "/privacidad/", "/aviso-legal/"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
