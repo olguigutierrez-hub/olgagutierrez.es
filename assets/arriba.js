@@ -2,7 +2,7 @@
 (function(){
   if(document.querySelector(".arriba"))return;
   var css=".arriba{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;"+
-    "background:#d35f00;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);"+
+    "background:#c05600;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);"+
     "opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}"+
     ".arriba.ver{opacity:1;transform:none;pointer-events:auto}.arriba:hover{background:#a94c00}"+
     ".arriba:focus-visible{outline:3px solid #0f4c5c;outline-offset:3px}"+
