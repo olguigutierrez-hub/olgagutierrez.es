@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://olgagutierrez.es/</loc></url>
+  <url><loc>https://olgagutierrez.es/servicios/</loc></url>
+  <url><loc>https://olgagutierrez.es/mentoring/</loc></url>
+  <url><loc>https://olgagutierrez.es/sobre-mi/</loc></url>
+  <url><loc>https://olgagutierrez.es/charlas/</loc></url>
+  <url><loc>https://olgagutierrez.es/prensa/</loc></url>
+  <url><loc>https://olgagutierrez.es/herramientas/</loc></url>
+  <url><loc>https://olgagutierrez.es/contacto/</loc></url>
   <url><loc>https://olgagutierrez.es/herramientas-ia/</loc></url>
+  <url><loc>https://olgagutierrez.es/anonimizar/</loc></url>
+  <url><loc>https://olgagutierrez.es/privacidad/</loc></url>
+  <url><loc>https://olgagutierrez.es/aviso-legal/</loc></url>
 </urlset>

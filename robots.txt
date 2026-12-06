@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /anonimizar/
+Allow: /
 Sitemap: https://olgagutierrez.es/sitemap.xml
