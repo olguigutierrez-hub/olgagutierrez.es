@@ -5,7 +5,7 @@ SITE = pathlib.Path(__file__).parent / "site"; OUT = SITE.parent / "preview"
 PAGES = ["index.html","servicios/index.html","mentoring/index.html","sobre-mi/index.html","charlas/index.html","prensa/index.html",
          "herramientas/index.html","herramientas-ia/index.html","contacto/index.html","privacidad/index.html","aviso-legal/index.html"]
 if OUT.exists(): shutil.rmtree(OUT)
-for rel in PAGES + ["assets/olga-gutierrez.jpg","assets/estilo.css","assets/web.js","assets/favicon.svg","herramientas-ia/data.csv"]:
+for rel in PAGES + ["assets/olga-gutierrez.jpg","assets/olga-avatar.webp","assets/estilo.css","assets/web.js","assets/favicon.svg","assets/fonts/inter.woff2","assets/fonts/inter-italic.woff2","assets/fonts/kalam.woff2","assets/fonts/kalam-700.woff2","herramientas-ia/data.csv"] + [str(p.relative_to(SITE)) for p in sorted((SITE/"assets/logos").glob("*"))]:
     src = SITE/rel; dst = OUT/rel; dst.parent.mkdir(parents=True, exist_ok=True)
     if not rel.endswith(".html"): shutil.copy(src, dst); continue
     up = "../" * rel.count("/")

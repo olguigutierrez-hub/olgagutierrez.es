@@ -29,14 +29,25 @@ NAV = [
     ("/herramientas/", "Caja de herramientas"),
 ]
 
+# Menú agrupado: tres desplegables y Contacto
+NAV_GROUPS = [
+    ("Qué hago", [("/servicios/", "Servicios"), ("/mentoring/", "Mentoring")]),
+    ("Sobre mí", [("/sobre-mi/", "Trayectoria"), ("/charlas/", "Charlas y formación"), ("/prensa/", "Prensa")]),
+    ("Recursos", [("/herramientas/", "Caja de herramientas"), ("/herramientas-ia/", "Herramientas de IA")]),
+]
+
 def esc(s):
     return html.escape(s, quote=True)
 
 def page(path, title, description, body, *, schema=None):
-    nav = "".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{label}</a></li>'
-        for href, label in NAV
-    )
+    def a(href, label):
+        cur = ' aria-current="page"' if href == path else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    nav = ""
+    for group, links in NAV_GROUPS:
+        active = " active" if any(h == path for h, _ in links) else ""
+        items = "".join(f"<li>{a(h, l)}</li>" for h, l in links)
+        nav += f'<li class="grp{active}"><details><summary>{group}</summary><ul>{items}</ul></details></li>'
     nav += '<li><a class="cta" href="/contacto/">Contacto</a></li>'
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
     full_title = title if path == "/" else f"{title} · Olga Gutiérrez González"
@@ -57,6 +68,7 @@ def page(path, title, description, body, *, schema=None):
 <meta property="og:image" content="{DOMAIN}/assets/olga-gutierrez.jpg">
 <meta name="theme-color" content="#0f4c5c">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/estilo.css">
 {ld}
 </head>
@@ -65,7 +77,7 @@ def page(path, title, description, body, *, schema=None):
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Olga Gutiérrez González, inicio">
-      <span class="logo-mark" aria-hidden="true">OG</span>
+      <img class="logo-mark" src="/assets/olga-avatar.webp" width="38" height="38" alt="">
       <span class="logo-txt">Olga Gutiérrez González<small>@olguigu · Transformación digital y datos</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
@@ -85,8 +97,8 @@ def page(path, title, description, body, *, schema=None):
       <div>
         <h2>Contacto</h2>
         <ul>
-          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="mailto:{EMAIL}">{ic("mail")} {EMAIL}</a></li>
+          <li><a href="{LINKEDIN}" rel="me noopener" target="_blank">{ic("linkedin")} LinkedIn</a></li>
           <li><a href="/contacto/#dolor">¿Cuál es tu mayor dolor de cabeza?</a></li>
         </ul>
       </div>
@@ -151,23 +163,38 @@ SERVICES = [
      "Una persona de referencia para lo digital, sin contratar a tiempo completo."),
 ]
 
-ORGS_HOME = ["Ayuntamiento de Gijón · Gijón Impulsa", "Cámara de Comercio de Gijón", "EOI", "COIIAS",
-             "FADE", "IAAP", "FEVAL", "Onda Cero Asturias", "Grupo ATU", "Dicampus", "ALSA"]
+ORGS_HOME = ["Ayuntamiento de Gijón · Gijón Impulsa", "Cámara de Comercio de Gijón", "EOI", "Grupo ATU", "COIIAS",
+             "Andalucía Emprende", "Extremadura Avante", "FEVAL", "Dicampus", "Agencia Domingo", "ASOCIAS",
+             "Oviedo Emprende", "Valnalón", "Sodeco Nalón", "La Curtidora Avilés", "Andalucía Lab",
+             "La Unión de Inmobiliarias", "Agencia Andaluza de la Energía", "IMFE Málaga", "CyL Digital",
+             "Talento Corporativo", "Dock d_space", "FADE", "IAAP", "ALSA"]
+
+# Logotipos (archivo en src/assets/logos). Si falta el archivo, se muestra el nombre.
+LOGOS = {
+    "Ayuntamiento de Gijón · Gijón Impulsa": "gijon-impulsa.webp", "Cámara de Comercio de Gijón": "camara-gijon.webp",
+    "EOI": "eoi.webp", "COIIAS": "coiias.webp", "FADE": "fade.webp", "IAAP": "iaap.webp", "FEVAL": "feval.webp",
+    "Onda Cero Asturias": "onda-cero.webp", "Grupo ATU": "atu.webp", "Dicampus": "dicampus.webp", "ALSA": "alsa.webp",
+    "Andalucía Emprende": "andalucia-emprende.webp", "Extremadura Avante": "extremadura-avante.webp",
+    "Agencia Domingo": "agencia-domingo.webp", "ASOCIAS": "asocias.webp", "Oviedo Emprende": "oviedo-emprende.webp",
+    "Valnalón": "valnalon.webp", "Sodeco Nalón": "sodeco.webp", "La Curtidora Avilés": "curtidora.webp",
+    "Andalucía Lab": "andalucia-lab.webp", "La Unión de Inmobiliarias": "union-inmobiliarias.webp",
+    "Dock d_space": "dock.webp", "Agencia Andaluza de la Energía": "aae.webp", "IMFE Málaga": "imfe.webp",
+    "CyL Digital": "cyl-digital.webp", "Talento Corporativo": "talento-corporativo.webp",
+}
 
 ORGS_ALL = {
-    "Instituciones": ["Ayuntamiento de Gijón / Gijón Impulsa (CMESA)", "Cámara de Comercio de Gijón", "Cámara de Comercio de Santa Cruz de Tenerife", "Andalucía Emprende",
+    "Instituciones": ["Ayuntamiento de Gijón / Gijón Impulsa (CMESA)", "Cámara de Comercio de Gijón", "Cámara de Comercio de Santa Cruz de Tenerife", "Parque Científico y Tecnológico de Tenerife", "Andalucía Emprende",
                       "IAAP – Instituto Asturiano de Administración Pública", "EOI", "Red Araña / INCYDE",
-                      "FEVAL – Institución Ferial de Extremadura"],
+                      "FEVAL Gestión de Servicios (encargos del SEXPE)", "Extremadura Avante", "Cámara de Comercio de León · Oficina Acelera Pyme", "Cámara de Comercio de Oviedo", "IMFE · Ayuntamiento de Málaga", "IFEF · Ayuntamiento de Cádiz", "CyL Digital", "Agencia Andaluza de la Energía", "Andalucía Lab", "Oviedo Emprende", "Centro de Empresas Valnalón (Langreo)", "Centro de Empresas Sodeco Nalón", "Centro de Empresas La Curtidora (Avilés)", "Asturias Emprende · Principado de Asturias", "Centro de Innovación y Economía en Igualdad (antes Escuela de Emprendedoras)", "CECOEC"],
     "Colegios y asociaciones": ["COIIAS – Colegio Oficial de Ingenieros Industriales del Principado de Asturias",
-                                "FADE – Federación Asturiana de Empresarios", "ASOCIAS", "TEDxGijón", "TEDxAvilésWomen"],
+                                "FADE – Federación Asturiana de Empresarios", "ASOCIAS", "La Unión de Inmobiliarias", "Startup Grind Asturias", "TEDxGijón", "TEDxGijón Youth", "TEDxAvilésWomen"],
     "Redes de mentoring": ["Red de Mentoring de España", "FEDA Mentoring", "Emprendamos Asturias (Red Araña / INCYDE)"],
-    "Centros de formación": ["Grupo ATU", "Dicampus", "NTFOR", "ASATA", "Mentiona", "Talento Corporativo",
-                             "Talent Enterprise", "Forma Avilés", "Meforma", "Escuela de Emprendedoras"],
-    "Empresas": ["ALSA Grupo", "Dock d_space", "Onda Cero Asturias", "Blogever", "Agencia Domingo"],
+    "Centros de formación": ["Grupo ATU", "Dicampus", "CESUGA", "NTFOR", "ASATA", "Mentiona", "Talento Corporativo"],
+    "Empresas": ["ALSA Grupo", "Dock d_space", "Onda Cero Asturias", "Punto Mom", "Blogever", "Agencia Domingo"],
 }
 
 VIDEOS = [
-    ("GefLUGZWMoc", "Teletrabajo: cómo adaptar tu empresa al nuevo entorno con Kit Digital", "Píldora tecnológica"),
+    ("GefLUGZWMoc", "Teletrabajo: cómo adaptar tu empresa al nuevo entorno con Kit Digital", "Oficina Acelera Pyme · Cámara de Comercio de León, 2025"),
     ("xyGHv09etYQ", "Firma digital y sistemas de firma digital", "Píldora tecnológica"),
     ("v4KVoOP8MGU", "Facturación con medios digitales y factura electrónica", "Píldora tecnológica"),
     ("MpX-aJrdhhg", "WhatsApp para marketing, ventas y atención al cliente", "Oficina de Transformación Digital · COIIAS"),
@@ -188,12 +215,15 @@ MENTORING = [
     ("Gijón Impulsa · Ayuntamiento de Gijón", "2016 – hoy",
      "Mentora acreditada en las líneas Incentivo Lean y Aceleración de Proyectos Innovadores. Acompaño a personas emprendedoras en la fase de diseño del producto mínimo viable y en la de validación con clientes, con informes mensuales y un informe final de recomendación.",
      "Proyectos de sectores muy distintos: inmobiliaria online, moda, formación sanitaria, impresión 3D, turismo y, ahora, una aplicación de compañía con IA para personas mayores."),
-    ("Andalucía Emprende · programa Magallanes", "2020 – 2022",
-     "Diagnóstico y hoja de ruta digital para más de veinte proyectos emprendedores andaluces, a través de Dicampus: turismo, hostelería, alimentación, bienestar, formación y ocio.",
-     "Cada proyecto terminó con un plan priorizado de presencia digital, captación de clientes y herramientas."),
-    ("Cámara de Comercio de Santa Cruz de Tenerife", "2023",
-     "Asesoramiento en marketing y publicidad dentro del Programa de Tutorización y Apoyo a las Empresas de Reciente Creación.",
-     "Público objetivo, canales tradicionales y digitales, y herramientas para vender en internet."),
+    ("Andalucía Emprende · Magallanes ICC", "2020 – 2023",
+     "Asesoramiento y hojas de ruta digitales para más de veinte proyectos emprendedores andaluces, y mentoring a proyectos culturales y creativos (Magallanes ICC), a través de Dicampus.",
+     "330 horas de asesoramiento solo en 2021."),
+    ("Tenerife · PCTT y Cámara de Comercio", "2022 – 2023",
+     "Mentora de Talentum Woman (womenIN) del Parque Científico y Tecnológico de Tenerife en 2022 y del Programa de Tutorización y Apoyo a las Empresas de Reciente Creación de la Cámara de Comercio de Santa Cruz de Tenerife en 2023.",
+     "Mentorización y webinarios para emprendedoras y empresas nuevas."),
+    ("Extremadura Avante · comercio minorista", "2021",
+     "Formación en digitalización del comercio minorista (100 h) con mentoring 1 a 1 a agentes locales, a través de Dicampus.",
+     "Acompañamiento individual para llevar lo aprendido a cada comercio y territorio."),
     ("Emprendamos Asturias · Red Araña e INCYDE", "2017 – 2018",
      "Formadora y tutora de personas emprendedoras en el programa de la Fundación INCYDE y las Cámaras de Comercio, cofinanciado por el Fondo Social Europeo.",
      "Acompañamiento desde la idea hasta el plan de empresa."),
@@ -205,41 +235,80 @@ MENTORING = [
      "Formar a quienes van a acompañar a otras personas."),
 ]
 
+
+# ---------------------------------------------------------------- Iconos (SVG propios, sin terceros)
+_IC = {
+ "digital": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ "pmo": '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="m9 14 2 2 4-4"/>',
+ "data": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ "search": '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ "key": '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',
+ "chart": '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+ "megaphone": '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+ "people": '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/>',
+ "shield": '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+ "calendar": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ "sprout": '<path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 5-4 7-9 7z"/>',
+ "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+ "linkedin": '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/>',
+ "award": '<circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/>',
+ "chat": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ "news": '<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/>',
+ "radio": '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
+ "factory": '<path d="M2 20h20V9l-6 4V9l-6 4V4H4z"/><path d="M7 16h2M12 16h2M17 16h2"/>',
+ "bulb": '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+ "pin": '<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+}
+def icon(name, cls="ico"):
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{_IC[name]}</svg></span>')
+def ic(name):
+    return (f'<svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{_IC[name]}</svg>')
+SERVICE_ICONS = ["search", "key", "chart", "megaphone", "people", "shield", "calendar"]
+MENTORING_LINKS = {"Emprendamos Asturias · Red Araña e INCYDE": "https://emprendamosasturias.wordpress.com/"}
+MENTORING_ICONS = ["sprout", "pin", "pin", "pin", "people", "chat", "award"]
+
 # ---------------------------------------------------------------- Páginas
 
 def p_home():
-    pillars = """
+    pillars = f"""
 <div class="grid g3">
   <article class="card pillar">
+    {icon("digital")}
     <span class="tag">Transformación digital</span>
     <h3>Tecnología que la empresa entiende y usa</h3>
-    <p>Elegir, implantar y adoptar herramientas digitales sin perder de vista a las personas que las van a usar.</p>
     <ul><li>Diagnóstico y plan priorizado</li><li>Kit Digital, Acelera Pyme y programas públicos</li><li>Formación de equipos y dirección</li></ul>
   </article>
   <article class="card pillar">
+    {icon("pmo")}
     <span class="tag">Gestión de proyectos · PMO</span>
     <h3>Proyectos que llegan a término</h3>
-    <p>Planificación, indicadores, control documental y coordinación de equipos y proveedores.</p>
     <ul><li>Oficina de proyectos (PMO)</li><li>Cuadros de mando</li><li>Coordinación de equipos grandes</li></ul>
   </article>
   <article class="card pillar">
+    {icon("data")}
     <span class="tag">Gobernanza del dato e IA</span>
     <h3>Datos con dueño, calidad y propósito</h3>
-    <p>Quién es propietario de cada cuenta y cada dato, quién accede, qué se mide y cómo se cumple el RGPD.</p>
     <ul><li>Propiedad de cuentas y accesos</li><li>Medición fiable para decidir</li><li>Uso responsable de la IA</li></ul>
   </article>
 </div>"""
-    orgs = "".join(f"<li>{esc(o)}</li>" for o in ORGS_HOME)
+    def org_li(o):
+        f = LOGOS.get(o)
+        if f and os.path.exists(os.path.join(SRC, "assets", "logos", f)):
+            return f'<li class="logo"><img src="/assets/logos/{f}" alt="{esc(o)}" loading="lazy"></li>'
+        return f'<li class="txt">{esc(o)}</li>'
+    orgs = "".join(org_li(o) for o in ORGS_HOME)
     services = "".join(
-        f'<article class="card service"><h3>{esc(t)}</h3><p class="what">{esc(w)}</p><p class="out">{esc(o)}</p></article>'
-        for t, w, o in SERVICES[:3])
+        f'<article class="card service">{icon(i)}<h3>{esc(t)}</h3><p class="what">{esc(w)}</p></article>'
+        for (t, w, o), i in zip(SERVICES[:3], SERVICE_ICONS))
     body = f"""
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Consultora · Gijón, Asturias</p>
+      <p class="eyebrow">Consultora independiente · Gijón, Asturias</p>
       <h1>Ordeno lo digital de tu empresa para que puedas decidir con datos.</h1>
-      <p class="lead">Soy Olga Gutiérrez González. Acompaño a pymes e instituciones en su transformación digital, en la gestión de sus proyectos y en la gobernanza de sus datos. Llevo más de 25 años trabajando con cada ola tecnológica, desde los primeros sistemas de gestión hasta la inteligencia artificial.</p>
+      <p class="lead hand">Soy Olga Gutiérrez. Transformación digital, gestión de proyectos y gobernanza del dato para pymes e instituciones, con más de 25 años de oficio.</p>
       <div class="btns">
         <a class="btn primary" href="/contacto/#dolor">Cuéntame tu mayor dolor de cabeza</a>
         <a class="btn" href="/servicios/">Ver servicios</a>
@@ -262,9 +331,8 @@ def p_home():
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">En qué trabajo</p>
-      <h2>Tres especialidades, un mismo objetivo: que la tecnología sirva al negocio</h2>
-      <p class="lead">La tecnología es una herramienta. El reto de verdad es la cultura de la organización: quién decide, con qué datos y cómo se trabaja cada día.</p>
-    </div>
+      <h2>Que la tecnología sirva al negocio</h2>
+          </div>
     {pillars}
   </div>
 </section>
@@ -275,52 +343,68 @@ def p_home():
       <p class="eyebrow">Casos</p>
       <h2>Lo que he hecho, con cifras</h2>
     </div>
-    <div class="grid">
-      <article class="card case">
-        <div class="figs">
-          <div class="fig"><b>196</b><span>ediciones</span></div>
-          <div class="fig"><b>5.932</b><span>matriculados</span></div>
-          <div class="fig"><b>3.102</b><span>aptos</span></div>
-          <div class="fig"><b>+115</b><span>docentes coordinados</span></div>
+    <div class="grid cases">
+      <details class="card case-d">
+        <summary>
+          <div class="fig key"><b>196</b><span>ediciones dirigidas desde la PMO</span></div>
+          <div class="sum"><span class="tag">Gestión de proyectos · PMO</span><h3>Generación Digital (Grupo ATU), 2023-2026</h3><span class="more">Ver detalle</span></div>
+        </summary>
+        <div class="case-body">
+          <div class="figs"><div class="fig"><b>5.932</b><span>matriculados</span></div><div class="fig"><b>3.102</b><span>aptos</span></div><div class="fig"><b>+115</b><span>docentes coordinados</span></div></div>
+          <div><p>Jefa de proyecto y responsable de la PMO del programa nacional para pymes de EOI y Red.es, además de consultora tecnológica y profesora especialista: 109 ediciones para directivos y 87 para agentes del cambio.</p>
+          <ul class="ticks"><li>Planificación, KPIs y justificación técnica ante EOI y Red.es</li><li>Selección, formación y coordinación de más de 115 docentes</li><li>Diagnósticos de madurez digital y hojas de ruta tecnológicas</li><li>Docencia en datos y gobernanza de la información, y en el proyecto práctico de transformación digital</li></ul></div>
         </div>
-        <div>
-          <span class="tag">Gestión de proyectos · PMO</span>
-          <h3>Generación Digital (Grupo ATU), 2023-2026</h3>
-          <p>Como jefa de proyecto y responsable de la PMO coordiné un programa de formación en transformación digital para pymes, impulsado por SEDIA y Red.es y coordinado por EOI: 109 ediciones para personas directivas de pymes y 87 para agentes del cambio.</p>
-          <p class="muted">Indicadores, control documental, selección y coordinación de un equipo docente grande, y seguimiento de cada edición hasta su cierre.</p>
+      </details>
+      <details class="card case-d">
+        <summary>
+          <div class="fig key"><b>7</b><span>comunidades autónomas con programas de digitalización</span></div>
+          <div class="sum"><span class="tag">Transformación digital · Consultoría</span><h3>Consultora independiente, desde 2013</h3><span class="more">Ver detalle</span></div>
+        </summary>
+        <div class="case-body">
+          <div class="figs"><div class="fig"><b>+30</b><span>proyectos de mentoring</span></div><div class="fig"><b>330 h</b><span>de asesoramiento en Andalucía Emprende (2021)</span></div><div class="fig"><b>2019</b><span>ponente de las oficinas Acelera Pyme</span></div></div>
+          <div><p>Consultoría de transformación digital, marketing y calidad para pymes, personas autónomas e instituciones.</p>
+          <ul class="ticks"><li>Consultora homologada por la EOI en TIC, marketing y creación de empresas</li><li>Mentora de Gijón Impulsa desde 2016, Andalucía Emprende y Tenerife</li><li>Diseño de planes formativos y proyectos para convocatorias autonómicas y nacionales</li><li>Oficinas Acelera Pyme del COIIAS y de las Cámaras de Gijón y León</li><li>Formación online para el SEXPE con FEVAL (2021-2025) y digitalización del comercio con mentoring 1 a 1 a agentes locales con Extremadura Avante</li><li>Programas de digitalización en Asturias, Andalucía, Extremadura, Canarias, Castilla y León, Cantabria y Madrid</li></ul></div>
         </div>
-      </article>
-      <article class="card case">
-        <div class="figs">
-          <div class="fig"><b>2011</b><span>sistema integrado certificado</span></div>
-          <div class="fig"><b>690 h</b><span>de formación interna</span></div>
+      </details>
+      <details class="card case-d">
+        <summary>
+          <div class="fig key"><b>2011</b><span>sistema integrado de calidad, prevención y medio ambiente certificado</span></div>
+          <div class="sum"><span class="tag">Gobernanza del dato · Calidad</span><h3>Grupo Domingo, 2004-2012</h3><span class="more">Ver detalle</span></div>
+        </summary>
+        <div class="case-body">
+          <div class="figs"><div class="fig"><b>690 h</b><span>de formación interna</span></div></div>
+          <div><p>Responsable de marketing, calidad y transformación digital de las empresas del grupo.</p>
+          <ul class="ticks"><li>Sistema integrado de calidad, prevención y medio ambiente, certificado en 2011</li><li>Servidor y red local con accesos por usuario (protección de datos)</li><li>Datos de clientes compartidos con ASOCIAS, nacida de ese trabajo en 2011</li><li>Asesora de ambas como consultora independiente desde 2013</li></ul></div>
         </div>
-        <div>
-          <span class="tag">Gobernanza del dato · Calidad</span>
-          <h3>Grupo Domingo, 2004-2012</h3>
-          <p>Responsable de marketing y comunicación y de las áreas de transformación digital, atención al cliente, calidad y prevención de riesgos para las empresas del grupo. Implanté un sistema integrado de calidad, prevención y medio ambiente, certificado en 2011, y un cuadro de mando estratégico.</p>
-          <p>Monté el servidor central y la red local, con niveles de acceso por usuario conforme a la normativa de protección de datos, coordiné a los proveedores de publicidad, CRM y web, y formé a la plantilla y a las inmobiliarias de ASOCIAS en la plataforma común de oferta inmobiliaria.</p>
-          <p class="muted">Los datos de clientes y productos se gestionaban en común entre la red propia de agencias y la de ASOCIAS, la asociación de inmobiliarias que nació de ese trabajo en 2011: gobernanza del dato antes de que se llamara así. Desde 2013, ya como consultora independiente, seguí asesorando a ambas.</p>
+      </details>
+      <details class="card case-d">
+        <summary>
+          <div class="fig key"><b>6</b><span>provincias con la red de ventas a mi cargo: las 4 gallegas, León y Valladolid</span></div>
+          <div class="sum"><span class="tag">Operaciones · Dirección comercial</span><h3>ALSA, 2000-2003</h3><span class="more">Ver detalle</span></div>
+        </summary>
+        <div class="case-body">
+          <div class="figs"><div class="fig"><b>11</b><span>puntos de venta</span></div><div class="fig"><b>40</b><span>agentes de venta</span></div></div>
+          <div><p>Jefa de tráfico en Asturias y después jefa de ventas en A Coruña, Lugo, Ourense, Pontevedra, León y Valladolid.</p>
+          <ul class="ticks"><li>Asignación de conductores y autobuses a concesiones y servicios discrecionales</li><li>Dirección de la red de venta y de su equipo</li><li>Marketing en el punto de venta, adaptado a cada producto y oficina</li></ul></div>
         </div>
-      </article>
+      </details>
+      <details class="card case-d">
+        <summary>
+          <div class="fig key"><b>+30</b><span>proyectos de mentoring acompañados</span></div>
+          <div class="sum"><span class="tag">Mentoring</span><h3>Mentora de emprendimiento, desde 2016</h3><span class="more">Ver detalle</span></div>
+        </summary>
+        <div class="case-body">
+          <div class="figs"><div class="fig"><b>2016</b><span>mentora de Gijón Impulsa</span></div></div>
+          <div><p>Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Extremadura Avante, Emprendamos Asturias y Mentiona.</p>
+          <p>{ic("pin")} Asturias · Andalucía · Extremadura · Canarias</p>
+        <p><a href="/mentoring/">Ver los programas de mentoring</a></p></div>
+        </div>
+      </details>
+      <a class="card case-d case-cta" href="/contacto/#dolor">
+        <div class="fig key"><b>¿El tuyo?</b><span>tu proyecto puede ser el próximo caso</span></div>
+        <div class="sum"><span class="tag">Hablemos</span><h3>Cuéntame tu mayor dolor de cabeza</h3><span class="more">Escríbeme</span></div>
+      </a>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <article class="card case">
-      <div class="figs">
-        <div class="fig"><b>+30</b><span>proyectos acompañados</span></div>
-        <div class="fig"><b>2016</b><span>mentora de Gijón Impulsa</span></div>
-      </div>
-      <div>
-        <span class="tag">Mentoring</span>
-        <h3>Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Emprendamos Asturias y Mentiona</h3>
-        <p>Acompaño a personas emprendedoras desde la idea hasta la validación con clientes, en programas públicos de Asturias, Andalucía y Canarias.</p>
-        <p><a href="/mentoring/">Ver los programas de mentoring</a></p>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -365,8 +449,8 @@ def p_home():
 
 def p_servicios():
     cards = "".join(
-        f'<article class="card service"><h3>{esc(t)}</h3><p class="what">{esc(w)}</p><p class="out"><b>Resultado:</b> {esc(o)}</p></article>'
-        for t, w, o in SERVICES)
+        f'<article class="card service">{icon(i)}<h3>{esc(t)}</h3><p class="what">{esc(w)}</p><p class="out">{ic("award")} {esc(o)}</p></article>'
+        for (t, w, o), i in zip(SERVICES, SERVICE_ICONS))
     body = f"""
 <section class="page-head">
   <div class="wrap">
@@ -408,14 +492,16 @@ def p_servicios():
 
 def p_mentoring():
     items = "".join(
-        f'<li><p class="when">{esc(when)}</p><h3>{esc(org)}</h3><p>{esc(what)}</p><p class="muted">{esc(out)}</p></li>'
-        for org, when, what, out in MENTORING)
+        f'<li><p class="when">{esc(when)}</p><h3>{ic(i)} {esc(org)}</h3><p>{esc(what)}</p><p class="muted">{esc(out)}</p>'
+        + (f'<p><a href="{MENTORING_LINKS[org]}" target="_blank" rel="noopener">Ver la web del proyecto</a></p>' if org in MENTORING_LINKS else "")
+        + '</li>'
+        for (org, when, what, out), i in zip(MENTORING, MENTORING_ICONS))
     body = f"""
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Mentoring</p>
     <h1>Acompañar a quien emprende</h1>
-    <p class="lead">Desde 2016 acompaño a personas emprendedoras y a pequeñas empresas en programas públicos de Asturias, Andalucía y Canarias. Más de 30 proyectos acompañados, desde la idea hasta la validación con clientes.</p>
+    <p class="lead">Desde 2016 acompaño a personas emprendedoras y a pequeñas empresas en programas públicos de Asturias, Andalucía, Extremadura y Canarias. Más de 30 proyectos acompañados, desde la idea hasta la validación con clientes.</p>
     <p class="msg" style="font-style:italic;color:var(--brand);font-size:1.1rem;max-width:62ch">Las preguntas son difíciles de responder, a veces. Pero más difícil es saber hacer las preguntas correctas.</p>
   </div>
 </section>
@@ -442,7 +528,7 @@ def p_mentoring():
 </section>
 """
     return page("/mentoring/", "Mentoring para personas emprendedoras",
-                "Mentora acreditada de Gijón Impulsa desde 2016 y de la Red de Mentoring de España. Más de 30 proyectos acompañados en Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Emprendamos Asturias y Mentiona.",
+                "Mentora acreditada de Gijón Impulsa desde 2016 y de la Red de Mentoring de España. Más de 30 proyectos acompañados en Gijón Impulsa, Andalucía Emprende, Cámara de Tenerife, Extremadura Avante, Emprendamos Asturias y Mentiona.",
                 body)
 
 
@@ -462,7 +548,7 @@ def p_sobre():
         <p class="when">2000 – 2012</p>
         <h3>Operaciones, calidad y primeros sistemas</h3>
         <ul>
-          <li><b>ALSA Grupo (2000-2003):</b> jefa de tráfico en las estaciones de Oviedo y Avilés y jefa de ventas de 11 puntos de venta con 40 agentes en Galicia, León y Valladolid.</li>
+          <li><b>ALSA Grupo (2000-2003):</b> jefa de tráfico en las estaciones de Oviedo y Avilés y jefa de ventas de 11 puntos de venta con 40 agentes en 6 provincias: A Coruña, Lugo, Ourense, Pontevedra, León y Valladolid.</li>
           <li><b>Grupo Domingo (2004-2012):</b> responsable de marketing y comunicación, transformación digital, atención al cliente, calidad y prevención de riesgos. Red de ventas en Gijón, protocolos comerciales, plan de medios, servidor y red local con niveles de acceso por usuario, sistema integrado de gestión certificado en 2011, cuadro de mando estratégico y 690 horas de formación interna.</li>
           <li><b>ASOCIAS (2011):</b> la Asociación de Inmobiliarias de Asturias nació en 2011 del trabajo en equipo que impulsé desde la agencia, con datos de clientes y productos compartidos entre las inmobiliarias asociadas.</li>
         </ul>
@@ -473,8 +559,8 @@ def p_sobre():
         <ul>
           <li><b>Consultora independiente desde 2013:</b> seguí asesorando a Agencia Domingo y a ASOCIAS.</li>
           <li>Marca personal @olguigu, los proyectos Social Mas y el blog Social House Manager.</li>
-          <li>Social media manager del blog «Escarabajos, bichos y mariposas» de María Cañal (Blogever).</li>
-          <li>Comunicación y difusión de TEDxGijón y TEDxAvilésWomen.</li>
+          <li>Social media manager de Punto Mom (primera edición) y de Blogever.</li>
+          <li>Comunicación y difusión de <a href="https://www.startupgrind.com/asturias/" target="_blank" rel="noopener">Startup Grind Asturias</a>, <a href="https://www.ted.com/tedx/events/17896" target="_blank" rel="noopener">TEDxGijón</a>, <a href="https://www.ted.com/tedx/events/19533" target="_blank" rel="noopener">TEDxGijón Youth</a> y <a href="https://www.ted.com/tedx/events/20382" target="_blank" rel="noopener">TEDxAvilésWomen</a>.</li>
           <li>Máster en Social Media Management y evaluadora EFQM (2013).</li>
         </ul>
       </li>
@@ -483,7 +569,7 @@ def p_sobre():
         <h3>Transformación digital de pymes</h3>
         <ul>
           <li>Mentora acreditada de Gijón Impulsa desde 2016 (Incentivo Lean) y mentora en Emprendamos Asturias, Andalucía Emprende y la Cámara de Comercio de Tenerife. <a href="/mentoring/">Ver mentoring</a>.</li>
-          <li>Consultora y docente en Dicampus desde 2017, incluido un programa de 200 horas para el Ayuntamiento de Gijón (2018).</li>
+          <li>Consultora y docente en Dicampus y Talento Corporativo desde 2017.</li>
           <li>Acelera Pyme y Oficina de Transformación Digital de COIIAS (2019-2022); consultora homologada por EOI.</li>
           <li>Acompañamiento a la periodista Carmen Osorio en su reinvención profesional (2022-2023).</li>
         </ul>
@@ -494,6 +580,7 @@ def p_sobre():
         <h3>Dato, gobernanza e inteligencia artificial</h3>
         <ul>
           <li><b>Grupo ATU (2023-2026):</b> jefa de proyecto y responsable de la PMO de Generación Digital: 196 ediciones, 5.932 personas matriculadas y más de 115 docentes coordinados.</li>
+          <li><b>Desde 2026, de nuevo consultora independiente:</b> transformación digital, PMO y gobernanza del dato para pymes e instituciones.</li>
           <li>Consultoría digital y de gobernanza del dato para pymes industriales.</li>
           <li>Serie de artículos «Gobernanza Real» en LinkedIn.</li>
           <li>Formación continua en Big Data, Machine Learning, ciberseguridad e IA.</li>
@@ -525,6 +612,34 @@ def p_sobre():
                 body, schema=PERSON)
 
 
+ALL_LOGOS = {  # nombre en la lista completa -> logotipo
+    "Ayuntamiento de Gijón / Gijón Impulsa (CMESA)": "gijon-impulsa.webp", "Cámara de Comercio de Gijón": "camara-gijon.webp",
+    "Andalucía Emprende": "andalucia-emprende.webp", "IAAP – Instituto Asturiano de Administración Pública": "iaap.webp",
+    "EOI": "eoi.webp", "FEVAL Gestión de Servicios (encargos del SEXPE)": "feval.webp", "Extremadura Avante": "extremadura-avante.webp",
+    "IMFE · Ayuntamiento de Málaga": "imfe.webp", "CyL Digital": "cyl-digital.webp", "Agencia Andaluza de la Energía": "aae.webp",
+    "Andalucía Lab": "andalucia-lab.webp", "Oviedo Emprende": "oviedo-emprende.webp",
+    "Centro de Empresas Valnalón (Langreo)": "valnalon.webp", "Centro de Empresas Sodeco Nalón": "sodeco.webp",
+    "Centro de Empresas La Curtidora (Avilés)": "curtidora.webp",
+    "COIIAS – Colegio Oficial de Ingenieros Industriales del Principado de Asturias": "coiias.webp",
+    "FADE – Federación Asturiana de Empresarios": "fade.webp", "ASOCIAS": "asocias.webp", "La Unión de Inmobiliarias": "union-inmobiliarias.webp",
+    "Grupo ATU": "atu.webp", "Dicampus": "dicampus.webp", "Talento Corporativo": "talento-corporativo.webp",
+    "ALSA Grupo": "alsa.webp", "Dock d_space": "dock.webp", "Agencia Domingo": "agencia-domingo.webp",
+    "Startup Grind Asturias": "startup-grind.webp", "TEDxGijón": "tedx-gijon.webp", "TEDxGijón Youth": "tedx-youth-gijon.webp",
+    "TEDxAvilésWomen": "tedx-aviles-women.webp", "Emprendamos Asturias (Red Araña / INCYDE)": "emprendamos.webp",
+    "Escuela de Mentoring": "escuela-mentoring.webp", "IFEF · Ayuntamiento de Cádiz": "ifef.webp",
+    "Asturias Emprende · Principado de Asturias": "asturias-emprende.webp",
+    "Centro de Innovación y Economía en Igualdad (antes Escuela de Emprendedoras)": "ciei.webp", "NTFOR": "ntfor.webp", "CESUGA": "cesuga.webp",
+    "Cámara de Comercio de Oviedo": "camara-oviedo.webp", "CECOEC": "cecoec.webp", "ASATA": "asata.webp", "Mentiona": "mentiona.webp",
+}
+
+
+def all_li(o):
+    f = ALL_LOGOS.get(o)
+    if f and os.path.exists(os.path.join(SRC, "assets", "logos", f)):
+        return f'<li class="with-logo"><img src="/assets/logos/{f}" alt="" loading="lazy">{esc(o)}</li>'
+    return f"<li>{esc(o)}</li>"
+
+
 def p_charlas():
     vids = "".join(
         f'''<article class="video">
@@ -532,7 +647,7 @@ def p_charlas():
   <div class="body"><h3>{esc(t)}</h3><a class="yt" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">Ver en YouTube</a></div>
 </article>''' for vid, t, series in VIDEOS)
     ents = "".join(
-        f'<div><h3>{esc(cat)}</h3><ul class="orgs">{"".join(f"<li>{esc(o)}</li>" for o in items)}</ul></div>'
+        f'<div><h3>{esc(cat)}</h3><ul class="orgs">{"".join(all_li(o) for o in items)}</ul></div>'
         for cat, items in ORGS_ALL.items())
     body = f"""
 <section class="page-head">
@@ -546,6 +661,19 @@ def p_charlas():
   <div class="wrap">
     <p class="note">Los vídeos se cargan desde YouTube solo cuando pulsas el botón de reproducir. Hasta entonces esta página no conecta con YouTube.</p>
     <div class="videos" style="margin-top:22px">{vids}</div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <article class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      {icon("megaphone")}
+      <div style="flex:1;min-width:240px">
+        <p class="eyebrow" style="margin:0">Generación Digital · Grupo ATU</p>
+        <h2 style="margin:.2em 0">Webinarios para pymes</h2>
+        <p style="margin:0">Muchos de los webinarios del programa Generación Digital, que dirigí desde la PMO entre 2023 y 2026, están publicados en el canal de YouTube del programa.</p>
+      </div>
+      <a class="btn" href="https://www.youtube.com/@atuGeneraci%C3%B3nDigital" target="_blank" rel="noopener">Ver el canal en YouTube</a>
+    </article>
   </div>
 </section>
 <section class="alt" id="entidades">
@@ -573,9 +701,10 @@ def p_prensa():
   <div class="wrap prose">
     <ul class="press">
       <li id="el-comercio">
-        <p class="src">El Comercio · marzo de 2026</p>
-        <h3>Webinar con Grupo ATU sobre transformación digital de pymes</h3>
-        <p>Noticia sobre el webinar de Generación Digital en el que participé como jefa de proyecto del programa.</p>
+        <p class="src">El Comercio · 18 de marzo de 2026</p>
+        <h3>Webinar con El Comercio: oportunidades de negocio para pymes y autónomos en la digitalización del sector servicios</h3>
+        <p>Webinar del programa Generación Digital, coordinado y presentado por el diario El Comercio, con Marisa González, directora de Grupo ATU Asturias, y conmigo como coordinadora docente del programa.</p>
+        <p><a href="https://atugeneraciondigital.es/noticia-directivos/reserva-la-fecha%F0%9F%97%93%EF%B8%8F-%F0%9F%91%89-webinar-con-el-comercio-oportunidades-de-negocio-para-pymes-y-autonomos-en-la-digitalizacion-del-sector-servicios/" target="_blank" rel="noopener">Ver la presentación del webinar</a> · <a href="https://www.youtube.com/watch?v=18dUCkxQdAo" target="_blank" rel="noopener">Ver la grabación</a></p>
       </li>
       <li id="conecta-industria">
         <p class="src">Conecta Industria · 9 de diciembre de 2019</p>
@@ -601,12 +730,52 @@ def p_prensa():
         <p>El proyecto I-Sen, del que formé parte, ganó el Gijón Socialweekend, un evento que desarrolla ideas con la premisa del beneficio común.</p>
         <p><a href="https://www.lne.es/gijon/2017/03/27/aplicacion-detectar-bullying-innovacion-social-19354241.html" target="_blank" rel="noopener">Leer la noticia</a> · <a href="https://www.youtube.com/watch?v=oXhim9Z1LzM" target="_blank" rel="noopener">Ver el vídeo del proyecto</a></p>
       </li>
+      <li id="sintetia">
+        <p class="src">Sintetia · 12 de mayo de 2014</p>
+        <h3>Andy Stalman: «Una marca es lo que eres a partir de lo que creas, de cómo lo vives y cómo lo comunicas»</h3>
+        <p>Entrevista sobre su libro <i>Brand Off On</i>, que preparé junto a Javier García, editor de Sintetia.</p>
+        <p><a href="https://www.sintetia.com/andy-stalman-una-marca-es-lo-que-eres-a-partir-de-lo-que-creas-de-como-lo-vives-y-como-lo-comunicas/" target="_blank" rel="noopener">Leer la entrevista</a></p>
+      </li>
     </ul>
   </div>
 </section>
+<section class="alt" id="webinarios">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Webinarios en directo</p>
+      <h2>«Pyme o autónomo: o te digitalizas o desapareces»</h2>
+      <p>Directos del programa Generación Digital (Grupo ATU), de marzo a mayo de 2026, sector por sector.</p>
+    </div>
+    <div class="grid webinars">
+__WEBINARS__
+    </div>
+    <p style="margin-top:22px"><a class="btn" href="https://www.youtube.com/@atuGeneraci%C3%B3nDigital/streams" target="_blank" rel="noopener">Todos los directos en YouTube</a></p>
+  </div>
+</section>
 """
+    PRESS_ICONS = {"el-comercio": "news", "conecta-industria": "factory", "radio": "radio",
+                   "ciberacoso": "shield", "i-sen": "bulb", "sintetia": "chat"}
+    for k, v in PRESS_ICONS.items():
+        body = body.replace(f'<li id="{k}">', f'<li id="{k}">{icon(v)}<div>', 1)
+    body = re.sub(r'(<li id="[a-z0-9-]+">.*?)(\n      </li>)', r'\1</div>\2', body, flags=re.S)
+    WEBINARS = [  # (id, fecha, sector, icono) — más reciente primero
+        ("gzlq__Zm7b8", "28 de mayo de 2026", "Servicios", "people"),
+        ("ofGetvenjHE", "21 de mayo de 2026", "Servicios", "people"),
+        ("Q55g-fHTjSo", "7 de mayo de 2026", "Agroalimentario", "sprout"),
+        ("yw1WIPMoNDU", "23 de abril de 2026", "Comercio y consumo", "chart"),
+        ("-d-yx9WO2_w", "16 de abril de 2026", "Industria manufacturera", "factory"),
+        ("Gu8BGAp6snY", "9 de abril de 2026", "Agroalimentario", "sprout"),
+        ("1LjC3hs0qg8", "24 de marzo de 2026", "Industria manufacturera", "factory"),
+        ("18dUCkxQdAo", "18 de marzo de 2026", "Servicios · con El Comercio", "people"),
+        ("Lb0GSwDxNuQ", "11 de marzo de 2026", "Comercio y consumo", "chart"),
+    ]
+    cards = "\n".join(
+        f'      <a class="card webinar" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">'
+        f'{icon(ico)}<span class="w-date">{fecha}</span><b>{sector}</b><span class="more">Ver el directo</span></a>'
+        for vid, fecha, sector, ico in WEBINARS)
+    body = body.replace("__WEBINARS__", cards)
     return page("/prensa/", "Prensa: entrevistas y apariciones",
-                "Entrevistas y apariciones de Olga Gutiérrez en Conecta Industria, RTPA, La Nueva España y El Comercio.",
+                "Entrevistas, apariciones en medios y webinarios en directo de Olga Gutiérrez: El Comercio, Conecta Industria, RTPA, La Nueva España y Generación Digital.",
                 body)
 
 

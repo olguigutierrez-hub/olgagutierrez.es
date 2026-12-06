@@ -1,7 +1,19 @@
+document.documentElement.classList.add("js");
 // Menú móvil
 document.addEventListener("DOMContentLoaded",()=>{
+  // Aparición suave al hacer scroll
+  const els=document.querySelectorAll(".section-head,.card,.case-d,.orgs,.timeline>li,.video");
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(el=>{el.classList.add("reveal");io.observe(el)});
+  }
   const b=document.querySelector(".menu-btn"),n=document.getElementById("menu");
   if(b&&n)b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+  // Desplegables del menú: uno abierto a la vez; se cierran al pulsar fuera o con Escape
+  const ds=[...document.querySelectorAll(".nav details")];
+  ds.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})}));
+  document.addEventListener("click",e=>{if(!e.target.closest(".nav details"))ds.forEach(d=>d.open=false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")ds.forEach(d=>d.open=false)});
 
   // Vídeos: se cargan desde youtube-nocookie solo al pulsar
   document.querySelectorAll(".video .frame[data-yt]").forEach(f=>{
