@@ -174,7 +174,7 @@ ORGS_HOME = ["Ayuntamiento de Gijón · Gijón Impulsa", "Cámara de Comercio de
 LOGOS = {
     "Ayuntamiento de Gijón · Gijón Impulsa": "gijon-impulsa.webp", "Cámara de Comercio de Gijón": "camara-gijon.webp",
     "EOI": "eoi.webp", "COIIAS": "coiias.webp", "FADE": "fade.webp", "IAAP": "iaap.webp", "FEVAL": "feval.webp",
-    "Onda Cero Asturias": "onda-cero.webp", "Grupo ATU": "atu.webp", "Dicampus": "dicampus.webp", "ALSA": "alsa.webp",
+    "Grupo ATU": "atu.webp", "Dicampus": "dicampus.webp", "ALSA": "alsa.webp",
     "Andalucía Emprende": "andalucia-emprende.webp", "Extremadura Avante": "extremadura-avante.webp",
     "Agencia Domingo": "agencia-domingo.webp", "ASOCIAS": "asocias.webp", "Oviedo Emprende": "oviedo-emprende.webp",
     "Valnalón": "valnalon.webp", "Sodeco Nalón": "sodeco.webp", "La Curtidora Avilés": "curtidora.webp",
@@ -191,7 +191,7 @@ ORGS_ALL = {
                                 "FADE – Federación Asturiana de Empresarios", "ASOCIAS", "La Unión de Inmobiliarias", "Startup Grind Asturias", "TEDxGijón", "TEDxGijón Youth", "TEDxAvilésWomen"],
     "Redes de mentoring": ["Red de Mentoring de España", "FEDA Mentoring", "Emprendamos Asturias (Red Araña / INCYDE)"],
     "Centros de formación": ["Grupo ATU", "Dicampus", "CESUGA", "NTFOR", "ASATA", "Mentiona", "Talento Corporativo"],
-    "Empresas": ["ALSA Grupo", "Dock d_space", "Onda Cero Asturias", "Punto Mom", "Blogever", "Agencia Domingo"],
+    "Empresas": ["ALSA Grupo", "Dock d_space", "Punto Mom", "Blogever", "Agencia Domingo"],
 }
 
 VIDEOS = [
