@@ -332,3 +332,59 @@ ul.orgs li.with-logo img{height:28px;width:auto;max-width:90px;object-fit:contai
 .btn:not(.primary):hover{background:#3f2f0a;border-color:#3f2f0a;color:#fff}
 .callout .btn:not(.primary){border-color:#fff;color:#fff}
 .callout .btn:not(.primary):hover{background:#fff;color:var(--brand)}
+/* ===== Mejoras 06/12: estética y UX ===== */
+/* Aro dorado de «Trayectoria en cifras»: a la esquina superior derecha, sin tapar cifras */
+.hero-card::before{top:-46px;bottom:auto;right:-46px}
+/* Botón Contacto de la cabecera en naranja, como el resto de llamadas */
+.nav a.cta{background:var(--accent);color:#fff}
+.nav a.cta:hover{background:#a94c00;color:#fff}
+/* Cabecera en móvil: solo el nombre */
+@media (max-width:600px){.logo-txt small{display:none}.logo-txt{font-size:.98rem}}
+/* Muro de logotipos: 5 por fila en ordenador, 3 en móvil, filas centradas */
+.orgs:has(>li.logo){justify-content:center;gap:12px}
+.orgs>li.logo{width:calc((100% - 48px)/5);height:92px}
+@media (max-width:900px){.orgs>li.logo{width:calc((100% - 24px)/3);height:80px;padding:10px 12px}}
+/* Menos hueco entre los logotipos y la llamada final */
+section:has(>.wrap>.orgs>li.logo){padding-bottom:28px}
+section:has(>.wrap>.callout){padding-top:28px}
+/* Portada en móvil: foto y cifras justo bajo el titular, foto más grande */
+@media (max-width:900px){
+  .hero .wrap>div:first-child{display:contents}
+  .hero .eyebrow{order:1}.hero h1{order:2}.hero .lead{order:3}.hero .hero-card{order:4}.hero .btns{order:5;margin-top:0}
+  .hero .wrap{gap:18px}
+  .hero h1,.hero .lead,.hero .eyebrow{margin:0}
+  .hero-card{padding:24px}
+  .hero-card .photo{width:150px;height:150px;display:block;margin:0 auto 18px !important}
+  .hero-card h2{text-align:center}
+  .hero-card ul{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .hero-card li{flex-direction:column;gap:2px}
+  .hero-card .n{min-width:0}
+  .hero-card .t{font-size:.84rem}
+}
+/* Barra fija «Escríbeme» (solo móvil) */
+.barra-cta{display:none}
+@media (max-width:700px){
+  .barra-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:35;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px 12px 18px;border-radius:16px;background:var(--brand);color:#fff;text-decoration:none;font-size:.92rem;
+    box-shadow:0 14px 30px -12px rgba(15,76,92,.7);transform:translateY(130%);transition:transform .3s ease}
+  .barra-cta.ver{transform:none}
+  .barra-cta b{background:var(--accent);padding:8px 16px;border-radius:999px;white-space:nowrap}
+  .barra-cta:hover{color:#fff}
+  body.con-barra .site-foot{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){.barra-cta{transition:none}}
+@media print{.barra-cta{display:none}}
+/* Aro dorado como sello: llamada final, cabeceras interiores y foto de Sobre mí */
+.callout{position:relative;overflow:hidden;isolation:isolate}
+.callout>*{position:relative;z-index:1}
+.callout::after{content:"";position:absolute;z-index:0;right:-50px;bottom:-50px;width:150px;height:150px;border-radius:50%;border:18px solid var(--oro);opacity:.9}
+.page-head.con-aro>.wrap{position:relative}
+.page-head.con-aro>.wrap::after{content:"";position:absolute;z-index:-1;right:22px;top:-26px;width:110px;height:110px;border-radius:50%;border:12px solid var(--oro);opacity:.55}
+.foto-aro{position:relative;display:inline-block;margin-bottom:24px;isolation:isolate}
+.foto-aro img{display:block;position:relative;z-index:1}
+.foto-aro::after{content:"";position:absolute;z-index:0;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;border:14px solid var(--oro)}
+@media (max-width:700px){
+  .callout::after{width:100px;height:100px;border-width:12px;right:-36px;bottom:-36px}
+  .page-head.con-aro>.wrap::after{width:70px;height:70px;border-width:8px;right:12px;top:-30px}
+  .foto-aro::after{width:70px;height:70px;border-width:10px;right:-16px;top:-16px}
+}

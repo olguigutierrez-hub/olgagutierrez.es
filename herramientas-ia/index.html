@@ -200,5 +200,6 @@ const snap=()=>build(parseCSV(document.getElementById("snapshot").textContent.tr
 if(LIVE_CSV){const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
 fetch(LIVE_CSV,{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.length<2||col(rows[0],"Herramienta")<0)throw 0;build(rows,"live")}).catch(snap)}else snap();
 </script>
+<script src="/assets/arriba.js" defer></script>
 </body>
 </html>

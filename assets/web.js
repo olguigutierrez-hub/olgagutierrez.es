@@ -7,6 +7,21 @@ document.addEventListener("DOMContentLoaded",()=>{
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
     els.forEach(el=>{el.classList.add("reveal");io.observe(el)});
   }
+  // Botón «Volver arriba»
+  const sa=document.createElement("script");sa.src="/assets/arriba.js";document.body.appendChild(sa);
+
+  // Barra fija «Escríbeme» en móvil (no en Contacto); aparece al pasar la portada
+  if(!location.pathname.startsWith("/contacto")){
+    const bar=document.createElement("a");
+    bar.className="barra-cta";bar.href="/contacto/#dolor";
+    bar.innerHTML='<span>¿Un dolor de cabeza digital?</span><b>Escríbeme</b>';
+    document.body.appendChild(bar);document.body.classList.add("con-barra");
+    const foot=document.querySelector(".site-foot");let pie=false;
+    const upd=()=>bar.classList.toggle("ver",window.scrollY>window.innerHeight*0.6&&!pie);
+    if(foot&&"IntersectionObserver" in window)new IntersectionObserver(es=>{pie=es[0].isIntersecting;upd()}).observe(foot);
+    window.addEventListener("scroll",upd,{passive:true});upd();
+  }
+
   const b=document.querySelector(".menu-btn"),n=document.getElementById("menu");
   if(b&&n)b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});
   // Desplegables del menú: uno abierto a la vez; se cierran al pulsar fuera o con Escape
