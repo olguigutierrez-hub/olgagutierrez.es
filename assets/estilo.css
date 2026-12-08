@@ -700,3 +700,4 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (min-width:701px){.case-d .fig.key,.case-cta .fig.key{min-height:150px;box-sizing:border-box}}
 .hito-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 @media (max-width:700px){.hito-fotos{grid-template-columns:1fr}}
+.hito-fotos .hito-foto img{aspect-ratio:4/3;object-fit:cover}
