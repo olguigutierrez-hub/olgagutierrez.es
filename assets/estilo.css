@@ -510,3 +510,5 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .creds-grupos summary small{background:#7a8b3c}
 .creds-grupos summary::after{border-color:#7a8b3c}
 .creds-grupos .grupo[open]{border-color:#c9d1a6}
+.btn.btn-musgo{background:#7a8b3c;border-color:#7a8b3c;color:#fff}
+.btn.btn-musgo:hover{background:#5f6e2b;border-color:#5f6e2b;color:#fff}
