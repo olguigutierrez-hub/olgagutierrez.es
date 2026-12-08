@@ -681,3 +681,10 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Prensa: recursos en 2 columnas */
 .press{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 @media (max-width:860px){.press{grid-template-columns:1fr}}
+/* Prensa: fotos de grupo dentro de las tarjetas */
+.press-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.press-fotos.uno{display:block;max-width:66%}
+.press-fotos figure,.press-fotos.uno{margin:14px 0 0}
+.press-fotos figure{margin:0}
+.press-fotos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.press-fotos figcaption{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.3}
