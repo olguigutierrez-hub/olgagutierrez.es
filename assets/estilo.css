@@ -585,3 +585,15 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .page-head.head-equipos{padding-top:62px}
 .formacion-sec .btns{margin-top:56px}
 .formacion-sec .btn.btn-musgo{font-size:1.2rem;padding:18px 40px}
+/* Charlas: grupos de entidades en una fila y Instituciones debajo a lo ancho (08/12) */
+.ent-otros{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-items:start}
+.ent-otros h3,.ent-inst h3{font-size:1.05rem;margin:0 0 12px}
+.ent-otros .orgs{flex-direction:column;flex-wrap:nowrap;gap:8px}
+.ent-otros .orgs li{font-size:.85rem;padding:8px 12px}
+.ent-otros ul.orgs li.with-logo img{height:22px;max-width:60px}
+.ent-inst{margin-top:40px}
+.ent-inst .orgs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:1000px){.ent-otros{grid-template-columns:repeat(3,1fr)}.ent-inst .orgs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.ent-otros{grid-template-columns:1fr 1fr}.ent-inst .orgs{grid-template-columns:1fr}}
+.ent-otros .orgs li,.ent-inst .orgs li{border-radius:14px}
+.ent-inst .orgs li{font-size:.9rem}
