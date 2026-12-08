@@ -561,3 +561,4 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (max-width:900px){.retrato-tray{position:static;margin-top:10px}.retrato-tray img{max-width:320px;margin:0 auto}}
 .formacion-sec .creds-grupos{grid-template-columns:1fr 1fr;align-items:start}
 @media (max-width:760px){.formacion-sec .creds-grupos{grid-template-columns:1fr}}
+.formacion-sec .btns{justify-content:center;margin-top:24px}
