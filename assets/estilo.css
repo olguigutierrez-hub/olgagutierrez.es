@@ -608,3 +608,10 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (max-width:600px){.ent-inst .orgs{grid-template-columns:repeat(2,1fr)}}
 .ent-otros>div{min-width:0}
 @media (max-width:600px){.ent-otros{grid-template-columns:1fr}}
+/* Charlas: grupos solo con logos */
+.ent-otros .orgs li.solo-logo{padding:0}
+.ent-otros .orgs li.solo-logo>a,.ent-otros .orgs li.solo-logo>span{display:flex;align-items:center;justify-content:center;width:100%;height:72px;padding:12px}
+.ent-otros ul.orgs li.solo-logo img{height:auto;max-width:100%;max-height:44px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .2s,opacity .2s}
+.ent-otros ul.orgs li.solo-logo:hover img{filter:none;opacity:1}
+.ent-inst .orgs li.solo-logo:hover img{filter:none;opacity:1}
+@media (max-width:600px){.ent-otros .orgs{display:grid;grid-template-columns:1fr 1fr}}
