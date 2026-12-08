@@ -549,3 +549,7 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .head-ilustra{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(15,76,92,.14)}
 .con-ilustra h1{font-size:clamp(2rem,3.6vw,3rem)}
 @media (max-width:900px){.head-grid{grid-template-columns:1fr}.head-ilustra{max-width:520px}}
+/* Sobre mí: foto de la evolución de mis equipos en la cabecera (08/12) */
+.equipos-foto{margin:30px 0 0}
+.equipos-foto img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(92,69,15,.14)}
+.equipos-foto figcaption{font-family:"Kalam",cursive;color:var(--ocre);text-align:right;margin-top:8px;font-size:1.05rem}
