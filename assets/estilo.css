@@ -513,3 +513,17 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .btn.btn-musgo{background:#7a8b3c;border-color:#7a8b3c;color:#fff}
 .btn.btn-musgo:hover{background:#5f6e2b;border-color:#5f6e2b;color:#fff}
 .page-head.calida h1{color:#7a8b3c}
+/* Sobre mí: evolución de mis equipos (08/12) */
+.equipos{padding:56px 0 64px;background:linear-gradient(180deg,#fff,var(--oro-soft))}
+.t-eq{color:var(--accent);margin:0 0 6px}
+.eq-intro{font-family:"Kalam",cursive;color:var(--ocre);font-size:1.15rem;margin:0 0 28px}
+.eq-linea{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;position:relative}
+.eq-linea::before{content:"";position:absolute;left:5%;right:5%;top:40px;border-top:2px dashed var(--oro)}
+.eq-linea li{position:relative;text-align:center;font-size:.88rem;line-height:1.35}
+.eq-linea .eq-ico{width:80px;height:80px;margin:0 auto 10px;border-radius:50%;background:#fff;border:3px solid currentColor;display:grid;place-items:center}
+.eq-linea b{display:block;color:var(--ink);font-size:.95rem}
+.eq-linea span:not(.eq-ico){color:var(--muted)}
+.eq-brand{color:var(--brand)}.eq-ocre{color:var(--oro)}.eq-accent{color:var(--accent)}.eq-musgo{color:#7a8b3c}
+.eq-linea li .eq-ico svg{color:inherit}
+@media (max-width:900px){.eq-linea{grid-template-columns:repeat(4,1fr);row-gap:26px}.eq-linea::before{display:none}}
+@media (max-width:520px){.eq-linea{grid-template-columns:repeat(2,1fr)}.eq-linea .eq-ico{width:68px;height:68px}}
