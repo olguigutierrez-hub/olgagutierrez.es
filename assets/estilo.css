@@ -444,3 +444,6 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (prefers-reduced-motion:reduce){.marquee{flex-wrap:wrap}.marquee .orgs{animation:none;flex-wrap:wrap}.marquee .orgs[aria-hidden]{display:none}}
 @media (max-width:900px){.cifras .wrap{grid-template-columns:repeat(2,1fr)}.proceso .pasos{grid-template-columns:repeat(2,1fr)}.proceso .pasos::before{display:none}.hero-photo{width:min(300px,80%)}.hero-photo .b1{left:-14px}.hero-photo .b2{right:-14px}}
 @media (max-width:520px){.cifras .wrap{grid-template-columns:1fr;gap:18px}.hero-photo .badge b{font-size:1.5rem}.hero-photo .badge span{font-size:.75rem}}
+/* Bloque «Transformación digital» en verde musgo (08/12, pedido por Olga) */
+.pillar:nth-child(1) .ico{background:#eef1e0;color:#5f6e2b}
+.pillar:nth-child(1) ul li::before{background:#eef1e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6e2b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
