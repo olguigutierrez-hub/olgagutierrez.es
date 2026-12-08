@@ -537,3 +537,10 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .eq-fig figcaption{font-family:"Kalam",cursive;color:var(--ocre);text-align:right;margin-top:8px;font-size:1rem}
 @media (max-width:900px){.eq-cabecera{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:520px){.eq-fig{padding:16px 10px 10px}.eq-cabecera{row-gap:14px}.eq-cabecera .eq-ico{width:52px;height:52px}.eq-cabecera .eq-ico svg{width:30px;height:30px}.eq-cabecera b{font-size:.72rem}}
+/* Cabecera equipos: estilo cálido inspirado en el banner de LinkedIn (08/12) */
+.eq-fig{background:linear-gradient(100deg,#e2703a 0%,#eea25a 45%,#f2c77c 100%);border:0;box-shadow:0 18px 40px rgba(192,86,0,.18)}
+.eq-cabecera::before{border-top-color:rgba(255,255,255,.7)}
+.eq-cabecera .eq-ico{background:radial-gradient(circle at 35% 30%,#fff 0%,#fdf3e4 60%,#f3dcb8 100%);border:0;box-shadow:0 8px 16px rgba(92,69,15,.28),inset 0 -3px 6px rgba(184,137,42,.25)}
+.eq-cabecera b{color:#fff;text-shadow:0 1px 2px rgba(92,69,15,.35)}
+.eq-fig figcaption{color:#fff;text-shadow:0 1px 2px rgba(92,69,15,.35)}
+.eq-fig{background:linear-gradient(100deg,#c9581f 0%,#d9772f 50%,#c99a3a 100%)}
