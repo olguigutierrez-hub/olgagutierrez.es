@@ -692,3 +692,7 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Sobre mí: icono por bloque de Formación */
 .creds-grupos .g-ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#eef1e0;color:#5f6e2b;flex:none}
 .press li:last-child:nth-child(odd){grid-column:1/-1}
+/* Sobre mí: foto dentro de un hito de la trayectoria */
+.hito-foto{margin:14px 0 4px}
+.hito-foto img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.hito-foto figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
