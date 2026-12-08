@@ -66,7 +66,6 @@ code{background:#eef1f3;padding:1px 4px;border-radius:4px}
     <div class="filters">
       <div><label for="q">Buscar</label><input id="q" type="search" placeholder="Nombre, uso, categoría…"></div>
       <div><label for="fRel">Relevancia</label><select id="fRel"><option value="">Todas</option></select></div>
-      <div><label for="fBlo">Bloque de la jornada</label><select id="fBlo"><option value="">Todos</option></select></div>
       <div><label for="fCat">Categoría</label><select id="fCat"><option value="">Todas</option></select></div>
       <div><label class="check"><input id="fDat" type="checkbox"> Apta para datos de clientes</label>
            <label class="check"><input id="fVid" type="checkbox"> Con vídeo en español</label></div>
@@ -174,7 +173,7 @@ function build(rows,origin){
   DATA=rows.slice(1).filter(r=>g(r,"name")).map(r=>({rel:g(r,"rel"),name:g(r,"name"),cat:g(r,"cat"),desc:g(r,"desc"),lvl:g(r,"lvl"),cost:g(r,"cost"),func:g(r,"func"),rgpd:g(r,"rgpd"),sens:g(r,"sens"),url:g(r,"url"),notes:g(r,"notes"),rev:g(r,"rev"),vtxt:g(r,"vtxt"),vurl:g(r,"vurl"),blo:g(r,"blo"),use:g(r,"use")}));
   DATA.sort((a,b)=>(ORDER[a.rel.toLowerCase()]||9)-(ORDER[b.rel.toLowerCase()]||9)||a.cat.localeCompare(b.cat,"es")||a.name.localeCompare(b.name,"es"));
   const fill=(id,key)=>{const s=document.getElementById(id);[...new Set(DATA.map(d=>d[key]).filter(Boolean))].sort((a,b)=>key=="rel"?(ORDER[a.toLowerCase()]||9)-(ORDER[b.toLowerCase()]||9):a.localeCompare(b,"es")).forEach(v=>{const o=document.createElement("option");o.value=o.textContent=v;s.appendChild(o)})};
-  fill("fRel","rel");fill("fBlo","blo");fill("fCat","cat");
+  fill("fRel","rel");fill("fCat","cat");
   const revs=DATA.map(d=>d.rev).filter(x=>/^\d\d\/\d\d\/\d{4}$/.test(x)).map(x=>x.split("/").reverse().join("-")).sort();
   const last=revs.length?revs[revs.length-1].split("-").reverse().join("/"):SNAPSHOT_DATE;
   document.getElementById("rev").textContent="Revisión: "+last;
@@ -184,18 +183,18 @@ function build(rows,origin){
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function cls(rel){rel=rel.toLowerCase();return rel=="alta"?"alta":rel=="media"?"media":rel=="no recomendable"?"norec":""}
 function render(){
-  const q=document.getElementById("q").value.toLowerCase(),fr=fRel.value,fb=fBlo.value,fc=fCat.value,fd=fDat.checked,fv=fVid.checked;
-  const out=DATA.filter(d=>(!fr||d.rel==fr)&&(!fb||d.blo==fb)&&(!fc||d.cat==fc)&&(!fd||/^sí/i.test(d.sens))&&(!fv||/·\s*ES\s*·/.test(d.vtxt))&&(!q||(d.name+" "+d.use+" "+d.cat+" "+d.desc+" "+d.func).toLowerCase().includes(q)));
+  const q=document.getElementById("q").value.toLowerCase(),fr=fRel.value,fc=fCat.value,fd=fDat.checked,fv=fVid.checked;
+  const out=DATA.filter(d=>(!fr||d.rel==fr)&&(!fc||d.cat==fc)&&(!fd||/^sí/i.test(d.sens))&&(!fv||/·\s*ES\s*·/.test(d.vtxt))&&(!q||(d.name+" "+d.use+" "+d.cat+" "+d.desc+" "+d.func).toLowerCase().includes(q)));
   const st=document.getElementById("status");
   st.textContent=out.length+" de "+DATA.length+" herramientas"+(st.dataset.origin=="live"?" · datos en directo desde la hoja de la autora":" · copia guardada del "+SNAPSHOT_DATE);
   document.getElementById("list").innerHTML=out.map(d=>{const c=cls(d.rel);const v=d.vurl?`<a href="${esc(d.vurl)}" target="_blank" rel="noopener">${esc(d.vtxt.split(" — ")[0]||"Ver vídeo")}</a> <span style="color:var(--muted)">${esc(d.vtxt.split(" — ").slice(1).join(" — "))}</span>`:esc(d.vtxt||"—");
   return `<article class="card ${c}"><div class="top"><h3>${esc(d.name)}</h3><span class="badge ${c}">Relevancia: ${esc(d.rel||"—")}</span></div>
-  <div class="tags">${esc(d.cat)}${d.blo?" · "+esc(d.blo):""}${d.lvl?" · Nivel "+esc(d.lvl.toLowerCase()):""}</div>
+  <div class="tags">${esc(d.cat)}${d.lvl?" · Nivel "+esc(d.lvl.toLowerCase()):""}</div>
   ${d.use?`<p class="use"><strong>En qué ayuda a la pyme:</strong> ${esc(d.use)}</p>`:""}
   <dl><dt>Coste</dt><dd>${esc(d.cost||"—")}</dd><dt>Cumple RGPD</dt><dd>${esc(d.rgpd||"—")}</dd><dt>Datos de clientes</dt><dd>${esc(d.sens||"—")}</dd><dt>Vídeo</dt><dd>${v}</dd><dt>Web oficial</dt><dd>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url.replace(/^https?:\/\//,""))}</a>`:"—"}</dd></dl>
   <details><summary>Más detalles</summary><p>${esc(d.desc)}</p><p>${esc(d.func)}</p>${d.notes?`<p><strong>Notas:</strong> ${esc(d.notes)}</p>`:""}<p style="color:var(--muted)">Última revisión: ${esc(d.rev||"—")}</p></details></article>`}).join("");
 }
-["q","fRel","fBlo","fCat","fDat","fVid"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+["q","fRel","fCat","fDat","fVid"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 const snap=()=>build(parseCSV(document.getElementById("snapshot").textContent.trim()),"snapshot");
 if(LIVE_CSV){const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
 fetch(LIVE_CSV,{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const rows=parseCSV(t);if(rows.length<2||col(rows[0],"Herramienta")<0)throw 0;build(rows,"live")}).catch(snap)}else snap();
