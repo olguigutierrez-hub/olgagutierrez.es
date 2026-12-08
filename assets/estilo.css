@@ -457,3 +457,15 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .pillar:nth-child(1) h3{color:#0f4c5c}
 .pillar:nth-child(2) h3{color:#c05600}
 .pillar:nth-child(3) h3{color:#5f6e2b}
+/* Línea del tiempo de mentoring plegable (08/12) */
+.timeline>li{padding-bottom:22px}
+.timeline .hito summary{list-style:none;cursor:pointer;display:block}
+.timeline .hito summary::-webkit-details-marker{display:none}
+.timeline .hito summary h3{display:inline;margin:0}
+.timeline .hito summary::after{content:"Ver más";display:inline-flex;align-items:center;margin-left:10px;font-size:.85rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.timeline .hito summary::after{content:"Ver más \2304"}
+.timeline .hito[open] summary::after{content:"Ver menos \2303"}
+.timeline .hito summary:hover h3{color:var(--brand)}
+.timeline .hito summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.timeline .hito .mas{padding-top:6px}
+.timeline .hito .when{margin:0 0 2px}
