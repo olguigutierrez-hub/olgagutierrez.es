@@ -527,3 +527,13 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .eq-linea li .eq-ico svg{color:inherit}
 @media (max-width:900px){.eq-linea{grid-template-columns:repeat(4,1fr);row-gap:26px}.eq-linea::before{display:none}}
 @media (max-width:520px){.eq-linea{grid-template-columns:repeat(2,1fr)}.eq-linea .eq-ico{width:68px;height:68px}}
+/* Equipos en la cabecera de Sobre mí */
+.eq-fig{margin:30px 0 0;padding:22px 24px 14px;background:rgba(255,255,255,.75);border:1px solid #ecdcb6;border-radius:18px;max-width:1000px}
+.eq-cabecera{gap:8px}
+.eq-cabecera::before{top:30px}
+.eq-cabecera .eq-ico{width:60px;height:60px;border-width:2.5px;margin-bottom:6px}
+.eq-cabecera .eq-ico svg{width:36px;height:36px}
+.eq-cabecera b{font-size:.8rem;font-weight:600;line-height:1.25}
+.eq-fig figcaption{font-family:"Kalam",cursive;color:var(--ocre);text-align:right;margin-top:8px;font-size:1rem}
+@media (max-width:900px){.eq-cabecera{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.eq-fig{padding:16px 10px 10px}.eq-cabecera{row-gap:14px}.eq-cabecera .eq-ico{width:52px;height:52px}.eq-cabecera .eq-ico svg{width:30px;height:30px}.eq-cabecera b{font-size:.72rem}}
