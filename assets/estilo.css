@@ -481,3 +481,13 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .sellos li{position:relative;padding-left:40px;margin:12px 0;line-height:1.45}
 .sellos li::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M8.5 12 7 21l5-3 5 3-1.5-9'/%3E%3C/svg%3E") center/16px no-repeat}
 .sellos li b{color:var(--ocre)}
+/* Sobre mí en tonos cálidos (08/12, pedido por Olga) */
+.page-head.calida{background:linear-gradient(135deg,var(--oro-soft),#fff 70%)}
+.page-head.calida .lead.hand{font-family:"Kalam",cursive;color:var(--ocre);font-size:1.2rem;line-height:1.6}
+.tl-calida::before{background:var(--oro)}
+.tl-calida>li::before{border-color:var(--oro);background:#fff}
+.tl-calida .when{font-family:"Kalam",cursive;font-weight:700;font-size:1.35rem;letter-spacing:0;color:var(--accent)}
+.tl-calida .hito{background:var(--oro-soft);border:1px solid #ecdcb6;border-radius:14px;padding:12px 16px}
+.tl-calida .hito[open]{background:#fff;border-color:var(--oro)}
+.tl-calida .hito summary h3{color:var(--ocre)}
+.tl-calida .hito ul li::marker{color:var(--oro)}
