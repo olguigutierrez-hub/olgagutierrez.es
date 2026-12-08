@@ -504,3 +504,9 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Sobre mí: dos columnas con título, sin foto (08/12) */
 .tl-calida{margin-top:18px}
 .creds-grupos{margin-top:18px}
+.t-tray{color:var(--accent)}
+.t-form{color:#7a8b3c}
+.creds-grupos summary{color:#5f6e2b}
+.creds-grupos summary small{background:#7a8b3c}
+.creds-grupos summary::after{border-color:#7a8b3c}
+.creds-grupos .grupo[open]{border-color:#c9d1a6}
