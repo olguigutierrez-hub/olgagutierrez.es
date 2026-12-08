@@ -553,3 +553,9 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .equipos-foto{margin:30px 0 0}
 .equipos-foto img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(92,69,15,.14)}
 .equipos-foto figcaption{font-family:"Kalam",cursive;color:var(--ocre);text-align:right;margin-top:8px;font-size:1.05rem}
+/* Sobre mí: foto junto a la trayectoria y Formación debajo a lo ancho (08/12) */
+.retrato-tray{margin:58px 0 0}
+.retrato-tray img{display:block;width:100%;max-width:440px;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(92,69,15,.16);border:6px solid #fff;outline:3px solid var(--oro);outline-offset:6px}
+.formacion-sec{padding:10px 0 60px}
+.formacion-sec .creds-grupos{grid-template-columns:1fr}
+@media (max-width:900px){.retrato-tray{position:static;margin-top:10px}.retrato-tray img{max-width:320px;margin:0 auto}}
