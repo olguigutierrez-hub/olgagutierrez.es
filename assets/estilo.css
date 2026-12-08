@@ -653,3 +653,11 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (min-width:901px){.page-head.head-pizarra{background:
   linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 560px),rgba(253,240,228,.55) calc(100% - 360px),rgba(253,240,228,.25) 100%),
   url("/assets/olga-torre.webp") right bottom/auto 100% no-repeat,#fdf0e4}}
+/* Mentoring: cabecera con la foto de la pizarra */
+@media (min-width:901px){.page-head.head-mentoring{background:
+  linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 700px),rgba(253,240,228,.55) calc(100% - 430px),rgba(253,240,228,.3) 100%),
+  url("/assets/olga-pizarra.webp") right top/auto 100% no-repeat,#fdf0e4}
+ .head-mentoring .lead,.head-mentoring .msg{max-width:600px}}
+@media (max-width:900px){.page-head.head-mentoring{background:
+  linear-gradient(180deg,rgba(255,247,240,.93) 0%,rgba(253,240,228,.86) 100%),
+  url("/assets/olga-pizarra-900.webp") 45% 20%/cover no-repeat}}
