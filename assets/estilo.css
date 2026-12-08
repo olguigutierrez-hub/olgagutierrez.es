@@ -628,18 +628,25 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Servicios: cabecera con foto de la pizarra y velo crema */
 .page-head.head-pizarra{background:
   linear-gradient(90deg,rgba(255,247,240,.94) 0%,rgba(253,240,228,.88) 45%,rgba(253,240,228,.55) 75%,rgba(243,248,249,.45) 100%),
-  url("/assets/olga-pizarra.webp") 70% 30%/cover no-repeat;padding:80px 0 70px;border-bottom:1px solid #f3e2d3}
+  url("/assets/olga-torre.webp") 60% 85%/cover no-repeat;padding:80px 0 70px;border-bottom:1px solid #f3e2d3}
 .page-head.head-pizarra::before,.page-head.head-pizarra::after{display:none}
 .head-pizarra .lead{color:#3b3a36}
 @media (max-width:900px){.page-head.head-pizarra{background:
   linear-gradient(180deg,rgba(255,247,240,.93) 0%,rgba(253,240,228,.86) 100%),
-  url("/assets/olga-pizarra-900.webp") 60% 30%/cover no-repeat;padding:48px 0 40px}}
+  url("/assets/olga-torre-900.webp") 60% 85%/cover no-repeat;padding:48px 0 40px}}
 .page-head.head-pizarra{background:
   linear-gradient(90deg,rgba(255,247,240,.97) 0%,rgba(253,240,228,.95) 50%,rgba(253,240,228,.6) 68%,rgba(253,240,228,.42) 100%),
-  url("/assets/olga-pizarra.webp") right top/auto 100% no-repeat,#fdf0e4}
+  url("/assets/olga-torre.webp") right bottom/auto 100% no-repeat,#fdf0e4}
 @media (max-width:900px){.page-head.head-pizarra{background:
   linear-gradient(180deg,rgba(255,247,240,.93) 0%,rgba(253,240,228,.86) 100%),
-  url("/assets/olga-pizarra-900.webp") 45% 20%/cover no-repeat}}
+  url("/assets/olga-torre-900.webp") 60% 85%/cover no-repeat}}
 @media (min-width:901px){.page-head.head-pizarra{background:
   linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 100vh * 0 - 700px),rgba(253,240,228,.62) calc(100% - 430px),rgba(253,240,228,.4) 100%),
-  url("/assets/olga-pizarra.webp") right top/auto 100% no-repeat,#fdf0e4}}
+  url("/assets/olga-torre.webp") right bottom/auto 100% no-repeat,#fdf0e4}}
+@media (min-width:901px){.page-head.head-pizarra{background:
+  linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 140vh * 0 - 0.70 * 100% + 0.70 * 100% - 570px),rgba(253,240,228,.55) calc(100% - 380px),rgba(253,240,228,.3) 100%),
+  url("/assets/olga-torre.webp") right bottom/auto 100% no-repeat,#fdf0e4}}
+@media (min-width:901px){.page-head.head-pizarra{background:
+  linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 700px),rgba(253,240,228,.55) calc(100% - 430px),rgba(253,240,228,.3) 100%),
+  url("/assets/olga-torre.webp") right bottom/auto 100% no-repeat,#fdf0e4}}
+@media (min-width:901px){.head-pizarra .lead{max-width:620px}}
