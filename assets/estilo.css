@@ -562,3 +562,16 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .formacion-sec .creds-grupos{grid-template-columns:1fr 1fr;align-items:start}
 @media (max-width:760px){.formacion-sec .creds-grupos{grid-template-columns:1fr}}
 .formacion-sec .btns{justify-content:center;margin-top:24px}
+/* Sobre mí: equipos como fondo de cabecera, texto en la pared (08/12) */
+.page-head.head-equipos{background:#e9e8e5 url("/assets/olga-equipos-fondo.webp") center bottom/cover no-repeat;min-height:min(46.6vw,760px);padding:56px 0 0;display:block}
+.page-head.head-equipos::before,.page-head.head-equipos::after{display:none}
+.head-equipos .wrap{max-width:1100px}
+.head-equipos h1{font-size:clamp(2rem,3.4vw,2.9rem);margin:.15em 0 .35em}
+.head-equipos .lead.hand{max-width:760px;font-size:1.15rem;line-height:1.55;color:var(--ocre)}
+@media (max-width:900px){.page-head.head-equipos{background-image:url("/assets/olga-equipos-fondo-900.webp");background-size:100% auto;min-height:0;padding:36px 0 calc(48.5vw + 10px)}}
+/* Escala de letra coherente en Sobre mí */
+.t-tray,.t-form{font-size:clamp(1.6rem,2.4vw,1.9rem)}
+.tl-calida .when{font-size:1.2rem}
+.tl-calida .hito summary h3{font-size:1.08rem}
+.timeline .mas li,.timeline .mas p{font-size:.97rem}
+.creds-grupos summary{font-size:1.02rem}
