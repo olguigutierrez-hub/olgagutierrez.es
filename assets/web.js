@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".video .frame[data-yt]").forEach(f=>{
     f.querySelector(".play").addEventListener("click",()=>{
       const i=document.createElement("iframe");
-      i.src="https://www.youtube-nocookie.com/embed/"+f.dataset.yt+"?autoplay=1&rel=0";
+      i.src="https://www.youtube-nocookie.com/embed/"+f.dataset.yt+"?autoplay=1&rel=0"+(f.dataset.start?"&start="+f.dataset.start:"");
       i.title=f.closest(".video").querySelector("h3").textContent;
       i.allow="autoplay; encrypted-media; picture-in-picture";i.allowFullscreen=true;
       f.innerHTML="";f.appendChild(i);
