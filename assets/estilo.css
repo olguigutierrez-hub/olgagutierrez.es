@@ -583,3 +583,5 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .retrato-tray{margin-top:64px}
 .t-tray,.t-form{margin-bottom:.55em}
 .page-head.head-equipos{padding-top:62px}
+.formacion-sec .btns{margin-top:56px}
+.formacion-sec .btn.btn-musgo{font-size:1.2rem;padding:18px 40px}
