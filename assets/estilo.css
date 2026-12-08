@@ -661,3 +661,9 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (max-width:900px){.page-head.head-mentoring{background:
   linear-gradient(180deg,rgba(255,247,240,.93) 0%,rgba(253,240,228,.86) 100%),
   url("/assets/olga-pizarra-900.webp") 45% 20%/cover no-repeat}}
+@media (min-width:901px){.page-head.head-mentoring{background:
+  linear-gradient(90deg,#fdf0e4 0%,#fdf0e4 calc(100% - 760px),rgba(253,240,228,.55) calc(100% - 470px),rgba(253,240,228,.3) 100%),
+  url("/assets/olga-parque.webp") right center/auto 100% no-repeat,#fdf0e4}}
+@media (max-width:900px){.page-head.head-mentoring{background:
+  linear-gradient(180deg,rgba(255,247,240,.93) 0%,rgba(253,240,228,.86) 100%),
+  url("/assets/olga-parque-900.webp") 60% 30%/cover no-repeat}}
