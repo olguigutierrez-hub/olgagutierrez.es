@@ -796,3 +796,14 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .plantear-ia .tag{color:#c05600}
 .plantear-ia h3{margin:0 0 8px}
 .plantear-ia .ejemplo{margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.materiales{display:grid;gap:18px}
+.card.material{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.card.material .ico{margin:0}
+.card.material h2{font-size:1.2rem;margin:0 0 4px}
+.card.material p{margin:0;color:var(--ink-2)}
+.card.material .m-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.card.material .m-btns .btn{margin:0}
+.card.material .pronto{margin-top:6px;font-size:.85rem}
+.card.material .biblio{margin:10px 0 0;padding-left:18px}
+.card.material .biblio li{margin:6px 0}
+@media (max-width:700px){.card.material{grid-template-columns:1fr;align-items:start}.card.material .m-btns{justify-content:flex-start}}
