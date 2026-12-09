@@ -708,3 +708,12 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .gmw-foto img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .gmw-foto figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
 @media (max-width:700px){.gmw{grid-template-columns:1fr}}
+@media (min-width:701px){
+.tl-grande>li{padding-bottom:30px;padding-left:54px}
+.tl-grande>li::before{width:24px;height:24px;left:0;top:4px}
+.tl-grande::before{left:11px}
+.tl-grande .when{font-size:1.12rem}
+.tl-grande .hito summary h3{font-size:1.32rem}
+.tl-grande .hito summary h3 .i{width:24px;height:24px;vertical-align:-3px}
+.tl-grande .hito summary::after{font-size:.95rem}
+}
