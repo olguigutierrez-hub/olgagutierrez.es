@@ -774,10 +774,10 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Testimonios (inicio) */
 .testimonios figure{margin:0}
 .testimonios blockquote{margin:0}
-.testimonio-destacado{background:var(--oro-soft);border-left:5px solid var(--oro);border-radius:var(--radius);padding:30px 34px;margin:0 0 24px}
-.testimonio-destacado p{font-family:"Kalam",cursive;font-size:1.45rem;line-height:1.4;color:var(--ocre);margin:0}
-.testimonio-destacado figcaption{margin-top:14px;font-weight:650;color:var(--ink-2);font-size:.95rem}
+.testimonios .testimonio-destacado{background:var(--oro-soft);border-left:5px solid var(--oro);border-radius:var(--radius);padding:32px 36px;margin:0 0 36px}
+.testimonio-destacado p{font-family:"Kalam",cursive;font-size:1.45rem;line-height:1.75;color:var(--ocre);margin:0}
+.testimonio-destacado figcaption{margin-top:18px;font-weight:650;color:var(--ink-2);font-size:.95rem}
 .card.testimonio{display:flex;flex-direction:column;border-top:4px solid var(--pc,var(--brand))}
-.card.testimonio p{color:var(--ink);font-size:1.02rem;line-height:1.55}
-.card.testimonio figcaption{margin-top:auto;padding-top:14px;font-size:.88rem;font-weight:650;color:var(--pt,var(--brand-2))}
-@media (max-width:640px){.testimonio-destacado{padding:22px}.testimonio-destacado p{font-size:1.2rem}}
+.card.testimonio p{color:var(--ink);font-size:1.02rem;line-height:1.75}
+.card.testimonio figcaption{margin-top:auto;padding-top:20px;line-height:1.5;font-size:.88rem;font-weight:650;color:var(--pt,var(--brand-2))}
+@media (max-width:640px){.testimonios .testimonio-destacado{padding:24px;margin-bottom:28px}.testimonio-destacado p{font-size:1.2rem}}
