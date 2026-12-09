@@ -807,3 +807,4 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .card.material .biblio{margin:10px 0 0;padding-left:18px}
 .card.material .biblio li{margin:6px 0}
 @media (max-width:700px){.card.material{grid-template-columns:1fr;align-items:start}.card.material .m-btns{justify-content:flex-start}}
+.nav .solo.active>a{color:var(--brand);font-weight:650}
