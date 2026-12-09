@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; form-action 'self' mailto: https://*.sibforms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto y consulta gratuita · Olga Gutiérrez González</title>
 <meta name="description" content="Contacta con Olga Gutiérrez González o cuéntale tu mayor dolor de cabeza en el trabajo y recibe gratis una propuesta concreta.">
@@ -63,7 +65,7 @@
       </div>
       <div><label for="f-tarea">¿Qué tarea te come más tiempo?</label><textarea id="f-tarea" name="tarea" required></textarea></div>
       <div><label for="f-como">¿Cómo la haces ahora, paso a paso? <span class="hint">(qué programas usas, quién interviene, cuánto tarda)</span></label><textarea id="f-como" name="como" required></textarea></div>
-      <label class="consent"><input type="checkbox" name="consentimiento" required> He leído la <a href="/privacidad/" target="_blank">política de privacidad</a> y acepto que Olga Gutiérrez trate estos datos solo para responder a mi consulta.</label>
+      <label class="consent"><input type="checkbox" name="consentimiento" required> He leído la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que Olga Gutiérrez trate estos datos solo para responder a mi consulta.</label>
       <div><button class="btn primary" type="submit">Enviar mi consulta</button></div>
       <p class="muted" id="form-msg" role="status" style="margin:0;font-size:.88rem">Al enviar se abrirá tu programa de correo con el mensaje preparado; solo tienes que pulsar Enviar.</p>
     </form>
