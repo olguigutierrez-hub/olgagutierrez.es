@@ -778,6 +778,7 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .testimonio-destacado p{font-family:"Kalam",cursive;font-size:1.45rem;line-height:1.75;color:var(--ocre);margin:0}
 .testimonio-destacado figcaption{margin-top:18px;font-weight:650;color:var(--ink-2);font-size:.95rem}
 .card.testimonio{display:flex;flex-direction:column;border-top:4px solid var(--pc,var(--brand))}
+.card.testimonio .tag{align-self:flex-start;color:var(--pt);background:var(--ps);border-radius:999px;padding:3px 10px;font-size:.7rem;margin-bottom:12px}
 .card.testimonio p{color:var(--ink);font-size:1.02rem;line-height:1.75}
 .card.testimonio figcaption{margin-top:auto;padding-top:20px;line-height:1.5;font-size:.88rem;font-weight:650;color:var(--pt,var(--brand-2))}
 @media (max-width:640px){.testimonios .testimonio-destacado{padding:24px;margin-bottom:28px}.testimonio-destacado p{font-size:1.2rem}}
