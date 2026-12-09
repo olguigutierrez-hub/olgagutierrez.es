@@ -702,3 +702,9 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 @media (max-width:700px){.hito-fotos{grid-template-columns:1fr}}
 .hito-fotos .hito-foto img{aspect-ratio:4/3;object-fit:cover}
 .hito-foto img{filter:sepia(.28) saturate(.85) contrast(.96) brightness(1.02)}
+.gmw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.gmw h2{margin-top:0}
+.gmw-foto{margin:0}
+.gmw-foto img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.gmw-foto figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+@media (max-width:700px){.gmw{grid-template-columns:1fr}}
