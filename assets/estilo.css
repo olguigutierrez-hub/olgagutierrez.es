@@ -768,3 +768,5 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
   .hero .btns{order:6;justify-content:center}
 }
 @media (max-width:900px){.hero .lead{margin-top:14px}}
+/* Móvil: el aro decorativo de las cabeceras no tapa el antetítulo */
+@media (max-width:520px){.page-head.con-aro>.wrap::after{right:-22px;top:-58px}}
