@@ -738,3 +738,8 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .mentor-cta .tag{color:#0f4c5c}
 .mentor-cta p{margin:0 0 10px;font-size:1.05rem}
 .mentor-cta p b{font-family:"Kalam",cursive;font-size:2rem;color:var(--accent);font-weight:700}
+.card.empezar{display:flex;gap:18px;align-items:flex-start;margin-top:20px;border-top:3px solid #0f4c5c}
+.card.empezar .ico{flex:0 0 auto;margin:0;background:#e3eef1;color:#0f4c5c}
+.card.empezar .tag{color:#0f4c5c}
+.card.empezar h3{margin:0 0 6px}
+.card.empezar p{margin:0}
