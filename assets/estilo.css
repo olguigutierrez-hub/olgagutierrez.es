@@ -761,3 +761,10 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 /* Enlace legible dentro de la llamada final oscura */
 .callout p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){.hero .eyebrow{margin-top:8px}}
+/* Móvil: «Soy Olga…» justo debajo de la foto, y después los botones */
+@media (max-width:900px){
+  .hero .hero-photo{order:4;margin:14px 0 4px}
+  .hero .lead{order:5;text-align:center}
+  .hero .btns{order:6;justify-content:center}
+}
+@media (max-width:900px){.hero .lead{margin-top:14px}}
