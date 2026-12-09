@@ -717,3 +717,24 @@ ul.orgs li>a:hover{color:var(--accent);text-decoration:underline;text-underline-
 .tl-grande .hito summary h3 .i{width:24px;height:24px;vertical-align:-3px}
 .tl-grande .hito summary::after{font-size:.95rem}
 }
+
+/* Libro de marca 09/12: un color por pilar, solo en icono, línea superior y etiqueta */
+.p-pmo{--pc:#13697e;--pt:#13697e;--ps:#e3eff2}
+.p-dato{--pc:#b8892a;--pt:#5c450f;--ps:#f8efdc}
+.p-ia{--pc:#c05600;--pt:#c05600;--ps:#fdecdc}
+.p-tipo{--pc:#0f4c5c;--pt:#0f4c5c;--ps:#e3eef1}
+.pillar.p-pmo,.pillar.p-dato,.pillar.p-ia{border-top:4px solid var(--pc)}
+.pillar.p-pmo .ico,.pillar.p-dato .ico,.pillar.p-ia .ico{background:var(--ps);color:var(--pc)}
+.pillar.p-pmo .tag,.pillar.p-dato .tag,.pillar.p-ia .tag{color:var(--pt)}
+.pillar.p-pmo h3,.pillar.p-dato h3,.pillar.p-ia h3{color:var(--ink)}
+.pillar.p-pmo ul li::before{background:#e3eff2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313697e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.pillar.p-dato ul li::before{background:#f8efdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8892a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.pillar.p-ia ul li::before{background:#fdecdc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c05600' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.case-d.p-pmo,.case-d.p-dato,.case-d.p-ia,.case-d.p-tipo{border-top:3px solid var(--pc)}
+.case-d.p-pmo .sum .tag,.case-d.p-dato .sum .tag,.case-d.p-ia .sum .tag,.case-d.p-tipo .sum .tag{color:var(--pt)}
+.cita-hero{font-family:"Kalam",cursive;font-size:1.45rem;line-height:1.35;color:var(--ocre);margin:6px 0 10px}
+.mentor-cta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;border-top:3px solid #0f4c5c;text-decoration:none;color:var(--ink)}
+.mentor-cta .ico{margin:0 0 6px;background:#e3eef1;color:#0f4c5c}
+.mentor-cta .tag{color:#0f4c5c}
+.mentor-cta p{margin:0 0 10px;font-size:1.05rem}
+.mentor-cta p b{font-family:"Kalam",cursive;font-size:2rem;color:var(--accent);font-weight:700}
