@@ -288,7 +288,9 @@ if (typeof document !== "undefined") {
   function comprobarFin() {
     if (salidas && salidas.pendientes.size === 0) {
       borrarTodo();
-      aviso("aviso4", "Listo. Los datos se han borrado de la página.");
+      aviso("aviso4", "Listo. Los datos se han borrado de la página. Sigue con el paso 3.");
+      const p3 = $("paso3"); p3.open = true;
+      p3.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 

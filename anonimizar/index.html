@@ -27,6 +27,14 @@
   .aviso.error { color:#a12622; }
   dl { margin:0; } dt { font-weight:600; margin-top:8px; } dd { margin:0 0 0 0; color:var(--suave); }
   .espera { margin:14px 0 0; padding:12px 14px; border:1px dashed var(--linea); border-radius:8px; color:var(--suave); background:var(--fondo); }
+  details.paso > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; }
+  details.paso > summary::-webkit-details-marker { display:none; }
+  details.paso > summary::before { content:"▸"; color:var(--acento); font-size:1.1rem; transition:transform .15s; }
+  details.paso[open] > summary::before { transform:rotate(90deg); }
+  details.paso > summary h2 { margin:0; }
+  details.paso[open] > summary { margin-bottom:10px; }
+  details.paso ol > li, details.paso ul > li { margin-bottom:8px; }
+  details.ayuda { margin:10px 0; }
   details.ayuda { border:1px solid var(--linea); border-radius:8px; padding:10px 14px; }
   details.ayuda summary { cursor:pointer; font-weight:600; color:var(--acento); }
   details.ayuda[open] summary { margin-bottom:4px; }
@@ -45,6 +53,17 @@
     <h2>1. Elige el archivo</h2>
     <p>Excel (.xlsx) o CSV. La primera fila debe tener los nombres de las columnas. Si el libro tiene varias hojas, se usa la primera.</p>
     <p>¿Quieres probar antes? Descarga este <a href="ejemplo-alumnado.xlsx" download>archivo de ejemplo con datos inventados</a> y súbelo aquí.</p>
+    <details class="ayuda">
+      <summary>Cómo preparar tu archivo</summary>
+      <ul>
+        <li>Una fila por registro (una persona, una matrícula, una venta…) y una columna por dato.</li>
+        <li>Los nombres de las columnas, en la primera fila. Si encima de la tabla hay títulos, logotipos o filas en blanco, bórralos antes.</li>
+        <li>Sin celdas combinadas ni filas de totales al final.</li>
+        <li>Pon nombres claros a las columnas («Correo», «Fecha de nacimiento»): la herramienta los usa para proponer qué hacer con cada una.</li>
+        <li>Si tu libro tiene varias hojas, pon primero la que quieres usar o cópiala a un libro nuevo.</li>
+        <li>Trabaja con una copia: la herramienta no modifica tu archivo, pero así lo tienes siempre a salvo.</li>
+      </ul>
+    </details>
     <input id="archivo" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Archivo de Excel o CSV">
     <p id="aviso1" class="aviso" role="status"></p>
   </section>
@@ -54,12 +73,13 @@
     <p>Te propongo una opción según el nombre y el contenido de cada columna. Revísalas antes de generar los archivos.</p>
     <details class="ayuda">
       <summary>Qué significa cada opción</summary>
-  <dl>
-        <dt>Sustituir por ID</dt><dd>Para lo que identifica a la persona (nombre, DNI, correo, teléfono). Todas estas columnas se cambian por un único código por persona, que se guarda en la clave.</dd>
-        <dt>Generalizar</dt><dd>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</dd>
-        <dt>Eliminar</dt><dd>La columna no aparece en ningún archivo.</dd>
-        <dt>Mantener</dt><dd>La columna pasa tal cual al archivo anónimo.</dd>
+      <dl>
+        <dt>Sustituir por ID</dt><dd>Para lo que identifica directamente a la persona: nombre, apellidos, DNI, correo, teléfono. Todas las columnas marcadas así se juntan en un único código por persona (por ejemplo, «Lucía Ferrero, 53464097E, lucia@…» pasa a ser «R-T9AM3HL2»). Si una persona aparece en varias filas, lleva siempre el mismo código, así la IA puede contar o agrupar por persona sin saber quién es. Los datos originales se guardan en la clave.</dd>
+        <dt>Generalizar</dt><dd>Para datos que la IA necesita, pero no con tanto detalle. Fecha → solo el año (03/04/1980 → 1980). Edad o importe → tramo de 10 (47 → 40-49). Código postal → provincia (33213 → 33XXX). Texto → inicial (Gijón → G.).</dd>
+        <dt>Eliminar</dt><dd>Para lo que la IA no necesita: dirección, IBAN, número de la Seguridad Social… La columna desaparece y no se guarda en la clave, así que no la recuperarás al final.</dd>
+        <dt>Mantener</dt><dd>Para lo que la IA tiene que analizar: curso, nota, producto, comentarios… Pasa tal cual. Con la casilla de abajo marcada, se tapan además los correos, teléfonos, DNI/NIE, IBAN y tarjetas que aparezcan escritos dentro del texto.</dd>
       </dl>
+      <p><strong>Una regla útil:</strong> pregúntate si la IA necesita esa columna para lo que le vas a pedir. Si no la necesita, elimínala.</p>
     </details>
     <p id="espera2" class="espera">Cuando subas tu archivo en el paso 1, aquí aparecerán sus columnas con una propuesta para cada una.</p>
     <div id="contenido2" hidden>
@@ -81,30 +101,49 @@
   </section>
   <p id="aviso4" class="aviso" role="status"></p>
 
-  <section class="caja" id="paso3">
-    <h2>3. Volver a identificar los resultados</h2>
-    <p>Sube a la IA solo el archivo anónimo y pídele que conserve la columna ID_registro. Por ejemplo: <em>«Analiza este archivo y devuélveme una tabla en CSV con una fila por registro; mantén la columna ID_registro sin cambiarla»</em>.</p>
-    <p>Cuando tengas el resultado (en Excel o CSV), súbelo aquí junto con tu clave para recuperar los datos originales.</p>
-    <label class="bloque" for="resultado">Archivo de resultados (con la columna ID_registro)</label>
+  <details class="caja paso" id="paso3">
+    <summary><h2>3. Trabaja con la IA</h2></summary>
+    <ol>
+      <li><strong>Revisa el archivo anónimo</strong> (el que termina en <em>_anonimo</em>) antes de subirlo. Ábrelo en Excel y mira sobre todo las columnas de texto libre, como observaciones o comentarios: a veces llevan nombres de personas que la herramienta no detecta. Si ves alguno, bórralo a mano.</li>
+      <li><strong>Elige una herramienta de IA adecuada.</strong> Aunque el archivo esté seudonimizado, sigue siendo un dato personal. Consulta en la <a href="../herramientas-ia/">tabla de herramientas de IA</a> cuáles admiten datos personales y en qué condiciones.</li>
+      <li><strong>Sube solo el archivo anónimo.</strong> La clave (<em>_CLAVE_no_compartir</em>) no se sube nunca.</li>
+      <li><strong>Pide el resultado con la columna ID_registro.</strong> Es lo que te permite recuperar después los nombres. Algunos ejemplos que puedes copiar:
+        <ul>
+          <li><em>«Clasifica cada registro según su riesgo de abandono (alto, medio o bajo) a partir de la nota y las observaciones. Devuélveme una tabla en CSV con las columnas ID_registro y Riesgo. No cambies los valores de ID_registro.»</em></li>
+          <li><em>«Resume en una frase las observaciones de cada registro. Devuélveme un CSV con ID_registro y Resumen.»</em></li>
+          <li><em>«Agrupa los registros por curso y dime la nota media de cada grupo»</em> (para un resumen como este no necesitas el paso 4).</li>
+        </ul>
+      </li>
+      <li><strong>Guarda la respuesta</strong> como archivo Excel o CSV. Si la IA te la da en pantalla, cópiala en una hoja de Excel nueva y guárdala.</li>
+    </ol>
+    <p>Si la IA cambia o pierde la columna ID_registro, pídele que la devuelva tal cual. No le pidas que adivine quién es cada persona.</p>
+  </details>
+
+  <details class="caja paso" id="paso4">
+    <summary><h2>4. Recupera los nombres en los resultados</h2></summary>
+    <p>Une el resultado de la IA con tu clave para saber a quién corresponde cada fila. Se hace aquí, en tu equipo, igual que el paso 2.</p>
+    <label class="bloque" for="resultado">Archivo de resultados de la IA (con la columna ID_registro)</label>
     <input id="resultado" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     <label class="bloque" for="clave">Archivo de clave (el que termina en _CLAVE_no_compartir)</label>
     <input id="clave" type="file" accept=".xlsx,.csv,.txt,text/csv">
     <br><button id="reunir" type="button">Unir y descargar</button>
     <p id="aviso3" class="aviso" role="status"></p>
-  </section>
+    <p>Descargarás un archivo que termina en <em>_identificado</em>: a la izquierda, los datos originales de cada persona (nombre, DNI…); a la derecha, lo que ha devuelto la IA. Si el aviso dice que hay filas sin coincidencia, es que la IA cambió algún código: esas filas quedan sin nombre.</p>
+    <p>Ese archivo vuelve a tener datos personales completos. Guárdalo donde guardas el original y no lo subas a la IA.</p>
+  </details>
 
-  <section class="caja">
-    <h2>Antes de usarlo, ten en cuenta</h2>
+  <details class="caja paso">
+    <summary><h2>Ten en cuenta</h2></summary>
     <ul>
       <li>Esto es <strong>seudonimización</strong>, no anonimización total. Mientras exista la clave, el archivo sigue siendo un dato personal para el Reglamento General de Protección de Datos (RGPD). Reduce mucho el riesgo, pero no sustituye a elegir una herramienta de IA adecuada.</li>
-      <li>Guarda la clave en tu equipo. Nunca la subas a la IA ni la envíes junto al archivo anónimo.</li>
-      <li>Hay columnas que identifican sin ser un nombre: un puesto único, un pueblo pequeño, una fecha exacta. Generalízalas o elimínalas.</li>
-      <li>La detección automática de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta. Revisa el archivo anónimo antes de usarlo.</li>
-      <li>Consulta qué herramientas admiten datos personales en la <a href="../herramientas-ia/">tabla de herramientas de IA</a>.</li>
+      <li>Guarda la clave en tu equipo, en una carpeta a la que solo tengas acceso tú o quien deba tenerlo. Nunca la subas a la IA ni la envíes junto al archivo anónimo. Cuando ya no la necesites, bórrala: sin clave, nadie puede volver a identificar el archivo.</li>
+      <li>Hay columnas que identifican sin ser un nombre: un puesto que solo tiene una persona, un pueblo pequeño, una fecha exacta, una combinación de edad, sexo y localidad. Generalízalas o elimínalas.</li>
+      <li>Cuantas menos filas, más fácil es reconocer a alguien. Con un grupo de cinco personas, «la única de 60 años» se identifica sola.</li>
+      <li>La detección automática de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta, y no detecta nombres escritos dentro de un texto. Revisa siempre el archivo anónimo antes de usarlo.</li>
     </ul>
-  </section>
+  </details>
 </main>
 <script src="xlsx.mini.min.js"></script>
-<script src="app.js?v=20261210b"></script>
+<script src="app.js?v=20261210c"></script>
 </body>
 </html>
