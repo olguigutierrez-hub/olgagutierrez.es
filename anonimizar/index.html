@@ -34,6 +34,9 @@
   details.paso > summary h2 { margin:0; }
   details.paso[open] > summary { margin-bottom:10px; }
   details.paso ol > li, details.paso ul > li { margin-bottom:8px; }
+  .tener { border-left:4px solid var(--acento); }
+  .tener ul { margin:0; padding-left:20px; }
+  .tener li { margin-bottom:6px; }
   details.ayuda { margin:10px 0; }
   details.ayuda { border:1px solid var(--linea); border-radius:8px; padding:10px 14px; }
   details.ayuda summary { cursor:pointer; font-weight:600; color:var(--acento); }
@@ -49,8 +52,19 @@
   <p>Sube una hoja de Excel o un archivo CSV con datos de personas (alumnado, clientes, pacientes…). La herramienta cambia nombres, DNI, correos y teléfonos por un código aleatorio y te da dos archivos: uno sin datos identificativos para trabajar con la IA y una clave para volver a identificar los resultados después.</p>
   <p><strong>Tus datos no salen de tu equipo.</strong> Todo se hace en tu navegador: la página tiene bloqueada cualquier conexión a internet y no guarda nada. Al descargar, los datos se borran de la página.</p>
 
-  <section class="caja" id="paso1">
-    <h2>1. Elige el archivo</h2>
+  <section class="caja tener">
+    <h2>Ten en cuenta</h2>
+    <ul>
+      <li>Esto es <strong>seudonimización</strong>, no anonimización total. Mientras exista la clave, el archivo sigue siendo un dato personal para el Reglamento General de Protección de Datos (RGPD). Reduce mucho el riesgo, pero no sustituye a elegir una herramienta de IA adecuada.</li>
+      <li>Guarda la clave en tu equipo, en una carpeta a la que solo tengas acceso tú o quien deba tenerlo. Nunca la subas a la IA ni la envíes junto al archivo anónimo. Cuando ya no la necesites, bórrala: sin clave, nadie puede volver a identificar el archivo.</li>
+      <li>Hay columnas que identifican sin ser un nombre: un puesto que solo tiene una persona, un pueblo pequeño, una fecha exacta, una combinación de edad, sexo y localidad. Generalízalas o elimínalas.</li>
+      <li>Cuantas menos filas, más fácil es reconocer a alguien. Con un grupo de cinco personas, «la única de 60 años» se identifica sola.</li>
+      <li>La detección automática de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta, y no detecta nombres escritos dentro de un texto. Revisa siempre el archivo anónimo antes de usarlo.</li>
+    </ul>
+  </section>
+
+  <details class="caja paso" id="paso1">
+    <summary><h2>1. Elige el archivo</h2></summary>
     <p>Excel (.xlsx) o CSV. La primera fila debe tener los nombres de las columnas. Si el libro tiene varias hojas, se usa la primera.</p>
     <p>¿Quieres probar antes? Descarga este <a href="ejemplo-alumnado.xlsx" download>archivo de ejemplo con datos inventados</a> y súbelo aquí.</p>
     <details class="ayuda">
@@ -66,10 +80,10 @@
     </details>
     <input id="archivo" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Archivo de Excel o CSV">
     <p id="aviso1" class="aviso" role="status"></p>
-  </section>
+  </details>
 
-  <section class="caja" id="paso2">
-    <h2>2. Decide qué hacer con cada columna</h2>
+  <details class="caja paso" id="paso2">
+    <summary><h2>2. Decide qué hacer con cada columna</h2></summary>
     <p>Te propongo una opción según el nombre y el contenido de cada columna. Revísalas antes de generar los archivos.</p>
     <details class="ayuda">
       <summary>Qué significa cada opción</summary>
@@ -98,7 +112,7 @@
       <button id="borrar" type="button" class="secundario">Borrar sin descargar</button>
     </div>
     </div>
-  </section>
+  </details>
   <p id="aviso4" class="aviso" role="status"></p>
 
   <details class="caja paso" id="paso3">
@@ -132,18 +146,8 @@
     <p>Ese archivo vuelve a tener datos personales completos. Guárdalo donde guardas el original y no lo subas a la IA.</p>
   </details>
 
-  <details class="caja paso">
-    <summary><h2>Ten en cuenta</h2></summary>
-    <ul>
-      <li>Esto es <strong>seudonimización</strong>, no anonimización total. Mientras exista la clave, el archivo sigue siendo un dato personal para el Reglamento General de Protección de Datos (RGPD). Reduce mucho el riesgo, pero no sustituye a elegir una herramienta de IA adecuada.</li>
-      <li>Guarda la clave en tu equipo, en una carpeta a la que solo tengas acceso tú o quien deba tenerlo. Nunca la subas a la IA ni la envíes junto al archivo anónimo. Cuando ya no la necesites, bórrala: sin clave, nadie puede volver a identificar el archivo.</li>
-      <li>Hay columnas que identifican sin ser un nombre: un puesto que solo tiene una persona, un pueblo pequeño, una fecha exacta, una combinación de edad, sexo y localidad. Generalízalas o elimínalas.</li>
-      <li>Cuantas menos filas, más fácil es reconocer a alguien. Con un grupo de cinco personas, «la única de 60 años» se identifica sola.</li>
-      <li>La detección automática de correos, teléfonos y documentos dentro de los textos ayuda, pero no es perfecta, y no detecta nombres escritos dentro de un texto. Revisa siempre el archivo anónimo antes de usarlo.</li>
-    </ul>
-  </details>
 </main>
 <script src="xlsx.mini.min.js"></script>
-<script src="app.js?v=20261210c"></script>
+<script src="app.js?v=20261210d"></script>
 </body>
 </html>

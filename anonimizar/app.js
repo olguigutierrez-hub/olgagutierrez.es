@@ -246,7 +246,7 @@ if (typeof document !== "undefined") {
       aviso("aviso1", archivo.name + ": " + datos.length + " filas y " + cabecera.length + " columnas." +
         (hojas > 1 ? " Solo se usa la primera hoja («" + hoja + "»); si tus datos están en otra, muévela al principio." : "") +
         " Revisa ahora el paso 2.");
-      $("contenido2").hidden = false; $("espera2").hidden = true;
+      $("contenido2").hidden = false; $("espera2").hidden = true; $("paso2").open = true;
       $("paso2").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       aviso("aviso1", "No se ha podido leer el archivo: " + err.message, true);
