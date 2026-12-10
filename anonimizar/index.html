@@ -27,6 +27,9 @@
   .aviso.error { color:#a12622; }
   dl { margin:0; } dt { font-weight:600; margin-top:8px; } dd { margin:0 0 0 0; color:var(--suave); }
   .espera { margin:14px 0 0; padding:12px 14px; border:1px dashed var(--linea); border-radius:8px; color:var(--suave); background:var(--fondo); }
+  details.ayuda { border:1px solid var(--linea); border-radius:8px; padding:10px 14px; }
+  details.ayuda summary { cursor:pointer; font-weight:600; color:var(--acento); }
+  details.ayuda[open] summary { margin-bottom:4px; }
   label.bloque { display:block; margin:10px 0 4px; font-weight:600; }
 </style>
 </head>
@@ -49,12 +52,15 @@
   <section class="caja" id="paso2">
     <h2>2. Decide qué hacer con cada columna</h2>
     <p>Te propongo una opción según el nombre y el contenido de cada columna. Revísalas antes de generar los archivos.</p>
-    <dl>
-      <dt>Sustituir por ID</dt><dd>Para lo que identifica a la persona (nombre, DNI, correo, teléfono). Todas estas columnas se cambian por un único código por persona, que se guarda en la clave.</dd>
-      <dt>Generalizar</dt><dd>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</dd>
-      <dt>Eliminar</dt><dd>La columna no aparece en ningún archivo.</dd>
-      <dt>Mantener</dt><dd>La columna pasa tal cual al archivo anónimo.</dd>
-    </dl>
+    <details class="ayuda">
+      <summary>Qué significa cada opción</summary>
+  <dl>
+        <dt>Sustituir por ID</dt><dd>Para lo que identifica a la persona (nombre, DNI, correo, teléfono). Todas estas columnas se cambian por un único código por persona, que se guarda en la clave.</dd>
+        <dt>Generalizar</dt><dd>Fechas → año; edades e importes → tramos de 10; código postal → provincia; textos → inicial.</dd>
+        <dt>Eliminar</dt><dd>La columna no aparece en ningún archivo.</dd>
+        <dt>Mantener</dt><dd>La columna pasa tal cual al archivo anónimo.</dd>
+      </dl>
+    </details>
     <p id="espera2" class="espera">Cuando subas tu archivo en el paso 1, aquí aparecerán sus columnas con una propuesta para cada una.</p>
     <div id="contenido2" hidden>
     <div style="overflow-x:auto; margin-top:14px">
