@@ -34,13 +34,14 @@
   <p><a href="../">← Volver a la web</a></p>
   <h1>Seudonimizar un archivo antes de usar una IA</h1>
   <p class="prueba"><strong>Versión de prueba.</strong> Úsala solo con datos inventados hasta que se publique la versión definitiva.</p>
-  <p>Sube un archivo CSV con datos de personas (alumnado, clientes, pacientes…). La herramienta cambia nombres, DNI, correos y teléfonos por un código aleatorio y te da dos archivos: uno sin datos identificativos para trabajar con la IA y una clave para volver a identificar los resultados después.</p>
+  <p>Sube una hoja de Excel o un archivo CSV con datos de personas (alumnado, clientes, pacientes…). La herramienta cambia nombres, DNI, correos y teléfonos por un código aleatorio y te da dos archivos: uno sin datos identificativos para trabajar con la IA y una clave para volver a identificar los resultados después.</p>
   <p><strong>Tus datos no salen de tu equipo.</strong> Todo se hace en tu navegador: la página tiene bloqueada cualquier conexión a internet y no guarda nada. Al descargar, los datos se borran de la página.</p>
 
   <section class="caja" id="paso1">
     <h2>1. Elige el archivo</h2>
-    <p>Formato CSV. Desde Excel: Archivo → Guardar como → «CSV UTF-8 (delimitado por comas)».</p>
-    <input id="archivo" type="file" accept=".csv,.txt,text/csv" aria-label="Archivo CSV">
+    <p>Excel (.xlsx) o CSV. La primera fila debe tener los nombres de las columnas. Si el libro tiene varias hojas, se usa la primera.</p>
+    <p>¿Quieres probar antes? Descarga este <a href="ejemplo-alumnado.xlsx" download>archivo de ejemplo con datos inventados</a> y súbelo aquí.</p>
+    <input id="archivo" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Archivo de Excel o CSV">
     <p id="aviso1" class="aviso" role="status"></p>
   </section>
 
@@ -72,11 +73,12 @@
 
   <section class="caja" id="paso3">
     <h2>3. Volver a identificar los resultados</h2>
-    <p>Cuando la IA te devuelva un archivo que conserve la columna ID_registro, únelo con tu clave para recuperar los datos originales.</p>
-    <label class="bloque" for="resultado">Archivo de resultados (CSV con ID_registro)</label>
-    <input id="resultado" type="file" accept=".csv,.txt,text/csv">
-    <label class="bloque" for="clave">Archivo de clave</label>
-    <input id="clave" type="file" accept=".csv,.txt,text/csv">
+    <p>Sube a la IA solo el archivo anónimo y pídele que conserve la columna ID_registro. Por ejemplo: <em>«Analiza este archivo y devuélveme una tabla en CSV con una fila por registro; mantén la columna ID_registro sin cambiarla»</em>.</p>
+    <p>Cuando tengas el resultado (en Excel o CSV), súbelo aquí junto con tu clave para recuperar los datos originales.</p>
+    <label class="bloque" for="resultado">Archivo de resultados (con la columna ID_registro)</label>
+    <input id="resultado" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <label class="bloque" for="clave">Archivo de clave (el que termina en _CLAVE_no_compartir)</label>
+    <input id="clave" type="file" accept=".xlsx,.csv,.txt,text/csv">
     <br><button id="reunir" type="button">Unir y descargar</button>
     <p id="aviso3" class="aviso" role="status"></p>
   </section>
@@ -92,6 +94,7 @@
     </ul>
   </section>
 </main>
-<script src="app.js"></script>
+<script src="xlsx.mini.min.js"></script>
+<script src="app.js?v=20261210"></script>
 </body>
 </html>

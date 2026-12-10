@@ -205,7 +205,26 @@ if (typeof document !== "undefined") {
   }
 
   async function leerArchivo(archivo) {
-    const texto = decodificar(await archivo.arrayBuffer());
+    const buffer = await archivo.arrayBuffer();
+    const b = new Uint8Array(buffer.slice(0, 4));
+    const esZip = b[0] === 0x50 && b[1] === 0x4b; // los .xlsx empiezan por «PK»
+    const esXlsViejo = b[0] === 0xd0 && b[1] === 0xcf; // .xls de Excel 97-2003
+    if (esXlsViejo || /\.(xls|ods|numbers)$/i.test(archivo.name)) {
+      throw new Error("este formato no se puede abrir aquí. Ábrelo en Excel y guárdalo como «Libro de Excel (.xlsx)» o como «CSV UTF-8».");
+    }
+    if (esZip || /\.xlsx$/i.test(archivo.name)) {
+      if (typeof XLSX === "undefined") throw new Error("no se ha cargado el lector de Excel. Recarga la página o guarda el archivo como CSV.");
+      const libro = XLSX.read(buffer, { type: "array" });
+      const hoja = libro.SheetNames[0];
+      const filas = XLSX.utils.sheet_to_json(libro.Sheets[hoja], { header: 1, raw: false, defval: "", blankrows: false })
+        .map(f => f.map(v => (v == null ? "" : String(v))))
+        .filter(f => f.some(v => v.trim() !== ""));
+      // Igualar la longitud de las filas a la de la más larga
+      const ancho = Math.max(0, ...filas.map(f => f.length));
+      filas.forEach(f => { while (f.length < ancho) f.push(""); });
+      return { filas, sep: ";", hoja, hojas: libro.SheetNames.length };
+    }
+    const texto = decodificar(buffer);
     const sep = detectarSeparador(texto);
     return { filas: parsearCSV(texto, sep), sep };
   }
@@ -218,14 +237,17 @@ if (typeof document !== "undefined") {
     const archivo = e.target.files[0];
     if (!archivo) return;
     try {
-      const { filas, sep } = await leerArchivo(archivo);
+      const { filas, sep, hoja, hojas } = await leerArchivo(archivo);
       if (filas.length < 2) throw new Error("El archivo no tiene filas de datos.");
       const cabecera = filas[0].map((h, i) => h.trim() || "Columna " + (i + 1));
       const datos = filas.slice(1);
       estado = { cabecera, datos, sep, nombre: archivo.name.replace(/\.[^.]+$/, "") };
       pintarColumnas();
-      aviso("aviso1", archivo.name + ": " + datos.length + " filas y " + cabecera.length + " columnas.");
+      aviso("aviso1", archivo.name + ": " + datos.length + " filas y " + cabecera.length + " columnas." +
+        (hojas > 1 ? " Solo se usa la primera hoja («" + hoja + "»); si tus datos están en otra, muévela al principio." : "") +
+        " Revisa ahora el paso 2.");
       $("paso2").hidden = false;
+      $("paso2").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       aviso("aviso1", "No se ha podido leer el archivo: " + err.message, true);
     }
