@@ -26,6 +26,7 @@
   .aviso { margin:10px 0 0; color:var(--suave); }
   .aviso.error { color:#a12622; }
   dl { margin:0; } dt { font-weight:600; margin-top:8px; } dd { margin:0 0 0 0; color:var(--suave); }
+  .espera { margin:14px 0 0; padding:12px 14px; border:1px dashed var(--linea); border-radius:8px; color:var(--suave); background:var(--fondo); }
   label.bloque { display:block; margin:10px 0 4px; font-weight:600; }
 </style>
 </head>
@@ -45,7 +46,7 @@
     <p id="aviso1" class="aviso" role="status"></p>
   </section>
 
-  <section class="caja" id="paso2" hidden>
+  <section class="caja" id="paso2">
     <h2>2. Decide qué hacer con cada columna</h2>
     <p>Te propongo una opción según el nombre y el contenido de cada columna. Revísalas antes de generar los archivos.</p>
     <dl>
@@ -54,6 +55,8 @@
       <dt>Eliminar</dt><dd>La columna no aparece en ningún archivo.</dd>
       <dt>Mantener</dt><dd>La columna pasa tal cual al archivo anónimo.</dd>
     </dl>
+    <p id="espera2" class="espera">Cuando subas tu archivo en el paso 1, aquí aparecerán sus columnas con una propuesta para cada una.</p>
+    <div id="contenido2" hidden>
     <div style="overflow-x:auto; margin-top:14px">
       <table>
         <thead><tr><th>Columna</th><th>Ejemplos</th><th>Qué hacer</th></tr></thead>
@@ -67,6 +70,7 @@
       <button id="bajarAnonimo" type="button">Descargar archivo anónimo</button>
       <button id="bajarClave" type="button" class="secundario">Descargar clave (guárdala, no la compartas)</button>
       <button id="borrar" type="button" class="secundario">Borrar sin descargar</button>
+    </div>
     </div>
   </section>
   <p id="aviso4" class="aviso" role="status"></p>
@@ -95,6 +99,6 @@
   </section>
 </main>
 <script src="xlsx.mini.min.js"></script>
-<script src="app.js?v=20261210"></script>
+<script src="app.js?v=20261210b"></script>
 </body>
 </html>
