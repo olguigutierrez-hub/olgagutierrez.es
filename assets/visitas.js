@@ -7,6 +7,7 @@
   var q = "p=" + encodeURIComponent(location.pathname + location.search) +
           "&t=" + encodeURIComponent(document.title) +
           "&r=" + encodeURIComponent(ref) +
+          "&s=" + encodeURIComponent([screen.width, screen.height, window.devicePixelRatio || 1].join(",")) +
           "&rnd=" + Math.random().toString(36).slice(2);
   new Image().src = "https://olgagutierrez.goatcounter.com/count?" + q;
 })();
