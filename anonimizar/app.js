@@ -341,4 +341,21 @@ if (typeof document !== "undefined") {
       aviso("aviso3", err.message, true);
     }
   });
+
+  /* ---------- Compartir ---------- */
+  const URL_HERRAMIENTA = "https://olgagutierrez.es/anonimizar/";
+  if (navigator.share) {
+    $("compartirNativo").hidden = false;
+    $("compartirNativo").addEventListener("click", () => {
+      navigator.share({ title: document.title, text: "Seudonimiza un Excel con datos de personas antes de usar una IA. Los datos no salen de tu equipo.", url: URL_HERRAMIENTA }).catch(() => {});
+    });
+  }
+  $("copiarEnlace").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(URL_HERRAMIENTA);
+      aviso("avisoCompartir", "Enlace copiado: " + URL_HERRAMIENTA);
+    } catch (e) {
+      aviso("avisoCompartir", "Copia este enlace: " + URL_HERRAMIENTA);
+    }
+  });
 }

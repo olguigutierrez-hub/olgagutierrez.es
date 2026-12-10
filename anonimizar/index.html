@@ -37,6 +37,10 @@
   .tener { border-left:4px solid var(--acento); }
   .tener ul { margin:0; padding-left:20px; }
   .tener li { margin-bottom:6px; }
+  .comparte .botones { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .comparte .botones button { margin-top:0; }
+  a.boton { display:inline-block; font-size:1rem; padding:10px 16px; border-radius:8px; border:1px solid var(--acento); color:var(--acento); background:#fff; font-weight:600; text-decoration:none; }
+  a.boton:hover { background:var(--acento); color:#fff; }
   details.ayuda { margin:10px 0; }
   details.ayuda { border:1px solid var(--linea); border-radius:8px; padding:10px 14px; }
   details.ayuda summary { cursor:pointer; font-weight:600; color:var(--acento); }
@@ -146,8 +150,20 @@
     <p>Ese archivo vuelve a tener datos personales completos. Guárdalo donde guardas el original y no lo subas a la IA.</p>
   </details>
 
+  <section class="caja comparte">
+    <h2>Comparte</h2>
+    <p>¿Conoces a alguien que trabaja con datos de personas y quiere usar la IA sin exponerlos? Pásale la herramienta.</p>
+    <div class="botones">
+      <button id="compartirNativo" type="button" hidden>Compartir…</button>
+      <a class="boton" href="https://wa.me/?text=Herramienta%20gratuita%20para%20seudonimizar%20un%20Excel%20con%20datos%20de%20personas%20antes%20de%20usar%20una%20IA.%20Funciona%20en%20tu%20navegador%3A%20los%20datos%20no%20salen%20de%20tu%20equipo.%20https%3A//olgagutierrez.es/anonimizar/" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="boton" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Folgagutierrez.es%2Fanonimizar%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="boton" href="mailto:?subject=Herramienta%20para%20seudonimizar%20datos%20antes%20de%20usar%20una%20IA&amp;body=Herramienta%20gratuita%20para%20seudonimizar%20un%20Excel%20con%20datos%20de%20personas%20antes%20de%20usar%20una%20IA.%20Funciona%20en%20tu%20navegador%3A%20los%20datos%20no%20salen%20de%20tu%20equipo.%0A%0Ahttps%3A//olgagutierrez.es/anonimizar/">Correo</a>
+      <button id="copiarEnlace" type="button" class="secundario">Copiar enlace</button>
+    </div>
+    <p id="avisoCompartir" class="aviso" role="status"></p>
+  </section>
 </main>
 <script src="xlsx.mini.min.js"></script>
-<script src="app.js?v=20261210d"></script>
+<script src="app.js?v=20261210e"></script>
 </body>
 </html>
