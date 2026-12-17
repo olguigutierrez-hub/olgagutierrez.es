@@ -841,3 +841,8 @@ details.otras>ul{margin-top:20px}
 .cifras{background:#11253e;border-top:1px solid rgba(217,184,92,.25)}
 .cifras .ico{color:#e3c36a}
 .cifras span:not(.ico){color:#c9d6e2}
+/* Menú en azul marino, a juego con la portada */
+.nav a.cta{background:#11253e;color:#fff}
+.nav a.cta:hover{background:#1b3954;color:#fff}
+.nav a:not(.cta):hover,.nav summary:hover,.nav details[open] summary{background:#e7eef6;color:#11253e}
+.nav a[aria-current=page],.nav .grp.active summary,.nav .solo.active>a{color:#11253e}
