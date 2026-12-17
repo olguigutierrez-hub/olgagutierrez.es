@@ -820,3 +820,24 @@ details.otras>summary::after{content:"";width:7px;height:7px;border-right:2px so
 details.otras[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
 details.otras>summary:hover{background:var(--soft)}
 details.otras>ul{margin-top:20px}
+/* ===== Portada con la identidad de la cabecera de LinkedIn: marino, red de nodos dorados ===== */
+.hero{background:url(/assets/red-nodos.svg) right center/auto 100% no-repeat,linear-gradient(100deg,#0c1d2f 0%,#11253e 40%,#183450 68%,#24476a 100%);color:#d7e2ec}
+.hero::before,.hero::after{display:none}
+.hero h1{color:#fff}
+.hero .eyebrow{color:#e3c36a}
+.hero .cita-hero{color:#e8cf8a}
+.hero .lead{color:#d7e2ec}
+.hero .btn.primary{background:#d9b85c;border-color:#d9b85c;color:#0c1d2f;box-shadow:0 10px 24px -10px rgba(217,184,92,.7)}
+.hero .btn.primary:hover{background:#e8c766;border-color:#e8c766;color:#0c1d2f}
+.hero .btn:not(.primary){background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.hero .btn:not(.primary):hover{background:#fff;border-color:#fff;color:#0c1d2f}
+.hero .btn:focus-visible{outline-color:#e8c766}
+.hero-photo img{border-color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero-photo::before{border-color:#d9b85c}
+@media (max-width:900px){
+  .hero{background:linear-gradient(90deg,rgba(12,29,47,.9) 0%,rgba(12,29,47,.55) 60%,rgba(12,29,47,.1) 100%),url(/assets/red-nodos.svg) right -150px top 0/auto 380px no-repeat,linear-gradient(170deg,#0c1d2f 0%,#11253e 50%,#1b3954 100%)}
+}
+/* Banda de cifras en el mismo marino que la portada */
+.cifras{background:#11253e;border-top:1px solid rgba(217,184,92,.25)}
+.cifras .ico{color:#e3c36a}
+.cifras span:not(.ico){color:#c9d6e2}
