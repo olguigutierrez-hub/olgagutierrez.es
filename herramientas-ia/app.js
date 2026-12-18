@@ -36,6 +36,7 @@ function render(){
   <dl><dt>Coste</dt><dd>${coste(d)}</dd><dt>Cumple RGPD</dt><dd>${esc(d.rgpd||"—")}</dd><dt>Datos personales</dt><dd>${d.sens?(sem(d.sens)?`<span class="sem ${sem(d.sens)}">${esc(semTxt(d.sens))}</span>`:esc(d.sens)):"—"}${sem(d.sens)=="anon"?`<br><a class="prep" href="/anonimizar/">Prepara tu archivo →</a>`:""}</dd><dt>Datos sensibles</dt><dd>${esc(d.sens2||"—")}</dd><dt>Vídeo</dt><dd>${v}</dd><dt>Web oficial</dt><dd>${/^https:\/\//.test(d.url||"")?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url.replace(/^https?:\/\//,""))}</a>`:"—"}</dd></dl>
   <details><summary>Más detalles</summary><p>${esc(d.desc)}</p><p>${esc(d.func)}</p>${d.notes?`<p><strong>Notas:</strong> ${esc(d.notes)}</p>`:""}<p style="color:var(--muted)">Última revisión: ${esc(d.rev||"—")}</p></details></article>`}).join("");
 }
+{const q0=new URLSearchParams(location.search).get("q");if(q0)document.getElementById("q").value=q0}
 ["q","fRel","fCat","fDat","fVid","fNov"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 const snap=()=>build(parseCSV(document.getElementById("snapshot").textContent.trim()),"snapshot");
 if(LIVE_CSV){const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
