@@ -853,3 +853,4 @@ details.otras>ul{margin-top:20px}
 .head-newsletter .head-ilus{margin:0}
 .head-newsletter .head-ilus img{display:block;width:100%;height:auto}
 @media (max-width:900px){.head-newsletter .wrap{grid-template-columns:1fr;gap:8px}.head-newsletter .head-ilus{max-width:440px;margin:0 auto}}
+@media (max-width:600px){.head-newsletter .head-ilus{max-width:280px;margin:4px auto 0}}
