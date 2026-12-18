@@ -34,6 +34,7 @@ select,input[type=search]{width:100%;padding:8px;border:1px solid var(--line);bo
 .badge.alta{background:var(--alta)}.badge.media{background:var(--media)}.badge.norec{background:var(--no)}
 .tags{font-size:.8rem;color:var(--muted);margin:2px 0 8px}
 .use{margin:6px 0 10px}
+.nov{margin:6px 0 8px;padding:6px 10px;background:#e8f1fb;border-left:3px solid #1a5d8f;border-radius:4px;font-size:.9rem}
 dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 12px;margin:0;font-size:.9rem}
 dt{color:var(--muted)}dd{margin:0}
 details{margin-top:8px;font-size:.9rem}
@@ -70,7 +71,8 @@ code{background:#eef1f3;padding:1px 4px;border-radius:4px}
       <div><label for="fRel">Relevancia</label><select id="fRel"><option value="">Todas</option></select></div>
       <div><label for="fCat">Categoría</label><select id="fCat"><option value="">Todas</option></select></div>
       <div><label class="check"><input id="fDat" type="checkbox"> Apta para datos de clientes</label>
-           <label class="check"><input id="fVid" type="checkbox"> Con vídeo en español</label></div>
+           <label class="check"><input id="fVid" type="checkbox"> Con vídeo en español</label>
+           <label class="check"><input id="fNov" type="checkbox"> Solo con novedades</label></div>
     </div>
   </section>
   <p id="status" role="status">Cargando datos…</p>
