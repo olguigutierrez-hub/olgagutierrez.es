@@ -1,0 +1,353 @@
+[
+ {
+  "lunes": "2026-12-21",
+  "desde": "2026-12-14",
+  "hasta": "2026-12-20",
+  "items": [
+   {
+    "nombre": "Microsoft 365 Copilot",
+    "relevancia": "Alta",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "nuevos paquetes de Microsoft 365 con Copilot incluido (Empresa Estándar + Copilot y Premium + Copilot).",
+    "aviso": false
+   },
+   {
+    "nombre": "Microsoft Power Automate",
+    "relevancia": "Alta",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "desde el 01/11/2026 las licencias ya no incluyen créditos de AI Builder; las funciones de IA gastan créditos Copilot, que se compran aparte.",
+    "aviso": false
+   },
+   {
+    "nombre": "Zapier AI / Agents",
+    "relevancia": "Alta",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "Zapier ya publica precios oficiales en euros; Next Gen Zaps en beta en todos los planes y llamadas MCP desde Agents gratis hasta el 05/01/2027.",
+    "aviso": false
+   },
+   {
+    "nombre": "Perplexity AI",
+    "relevancia": "Alta",
+    "categoria": "Investigación",
+    "fecha": "2026-12-18",
+    "texto": "el selector añade Claude Sonnet 5.5, Gemini 4 y modelos chinos (Kimi K3, GLM 5.3) alojados en EE. UU.; 50 % de descuento en el pago anual.",
+    "aviso": false
+   },
+   {
+    "nombre": "ChatGPT (GPT-6 / GPT-6.3)",
+    "relevancia": "Alta",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "llega GPT-6.3 Astra (11/12/2026); GPT-5.6 Sol se retira el 23/12/2026; ChatGPT y Codex comparten cupo de uso.",
+    "aviso": false
+   },
+   {
+    "nombre": "Claude (Anthropic)",
+    "relevancia": "Alta",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "Claude Team ya tiene precio oficial en euros para España (21,78 €/usuario/mes con pago anual, IVA incluido).",
+    "aviso": false
+   },
+   {
+    "nombre": "Claude (Web & Desktop App)",
+    "relevancia": "Alta",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "Claude Team ya tiene precio oficial en euros para España (21,78 €/usuario/mes con pago anual, IVA incluido).",
+    "aviso": false
+   },
+   {
+    "nombre": "Gemini (Google)",
+    "relevancia": "Alta",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "Gemini 4 Argon se retiró el 15/12/2026 (pasa a Carbon); AI Pro sube a 5 TB y Ultra a 20 TB de almacenamiento.",
+    "aviso": false
+   },
+   {
+    "nombre": "Mistral AI (Vibe, antes Le Chat)",
+    "relevancia": "Alta",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "Team cuesta 24,99 €/usuario/mes (precio oficial en euros) y el pago anual tiene un 20 % de descuento; las carpetas de proyecto bajan a 100.",
+    "aviso": false
+   },
+   {
+    "nombre": "Claude Cowork (Anthropic)",
+    "relevancia": "Media",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "Claude Team ya tiene precio oficial en euros para España (desde 21,78 €/usuario/mes con pago anual, IVA incluido).",
+    "aviso": false
+   },
+   {
+    "nombre": "Claude in Chrome",
+    "relevancia": "Media",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "Claude Team ya tiene precio oficial en euros para España (desde 21,78 €/usuario/mes con pago anual, IVA incluido).",
+    "aviso": false
+   },
+   {
+    "nombre": "Microsoft Copilot Studio",
+    "relevancia": "Media",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "⚠️ los paquetes de créditos suben un 25 % desde el 01/01/2027.",
+    "aviso": true
+   },
+   {
+    "nombre": "n8n",
+    "relevancia": "Media",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "añadidos los precios con pago mensual; 50 % de descuento en Business para empresas de menos de 20 empleados.",
+    "aviso": false
+   },
+   {
+    "nombre": "Lovable",
+    "relevancia": "Media",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "construye con Claude Opus 5.5; alojar apps publicadas ya no gasta créditos y se pueden poner límites de créditos.",
+    "aviso": false
+   },
+   {
+    "nombre": "Replit",
+    "relevancia": "Media",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "⚠️ ya no hay plan gratuito para altas nuevas (solo prueba de 3 días de Core).",
+    "aviso": true
+   },
+   {
+    "nombre": "Canva AI (Magic Studio)",
+    "relevancia": "Media",
+    "categoria": "Diseño / Marketing",
+    "fecha": "2026-12-18",
+    "texto": "Business también con pago mensual (17 €/persona/mes) y nuevo complemento de pago IA Pass.",
+    "aviso": false
+   },
+   {
+    "nombre": "Napkin AI",
+    "relevancia": "Media",
+    "categoria": "Diseño / Marketing",
+    "fecha": "2026-12-18",
+    "texto": "corregidos los precios: ahora se distinguen el pago mensual y el anual.",
+    "aviso": false
+   },
+   {
+    "nombre": "Gemini Notebook (antes NotebookLM)",
+    "relevancia": "Media",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "desde el 09/12/2026 usa Gemini 4 en los planes de pago (desde AI Plus).",
+    "aviso": false
+   },
+   {
+    "nombre": "Notion AI",
+    "relevancia": "Media",
+    "categoria": "Texto / Lenguaje",
+    "fecha": "2026-12-18",
+    "texto": "desde diciembre, las notas de reunión con IA gastan créditos (≈10 por reunión de una hora).",
+    "aviso": false
+   },
+   {
+    "nombre": "Composio (conector MCP para Claude)",
+    "relevancia": "Baja",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "nuevos precios por créditos de uso y plan Business; los clientes antiguos cambian de plan el 31/12/2026.",
+    "aviso": false
+   },
+   {
+    "nombre": "Antigravity (Google)",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "los agentes remotos ya pueden lanzar tareas programadas en la nube; Argon pasa a Carbon desde el 15/12/2026.",
+    "aviso": false
+   },
+   {
+    "nombre": "Claude Code (Anthropic)",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "Claude Team ya tiene precio oficial en euros para España.",
+    "aviso": false
+   },
+   {
+    "nombre": "Devin Desktop (Windsurf)",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "hasta 150 sesiones simultáneas por usuario.",
+    "aviso": false
+   },
+   {
+    "nombre": "GitHub Copilot",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "se han reabierto las altas de todos los planes.",
+    "aviso": false
+   },
+   {
+    "nombre": "Google AI Studio",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "Gemini 4 Argon se retiró el 15/12/2026; Nano Banana 3 disponible solo en el nivel de pago.",
+    "aviso": false
+   },
+   {
+    "nombre": "Grok Build (antes Cursor)",
+    "relevancia": "Baja",
+    "categoria": "Desarrollo de software",
+    "fecha": "2026-12-18",
+    "texto": "Cursor pasa a llamarse Grok Build desde el 30/11/2026 (SpaceX compró la empresa); el editor y los modelos se mantienen.",
+    "aviso": false
+   },
+   {
+    "nombre": "FLUX (Black Forest Labs)",
+    "relevancia": "Baja",
+    "categoria": "Imagen IA",
+    "fecha": "2026-12-18",
+    "texto": "nuevo FLUX 3.1 Image (03/12/2026), genera y edita hasta 4K; FLUX 3 Video ya está en la API.",
+    "aviso": false
+   },
+   {
+    "nombre": "Ideogram 4.0 / 4.6",
+    "relevancia": "Baja",
+    "categoria": "Imagen IA",
+    "fecha": "2026-12-18",
+    "texto": "nueva versión Ideogram 4.6 (genera y edita en 4K) y plan Max.",
+    "aviso": false
+   },
+   {
+    "nombre": "Midjourney V9",
+    "relevancia": "Baja",
+    "categoria": "Imagen IA",
+    "fecha": "2026-12-18",
+    "texto": "Midjourney V9 es el modelo por defecto desde el 09/12/2026; cada imagen HD gasta más minutos de GPU (≈35 % menos imágenes por plan).",
+    "aviso": false
+   },
+   {
+    "nombre": "Nano Banana 3 (Google DeepMind; antes Imagen 4)",
+    "relevancia": "Baja",
+    "categoria": "Imagen IA",
+    "fecha": "2026-12-18",
+    "texto": "Nano Banana 3 (08/12/2026): capas editables, fondos transparentes y salida hasta 8K; Imagen 4 se retira de la API.",
+    "aviso": false
+   },
+   {
+    "nombre": "Consensus",
+    "relevancia": "Baja",
+    "categoria": "Investigación",
+    "fecha": "2026-12-18",
+    "texto": "precios oficiales actualizados, con más diferencia entre pago mensual y anual.",
+    "aviso": false
+   },
+   {
+    "nombre": "Firecrawl (conector MCP)",
+    "relevancia": "Baja",
+    "categoria": "Investigación",
+    "fecha": "2026-12-18",
+    "texto": "corregidas las notas y el vídeo, que estaban en la fila de Perplexity Comet.",
+    "aviso": false
+   },
+   {
+    "nombre": "Perplexity Comet",
+    "relevancia": "Baja",
+    "categoria": "Investigación",
+    "fecha": "2026-12-18",
+    "texto": "corregidas las notas (había datos de Firecrawl); vídeo pendiente de verificar.",
+    "aviso": false
+   },
+   {
+    "nombre": "Perplexity MCP (conector para Claude)",
+    "relevancia": "Baja",
+    "categoria": "Investigación",
+    "fecha": "2026-12-18",
+    "texto": "corregidas las notas y el vídeo, que estaban en la fila de Decktopus.",
+    "aviso": false
+   },
+   {
+    "nombre": "Decktopus AI",
+    "relevancia": "Baja",
+    "categoria": "Presentaciones",
+    "fecha": "2026-12-18",
+    "texto": "corregidas las notas (había datos de Perplexity MCP); vídeo pendiente de verificar.",
+    "aviso": false
+   },
+   {
+    "nombre": "Google Flow",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "Veo 3.1 Fast y Quality salen de Flow (05/12/2026); llegan Nano Banana 3 y un agente de Flow en vista previa (Ultra).",
+    "aviso": false
+   },
+   {
+    "nombre": "HeyGen",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "nuevos avatares Avatar 6, Avatar 6 Pro y Avatar 6 Turbo.",
+    "aviso": false
+   },
+   {
+    "nombre": "Higgsfield AI",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "incorpora Kling 4.5 Preview, Nano Banana 3 y FLUX 3.1 Video; cambia precios casi cada semana.",
+    "aviso": false
+   },
+   {
+    "nombre": "Runway Gen-4 / Gen-4.5",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "el plan Unlimited deja de venderse: desde el 01/12/2026 sus clientes pasan a Max; nuevo Aleph 2.0 para editar vídeo.",
+    "aviso": false
+   },
+   {
+    "nombre": "Synthesia",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "nuevo plan Team (dic. 2026) y oferta de Navidad para altas nuevas hasta el 04/01/2027.",
+    "aviso": false
+   },
+   {
+    "nombre": "Veo 3.1 (Google DeepMind)",
+    "relevancia": "Baja",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "Veo 3.1 Fast y Quality salen de Flow (05/12/2026); en la API, Gemini Omni 1.1 se retiró el 10/12/2026.",
+    "aviso": false
+   },
+   {
+    "nombre": "Manus AI",
+    "relevancia": "No recomendable",
+    "categoria": "Agentes / Automatización",
+    "fecha": "2026-12-18",
+    "texto": "⚠️ situación societaria confusa (Meta / bloqueo de China): revisar antes de usar.",
+    "aviso": true
+   },
+   {
+    "nombre": "Kling AI 4.0 / 4.5 Preview (Kuaishou)",
+    "relevancia": "No recomendable",
+    "categoria": "Vídeo IA",
+    "fecha": "2026-12-18",
+    "texto": "nuevo Kling 4.5 Preview (14/12/2026): clips de hasta 45 s con audio nativo.",
+    "aviso": false
+   }
+  ]
+ }
+]
