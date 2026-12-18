@@ -846,3 +846,10 @@ details.otras>ul{margin-top:20px}
 .nav a.cta:hover{background:#1b3954;color:#fff}
 .nav a:not(.cta):hover,.nav summary:hover,.nav details[open] summary{background:#e7eef6;color:#11253e}
 .nav a[aria-current=page],.nav .grp.active summary,.nav .solo.active>a{color:#11253e}
+
+/* Cabecera de Newsletter con ilustración */
+.page-head.head-newsletter{padding:40px 0 24px}
+.head-newsletter .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+.head-newsletter .head-ilus{margin:0}
+.head-newsletter .head-ilus img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%)}
+@media (max-width:900px){.head-newsletter .wrap{grid-template-columns:1fr;gap:8px}.head-newsletter .head-ilus{max-width:440px;margin:0 auto}}
