@@ -9,6 +9,9 @@ Uso (desde la raíz del repo):
   Por defecto, el próximo lunes (o hoy, si hoy es lunes).
 - --linkedin: dónde dejar el texto listo para LinkedIn (por defecto, solo se imprime).
 
+- --pub AAAA-MM-DDTHH:MM: solo cambia la fecha de publicación de esa semana (sin leer la hoja).
+  Úsalo al fusionar más tarde del lunes a las 9:00, para que Brevo la vea como nueva.
+
 Guarda cada semana en semanas.json (la hoja solo conserva la última novedad de cada
 herramienta, así que el archivo histórico vive aquí) y regenera index.html y feed.xml.
 Solo usa la biblioteca estándar de Python.
@@ -103,6 +106,8 @@ def resumen(s):
 
 
 PLANTILLA = AQUI / "plantilla.html"
+# Enlace al formulario alojado en Brevo (con doble confirmación). Vacío = no se muestra el botón.
+FORMULARIO_CORREO = ""
 
 
 def escribir_pagina(semanas):
@@ -116,13 +121,17 @@ def escribir_pagina(semanas):
     if not bloques:
         bloques.append('<section class="box"><p>Todavía no hay ningún resumen publicado.</p></section>')
     t = PLANTILLA.read_text(encoding="utf-8")
+    if FORMULARIO_CORREO:
+        t = t.replace("<!--CORREO-->", f'<a class="btn" href="{esc(FORMULARIO_CORREO)}" target="_blank" '
+                      'rel="noopener">✉️ Recíbelo por correo</a>')
     (AQUI / "index.html").write_text(t.replace("<!--SEMANAS-->", "\n".join(bloques)), encoding="utf-8")
 
 
 def escribir_feed(semanas):
     items = []
     for s in semanas[:20]:
-        pub = dt.datetime.combine(dt.date.fromisoformat(s["lunes"]), dt.time(9, 0), MADRID)
+        pub = (dt.datetime.fromisoformat(s["pub"]).replace(tzinfo=MADRID) if s.get("pub")
+               else dt.datetime.combine(dt.date.fromisoformat(s["lunes"]), dt.time(9, 0), MADRID))
         url = f"{PAGINA}#semana-{s['lunes']}"
         cuerpo = f"<p>{esc(resumen(s))}</p>" + html_semana(s, absoluto=True)
         items.append(
@@ -174,18 +183,31 @@ def texto_linkedin(s):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("csv")
+    p.add_argument("csv", nargs="?")
     p.add_argument("--lunes")
     p.add_argument("--linkedin")
+    p.add_argument("--pub")
     a = p.parse_args()
     hoy = dt.date.today()
     lunes = dt.date.fromisoformat(a.lunes) if a.lunes else hoy + dt.timedelta(days=(7 - hoy.weekday()) % 7)
     if lunes.weekday() != 0:
         sys.exit("--lunes tiene que ser un lunes.")
     desde, hasta = lunes - dt.timedelta(days=7), lunes - dt.timedelta(days=1)
-    items = leer_novedades(a.csv, desde, hasta)
     ruta = AQUI / "semanas.json"
     semanas = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+    if a.pub:
+        dt.datetime.fromisoformat(a.pub)
+        for x in semanas:
+            if x["lunes"] == lunes.isoformat():
+                x["pub"] = a.pub
+        ruta.write_text(json.dumps(semanas, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        escribir_pagina(semanas)
+        escribir_feed(semanas)
+        print(f"Fecha de publicación de la semana del {lunes} cambiada a {a.pub}.")
+        return
+    if not a.csv:
+        sys.exit("Falta la hoja en CSV.")
+    items = leer_novedades(a.csv, desde, hasta)
     semanas = [s for s in semanas if s["lunes"] != lunes.isoformat()]
     s = dict(lunes=lunes.isoformat(), desde=desde.isoformat(), hasta=hasta.isoformat(), items=items)
     if items:
