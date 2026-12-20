@@ -915,3 +915,7 @@ details.otras>ul{margin-top:20px}
 .t-plegable>figure figcaption{padding-top:12px}
 .t-plegable>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--radius)}
 @media (max-width:520px){.t-plegable>figure{padding-left:22px}}
+/* Casos: foto de Olga en Consultoría y logo de la Red de Mentoring (20/12, pedido por Olga) */
+.case-foto{display:block;width:30px;height:30px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid #d9b85c;margin-bottom:4px;box-sizing:content-box}
+.mentor-cta .case-logo{height:48px;max-width:150px;margin-bottom:6px}
+.mentor-cta:hover .case-logo{filter:none;opacity:1}
