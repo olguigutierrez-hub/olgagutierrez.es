@@ -952,3 +952,14 @@ details.otras>ul{margin-top:20px}
 .videos-red .video .play{background:#e8c766;box-shadow:0 0 0 6px rgba(232,199,102,.22),0 0 26px 4px rgba(232,199,102,.5)}
 .videos-red .video .play::before{border-left-color:#0c1d2f}
 .videos-red .video .play:hover{background:#f0d488}
+/* Prensa: iconos como nodos dorados y webinarios en marino con la red de la portada (20/12, pedido por Olga) */
+.head-linea h1::after{content:"";display:block;width:80px;height:14px;margin-top:14px;background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),var(--accent)) left center/64px 4px no-repeat}
+.press-red li .ico{border-radius:50%;background:#fdf3d6;color:#8a6417;box-shadow:0 0 0 1px rgba(217,184,92,.55),0 0 0 6px rgba(232,199,102,.16),0 0 22px 2px rgba(232,199,102,.45)}
+section.webinarios-red{position:relative;overflow:hidden;isolation:isolate;color:#d7e2ec;background:url(/assets/red-nodos.svg) right -60px center/auto 160% no-repeat,linear-gradient(100deg,#0c1d2f 0%,#11253e 40%,#183450 68%,#24476a 100%)}
+.webinarios-red h2{color:#fff}
+.webinarios-red .eyebrow{color:#e3c36a}
+.webinarios-red a:not(.btn){color:#e3c36a}
+.webinarios-red .btn{background:#d9b85c;border-color:#d9b85c;color:#0c1d2f;box-shadow:0 10px 24px -10px rgba(217,184,92,.7)}
+.webinarios-red .btn:hover{background:#e8c766;border-color:#e8c766;color:#0c1d2f}
+.webinarios-red .section-head h2::after{background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),#e8c766) left center/64px 4px no-repeat;width:80px;height:14px;border-radius:0}
+@media (max-width:900px){section.webinarios-red{background-position:right -200px center,0 0}}
