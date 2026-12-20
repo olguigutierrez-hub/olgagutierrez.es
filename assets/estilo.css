@@ -919,3 +919,10 @@ details.otras>ul{margin-top:20px}
 .case-foto{display:block;width:30px;height:30px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid #d9b85c;margin-bottom:4px;box-sizing:content-box}
 .mentor-cta .case-logo{height:48px;max-width:150px;margin-bottom:6px}
 .mentor-cta:hover .case-logo{filter:none;opacity:1}
+/* Opinión destacada: comillas doradas con nodos y logo de la EOI (20/12, pedido por Olga) */
+.testimonio-destacado .comillas{position:absolute;top:-46px;left:24px;width:170px;height:auto;pointer-events:none}
+.home .testimonios .testimonio-destacado{padding-top:70px;margin-top:58px}
+.testimonio-destacado figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.testimonio-destacado .logo-eoi{height:24px;width:auto;filter:grayscale(1);opacity:.85;padding-right:12px;border-right:1px solid rgba(92,69,15,.25)}
+@media (max-width:640px){.testimonio-destacado .comillas{width:120px;top:-32px;left:14px}.home .testimonios .testimonio-destacado{padding-top:54px;margin-top:44px}}
+@media (max-width:640px){.testimonio-destacado .logo-eoi{border-right:0;padding-right:0}}
