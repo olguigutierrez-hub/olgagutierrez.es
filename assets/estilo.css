@@ -932,3 +932,9 @@ details.otras>ul{margin-top:20px}
 .page-head.head-servicios .wrap{position:relative;z-index:1}
 .head-servicios h1::after{content:"";display:block;width:80px;height:14px;margin-top:14px;background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),var(--accent)) left center/64px 4px no-repeat}
 @media (max-width:900px){.page-head.head-servicios::before{width:100%;background:url(/assets/nodos-claro.svg) right -90px top -40px/260px auto no-repeat}}
+/* Mentoring: la misma red de nodos dorados que Servicios, sin tapar la foto (20/12, pedido por Olga) */
+.page-head.head-nodos::before{display:block;content:"";position:absolute;z-index:0;inset:0;border-radius:0;width:auto;height:auto;animation:none;pointer-events:none;
+  background:url(/assets/nodos-claro.svg) right 400px bottom -175px/400px auto no-repeat}
+.page-head.head-nodos .wrap{position:relative;z-index:1}
+.head-nodos h1::after{content:"";display:block;width:80px;height:14px;margin-top:14px;background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),var(--accent)) left center/64px 4px no-repeat}
+@media (max-width:900px){.page-head.head-nodos::before{background:url(/assets/nodos-claro.svg) right -90px top -40px/260px auto no-repeat}}
