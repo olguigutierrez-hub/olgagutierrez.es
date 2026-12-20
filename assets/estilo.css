@@ -938,3 +938,11 @@ details.otras>ul{margin-top:20px}
 .page-head.head-nodos .wrap{position:relative;z-index:1}
 .head-nodos h1::after{content:"";display:block;width:80px;height:14px;margin-top:14px;background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),var(--accent)) left center/64px 4px no-repeat}
 @media (max-width:900px){.page-head.head-nodos::before{background:url(/assets/nodos-claro.svg) right -90px top -40px/260px auto no-repeat}}
+/* Sobre mí: Trayectoria como red de nodos dorados, como la portada (20/12, pedido por Olga) */
+.tl-red::before{width:2px;left:11px;background:linear-gradient(180deg,transparent,var(--oro) 4%,var(--oro) 96%,transparent)}
+.tl-red::after{content:"";position:absolute;z-index:1;left:6px;top:0;width:12px;height:12px;border-radius:50%;background:#e8c766;box-shadow:0 0 0 5px rgba(232,199,102,.25),0 0 18px 4px rgba(232,199,102,.6);animation:nodo-baja 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes nodo-baja{from{top:0}to{top:calc(100% - 12px)}}
+.tl-red>li::before{left:4px;top:15px;width:16px;height:16px;border:0;background:#e8c766;box-shadow:0 0 0 5px rgba(232,199,102,.22),0 0 16px 3px rgba(232,199,102,.5);z-index:2}
+.tl-red>li::after{content:"";position:absolute;left:20px;top:22px;width:26px;height:2px;background:linear-gradient(90deg,var(--oro),rgba(184,137,42,.25))}
+.tl-red>li:has(.hito[open])::before{background:var(--accent);box-shadow:0 0 0 6px rgba(211,95,0,.18),0 0 18px 4px rgba(232,199,102,.6)}
+@media (prefers-reduced-motion:reduce){.tl-red::after{animation:none;display:none}}
