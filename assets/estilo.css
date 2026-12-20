@@ -854,3 +854,16 @@ details.otras>ul{margin-top:20px}
 .head-newsletter .head-ilus img{display:block;width:100%;height:auto}
 @media (max-width:900px){.head-newsletter .wrap{grid-template-columns:1fr;gap:8px}.head-newsletter .head-ilus{max-width:440px;margin:0 auto}}
 @media (max-width:600px){.head-newsletter .head-ilus{max-width:280px;margin:4px auto 0}}
+
+/* Newsletter: bloque al final de los posts y línea secundaria */
+.nl-cta{margin:44px 0 8px;padding:26px 28px;background:var(--oro-soft);border:1px solid var(--oro);border-radius:var(--radius);display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.nl-cta .eyebrow{margin:0 0 4px}
+.nl-cta h2{margin:0 0 6px;font-size:1.35rem}
+.nl-cta p{margin:0}
+@media (max-width:640px){.nl-cta{grid-template-columns:1fr;padding:22px}}
+.nl-linea{padding:22px 0 30px}
+.nl-linea p{margin:0;text-align:center;color:var(--ink-2)}
+.callout .nl-mini{font-size:.92rem;margin-top:10px}
+.callout .nl-mini a{color:#fff}
+.nl-cta .btn:not(.primary){background:transparent;color:var(--ocre);border:2px solid var(--ocre)}
+.nl-cta .btn:not(.primary):hover{background:var(--ocre);color:#fff}
