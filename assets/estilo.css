@@ -926,3 +926,9 @@ details.otras>ul{margin-top:20px}
 .testimonio-destacado .logo-eoi{height:24px;width:auto;filter:grayscale(1);opacity:.85;padding-right:12px;border-right:1px solid rgba(92,69,15,.25)}
 @media (max-width:640px){.testimonio-destacado .comillas{width:120px;top:-32px;left:14px}.home .testimonios .testimonio-destacado{padding-top:54px;margin-top:44px}}
 @media (max-width:640px){.testimonio-destacado .logo-eoi{border-right:0;padding-right:0}}
+/* Servicios: la red de nodos dorados de la cabecera de la portada (20/12, pedido por Olga) */
+.page-head.head-servicios::before{display:block;content:"";position:absolute;z-index:0;inset:0;left:auto;width:min(760px,62%);right:0;top:0;height:100%;border-radius:0;animation:none;pointer-events:none;
+  background:url(/assets/nodos-claro.svg) right -30px top -40px/440px auto no-repeat,url(/assets/nodos-claro.svg) left 40px bottom -150px/300px auto no-repeat}
+.page-head.head-servicios .wrap{position:relative;z-index:1}
+.head-servicios h1::after{content:"";display:block;width:80px;height:14px;margin-top:14px;background:radial-gradient(circle at calc(100% - 7px) 50%,#e8c766 0 4.5px,rgba(232,199,102,.35) 5px 7px,transparent 7.5px),linear-gradient(90deg,var(--oro),var(--accent)) left center/64px 4px no-repeat}
+@media (max-width:900px){.page-head.head-servicios::before{width:100%;background:url(/assets/nodos-claro.svg) right -90px top -40px/260px auto no-repeat}}
