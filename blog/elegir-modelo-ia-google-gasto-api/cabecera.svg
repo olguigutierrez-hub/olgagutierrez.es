@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 877" width="1100" height="877" role="img" aria-label="Ilustración: cuatro tareas unidas al modelo de Google que les conviene, con más monedas cuanto más cuesta. Traducir, Flash-Lite, una moneda; resumir un PDF, Helium, dos; hacer un informe, Neon, tres; revisar la seguridad, Carbon, cuatro">
+<circle cx="720" cy="430" r="400" fill="#e3f0f2" opacity=".7"/>
+<path d="M250 40h600a34 34 0 0 1 34 34v72a34 34 0 0 1-34 34H590l-40 38-40-38H250a34 34 0 0 1-34-34V74a34 34 0 0 1 34-34z" fill="#0f4c5c"/>
+<g transform="translate(274,82) scale(2.400)"><path d="M12 1c.6 5.6 4.4 9.4 11 11-6.6 1.6-10.4 5.4-11 11-.6-5.6-4.4-9.4-11-11C7.6 10.4 11.4 6.6 12 1z" fill="#ff9a4d"/></g>
+<text x="350" y="129" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="52" font-weight="800" fill="#fff" text-anchor="start">¿Qué modelo uso?</text>
+<rect x="24" y="254" width="500" height="112" rx="24" fill="#fff" stroke="#9db8c3" stroke-width="4"/>
+<circle cx="88" cy="310" r="40" fill="#e3f0f2" stroke="#13697e" stroke-width="4"/><g transform="translate(63.0,285.0) scale(2.08)" fill="none" stroke="#13697e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10M8 3v2M11 5c-1 4-4 7-7 8M5.5 8c1 2.500 3 4 5.500 5"/><path d="M12 21l4.500-10L21 21M13.700 17.500h5.600"/></g>
+<text x="146" y="324" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="39" font-weight="700" fill="#0f4c5c" text-anchor="start">Traducir</text>
+<path d="M530 310h74M588 295l17 15-17 15" fill="none" stroke="#b8892a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="254" width="454" height="112" rx="24" fill="#fffaf3" stroke="#0f4c5c" stroke-width="6"/>
+<text x="650" y="325" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="42" font-weight="800" fill="#0f4c5c" text-anchor="start">Flash-Lite</text>
+<circle cx="1032" cy="310" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="1032" y="322" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<rect x="24" y="402" width="500" height="112" rx="24" fill="#fff" stroke="#9db8c3" stroke-width="4"/>
+<circle cx="88" cy="458" r="40" fill="#e3f0f2" stroke="#13697e" stroke-width="4"/><g transform="translate(63.0,433.0) scale(2.08)" fill="none" stroke="#13697e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></g>
+<text x="146" y="472" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="39" font-weight="700" fill="#0f4c5c" text-anchor="start">Resumir un PDF</text>
+<path d="M530 458h74M588 443l17 15-17 15" fill="none" stroke="#b8892a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="402" width="454" height="112" rx="24" fill="#fffaf3" stroke="#0f4c5c" stroke-width="6"/>
+<text x="650" y="473" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="42" font-weight="800" fill="#0f4c5c" text-anchor="start">Helium</text>
+<circle cx="994" cy="458" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="994" y="470" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="1032" cy="458" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="1032" y="470" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<rect x="24" y="550" width="500" height="112" rx="24" fill="#fff" stroke="#9db8c3" stroke-width="4"/>
+<circle cx="88" cy="606" r="40" fill="#e3f0f2" stroke="#13697e" stroke-width="4"/><g transform="translate(63.0,581.0) scale(2.08)" fill="none" stroke="#13697e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-4M12 17V8M16 17v-6"/></g>
+<text x="146" y="620" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="39" font-weight="700" fill="#0f4c5c" text-anchor="start">Hacer un informe</text>
+<path d="M530 606h74M588 591l17 15-17 15" fill="none" stroke="#b8892a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="550" width="454" height="112" rx="24" fill="#fffaf3" stroke="#0f4c5c" stroke-width="6"/>
+<text x="650" y="621" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="42" font-weight="800" fill="#0f4c5c" text-anchor="start">Neon</text>
+<circle cx="956" cy="606" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="956" y="618" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="994" cy="606" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="994" y="618" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="1032" cy="606" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="1032" y="618" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<rect x="24" y="698" width="500" height="112" rx="24" fill="#fff" stroke="#9db8c3" stroke-width="4"/>
+<circle cx="88" cy="754" r="40" fill="#e3f0f2" stroke="#13697e" stroke-width="4"/><g transform="translate(63.0,729.0) scale(2.08)" fill="none" stroke="#13697e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></g>
+<text x="146" y="768" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="39" font-weight="700" fill="#0f4c5c" text-anchor="start">Revisar seguridad</text>
+<path d="M530 754h74M588 739l17 15-17 15" fill="none" stroke="#b8892a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="698" width="454" height="112" rx="24" fill="#fffaf3" stroke="#c05600" stroke-width="6"/>
+<text x="650" y="769" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="42" font-weight="800" fill="#c05600" text-anchor="start">Carbon</text>
+<circle cx="918" cy="754" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="918" y="766" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="956" cy="754" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="956" y="766" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="994" cy="754" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="994" y="766" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+<circle cx="1032" cy="754" r="27" fill="#f8efdc" stroke="#b8892a" stroke-width="5"/>
+<text x="1032" y="766" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="33" font-weight="800" fill="#b8892a" text-anchor="middle">$</text>
+</svg>
