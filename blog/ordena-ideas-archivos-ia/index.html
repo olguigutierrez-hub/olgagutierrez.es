@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://olgagutierrez.goatcounter.com; font-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; form-action 'self' mailto: https://*.sibforms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordena tus ideas, ordena tus archivos y luego empieza con la IA · Olga Gutiérrez González</title>
+<meta name="description" content="Antes de automatizar contenidos o instalar un entorno de agentes como Antigravity, ordena tus reglas y tus archivos. Caso práctico real: borradores consistentes por unos $0.0006 y menos consumo de tokens gracias al kilómetro cero del dato.">
+<meta name="author" content="Olga Gutiérrez González">
+<link rel="canonical" href="https://olgagutierrez.es/blog/ordena-ideas-archivos-ia/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ordena tus ideas, ordena tus archivos y luego empieza con la IA">
+<meta property="og:description" content="Antes de automatizar contenidos o instalar un entorno de agentes como Antigravity, ordena tus reglas y tus archivos. Caso práctico real: borradores consistentes por unos $0.0006 y menos consumo de tokens gracias al kilómetro cero del dato.">
+<meta property="og:url" content="https://olgagutierrez.es/blog/ordena-ideas-archivos-ia/">
+<meta property="og:image" content="https://olgagutierrez.es/blog/ordena-ideas-archivos-ia/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=20261220i">
+
+<style>
+.post-meta{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+.post .prose{margin:0 auto}
+.post .prose p,.post .prose li{max-width:68ch}
+.post code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);padding:2px 6px;border-radius:6px;color:var(--brand)}
+.destacado{font-size:1.12rem;font-weight:700;color:var(--ink);background:var(--oro-soft);border-left:4px solid var(--oro);border-radius:10px;padding:16px 20px;margin:24px 0}
+.checklist-box{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--oro);border-radius:var(--radius);padding:22px 24px;margin:24px 0}
+.checklist-box ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.checklist-box li{position:relative;padding-left:28px}
+.checklist-box li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--oro-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c450f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+</style>
+<meta property="article:published_time" content="2027-01-04">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ordena tus ideas, ordena tus archivos y luego empieza con la IA","description":"Antes de automatizar contenidos o instalar un entorno de agentes como Antigravity, ordena tus reglas y tus archivos. Caso práctico real: borradores consistentes por unos $0.0006 y menos consumo de tokens gracias al kilómetro cero del dato.","datePublished":"2027-01-04","author":{"@type":"Person","name":"Olga Gutiérrez González","url":"https://olgagutierrez.es/sobre-mi/"},"image":"https://olgagutierrez.es/blog/ordena-ideas-archivos-ia/portada.jpg","mainEntityOfPage":"https://olgagutierrez.es/blog/ordena-ideas-archivos-ia/"}</script>
+<link rel="alternate" type="application/rss+xml" title="Blog de Olga Gutiérrez González" href="/blog/feed.xml">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Olga Gutiérrez González, inicio">
+      <img class="logo-mark" src="/assets/olga-avatar.webp?v=2" width="38" height="38" alt="">
+      <span class="logo-txt">Olga Gutiérrez González<small>Transformación digital · Datos · IA</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="nav" id="menu" aria-label="Principal"><ul><li class="grp"><details><summary>Qué hago</summary><ul><li><a href="/servicios/">Servicios</a></li><li><a href="/mentoring/">Mentoring</a></li></ul></details></li><li class="grp"><details><summary>Sobre mí</summary><ul><li><a href="/sobre-mi/">Trayectoria</a></li><li><a href="/charlas/">Charlas y divulgación</a></li><li><a href="/prensa/">Prensa</a></li></ul></details></li><li class="grp active"><details><summary>Recursos</summary><ul><li><a href="/herramientas/">Caja de herramientas</a></li><li><a href="/jornada-odp/">Material jornada ODP</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></details></li><li><a class="cta" href="/contacto/">Contacto</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido">
+<article class="post">
+<section class="page-head head-newsletter head-ilustrada">
+  <div class="wrap">
+    <div class="head-texto">
+      <p class="eyebrow"><a href="/blog/" style="color:inherit;text-decoration:none">Blog:</a></p>
+      <h1>Ordena tus ideas, ordena tus archivos y luego empieza con la IA</h1>
+      <p class="lead">Automatizar sobre el desorden solo sirve para generar caos más rápido. Dos pasos previos de kilómetro cero del dato para que cualquier IA —o un agente— trabaje mejor y cueste menos.</p>
+      <p class="post-meta">Olga Gutiérrez González · <time datetime="2027-01-04">4 de enero de 2027</time> · 4 min de lectura</p>
+    </div>
+    <figure class="head-ilus">
+      <img src="/blog/ordena-ideas-archivos-ia/cabecera.svg" width="1100" height="877" fetchpriority="high" alt="Ilustración: una secuencia en tres pasos —una hoja de reglas ordenadas, una carpeta etiquetada AAAA-MM-DD y un destello de inteligencia artificial— conectada a una red de nodos dorados con iconos de bombilla, carpeta y destello">
+    </figure>
+  </div>
+</section>
+<section style="padding-top:36px">
+  <div class="wrap"><div class="prose">
+<p>La tentación cuando aparece una herramienta nueva de inteligencia artificial es conectar todo cuanto antes. Pero en el día a día de cualquier proyecto o empresa ocurre lo mismo que en una oficina física: <strong>automatizar sobre el desorden solo sirve para generar caos más rápido.</strong></p>
+<p>Antes de escribir un solo <em>prompt</em>, instalar un entorno de agentes o montar un flujo automático, hay dos pasos que casi nadie quiere hacer porque no brillan tanto en redes, pero son los que marcan la diferencia. En mi manera de entender los datos y la tecnología, esto es puro <strong>kilómetro cero del dato</strong>: cuidar el origen, el contexto y la gobernanza antes de poner la máquina a correr.</p>
+
+<h2>El error habitual: esperar que la IA compense la falta de orden.</h2>
+<p>Si hoy no sabes dónde guardas tus guías de estilo, cuál es la versión vigente de una propuesta o en qué carpeta viven tus entregables finales, un script o un asistente no va a poner orden por ti. Lo único que hará será leer documentos obsoletos, mezclar criterios y generar más ruido que tendrás que corregir después.</p>
+
+<h2>Paso 1: ordenar las ideas (y escribirlas).</h2>
+<p>Si las reglas de tu negocio solo están en tu cabeza, la IA va a rellenar los huecos inventando. Tener un <strong>documento vivo</strong> con tu tono, tus criterios y tus límites —una única fuente de verdad— cambia por completo la calidad del resultado desde el primer intento.</p>
+<p>En nuestra propia práctica editorial, antes de automatizar nada reunimos las reglas reales de marca en un único archivo legible. En él constan el tono cercano, el lenguaje inclusivo natural, las estructuras habituales y los límites técnicos. Así evitas repetir instrucciones eternas en cada chat y reduces el riesgo de que el modelo invente modismos que no te representan.</p>
+
+<h2>Paso 2: ordenar los archivos (arquitectura predecible).</h2>
+<p>Una estructura de carpetas clara y una nomenclatura coherente —por ejemplo, <code>AAAA-MM-DD Tema</code>— no es una manía de organización: es la infraestructura básica que permite que tanto las personas de tu equipo como cualquier automatización encuentren el contexto correcto y guarden cada entregable en su sitio sin romperse.</p>
+<p>Cuando todos los archivos siguen un patrón predecible en Google Drive o en tu repositorio:</p>
+<ul>
+<li>Cualquier persona localiza en segundos la versión vigente.</li>
+<li>Una automatización sabe exactamente dónde leer las reglas y dónde dejar el borrador sin sobrescribir trabajo bueno.</li>
+<li>Reduces fricción si mañana cambias de herramienta o delegas una tarea.</li>
+</ul>
+
+<h2>Paso 3: ahora sí, empezar con la IA (y con criterio).</h2>
+<p>Cuando la base está ordenada, la tecnología se vuelve sorprendentemente sencilla y barata. No necesitas el modelo más caro para todo: puedes reservar el esfuerzo computacional (y el presupuesto) para lo que realmente requiere análisis, y resolver lo rutinario en milisegundos y por menos de una décima de céntimo.</p>
+<p class="destacado">En un caso práctico real reciente, antes de automatizar la creación de contenidos con IA, primero ordenamos las reglas de marca en un único documento vivo y estandarizamos la estructura de carpetas en Drive (<code>AAAA-MM-DD Tema</code>). Gracias a eso, un <strong>enrutamiento sencillo con un modelo ligero</strong> nos permitió generar borradores consistentes por unos <strong>$0.0006 cada uno</strong>, manteniendo la revisión humana exactamente donde aporta valor: en el criterio final.</p>
+
+<h2>Paso 4: y si das el salto a agentes como Antigravity, se nota el doble.</h2>
+<p>Un agente no es solo un chat al que le haces una pregunta: entra en tus carpetas, lee tus instrucciones, modifica archivos y ejecuta pasos.</p>
+<p>Cuando llega a un proyecto ordenado, entiende el contexto a la primera, reduce errores de rutas, separa con seguridad lo que es código, datos o claves y gasta muchos menos tokens en averiguar cuál es la versión buena. Es la diferencia entre pasarte la tarde corrigiendo al agente o tener a un colaborador entrando en una oficina donde todo está etiquetado en su sitio.</p>
+
+<h2>Checklist rápido: antes de automatizar nada.</h2>
+<div class="checklist-box">
+<p style="margin:0">Si estás valorando conectar una herramienta de IA o un agente a tus proyectos, repasa estos cinco puntos:</p>
+<ul>
+<li><strong>Una única fuente de verdad:</strong> ¿Tienes escritas tus reglas de tono, criterios de calidad y límites en un solo documento actualizado?</li>
+<li><strong>Versión vigente clara:</strong> ¿Sabría cualquier persona del equipo distinguir en 10 segundos cuál es el archivo bueno?</li>
+<li><strong>Carpetas y nombres coherentes:</strong> ¿Usas un estándar sencillo y constante (como <code>AAAA-MM-DD Tema</code>) en lugar de versiones improvisadas?</li>
+<li><strong>Separación de espacios:</strong> ¿Tienes claramente separado lo que es código, documentación, datos sensibles y claves antes de dar acceso a un agente?</li>
+<li><strong>Criterio de coste y revisión:</strong> ¿Sabes qué tareas puede resolver un modelo ligero y en qué punto entra la revisión humana?</li>
+</ul>
+</div>
+
+<h2>Tu próximo paso esta semana.</h2>
+<p>La IA no sustituye al criterio ni al orden; lo amplifica. Si hoy no sabes qué archivo es la versión buena de un documento, el problema no se resuelve con otro algoritmo ni con otro agente. Empieza por una sola carpeta, define tus reglas en una página y, a partir de ahí, automatiza.</p>
+<p><a class="btn primary" href="/contacto/">Cuéntame tu caso</a></p>
+
+<h2>Lecturas relacionadas.</h2>
+<ul>
+<li><a href="/blog/kilometro-cero-dato/">El kilómetro cero</a></li>
+<li><a href="/blog/barra-libre-inteligencia-artificial/">La «barra libre» de inteligencia artificial: escalar valor exige gobernar el kilómetro cero</a></li>
+<li><a href="/blog/elegir-modelo-ia-google-gasto-api/">Qué modelo de IA de Google elegir (y cómo enrutar el gasto en la API)</a></li>
+</ul>
+
+<aside class="nl-cta">
+  <div>
+    <p class="eyebrow">Newsletter:</p>
+    <h2>Recibe el próximo en tu correo.</h2>
+    <p>Una vez al mes, como mucho: ideas prácticas sobre datos, transformación digital e IA para pymes, con ejemplos reales. Sin spam y te das de baja con un clic.</p>
+  </div>
+  <a class="btn" href="/newsletter/">Suscribirme</a>
+</aside>
+</div></div>
+</section>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Olga Gutiérrez González</h2>
+        <p>Consultora en transformación digital, gestión de proyectos (PMO) y gobernanza del dato para pymes e instituciones. Gijón, Asturias.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/34985330480?text=Hola%20Olga%2C%20te%20escribo%20desde%20tu%20web" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 1.8.8-.3 1.6c-3.8.3-7.7-3.6-7.4-7.4l1.6-.3.8 1.8z"/></svg> WhatsApp</a></li>
+          <li><a href="mailto:yo@olgagutierrez.es"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> yo@olgagutierrez.es</a></li>
+          <li><a href="https://www.linkedin.com/in/olgagutierrez/" rel="me noopener" target="_blank"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg> LinkedIn</a></li>
+          <li><a href="tel:+34686153411"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 686 15 34 11</a></li>
+          <li><a href="/contacto/#dolor">¿Cuál es tu mayor dolor de cabeza?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Web</h2>
+        <ul>
+          <li><a href="/herramientas/">Caja de herramientas</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/aviso-legal/">Aviso legal</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Olga Gutiérrez González</span>
+      <span>Web sin cookies ni rastreadores.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/web.js?v=20261209e" defer></script>
+<script src="/assets/visitas.js" defer></script>
+</body>
+</html>
