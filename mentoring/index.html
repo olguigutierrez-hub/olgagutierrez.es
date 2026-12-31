@@ -22,6 +22,27 @@
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/estilo.css?v=20261220i">
 
+<style>
+.mvc{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.mvc th,.mvc td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
+.mvc tbody tr:last-child>*{border-bottom:0}
+.mvc thead th{color:var(--brand);font-size:1.1rem;border-bottom:3px solid var(--oro)}
+.mvc tbody th{width:20%;color:var(--ocre)}
+.mvc tbody td{width:40%}
+.mvc thead td{width:20%;border-bottom:3px solid var(--oro)}
+.mvc tbody td:nth-child(2){background:var(--oro-soft)}
+.mvc-cierre{margin-top:28px;align-items:start}
+.mvc-cierre h3{margin-top:0;color:var(--ocre)}
+@media (max-width:700px){
+.mvc,.mvc tbody,.mvc tr,.mvc tbody th,.mvc tbody td{display:block;width:auto}
+.mvc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mvc tbody th{border-bottom:0;padding-bottom:8px}
+.mvc td{border-bottom:0;padding:10px 18px 14px}
+.mvc tr{border-bottom:1px solid var(--line)}
+.mvc tr:last-child{border-bottom:0}
+.mvc td::before{content:attr(data-t);display:block;font-weight:700;color:var(--brand)}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -73,6 +94,37 @@
       <figure class="gmw-foto"><img src="/assets/gmw-coruna-2018.webp" width="1200" height="422" loading="lazy" alt="Grupo de participantes del Global Mentoring Walk en A Coruña, 2018"><figcaption>Global Mentoring Walk · A Coruña, 2018</figcaption></figure>
     </div>
     <div class="btns"><a class="btn primary" href="/contacto/">Quiero una mentoría</a></div>
+  </div>
+</section>
+
+<section id="mentoring-coaching">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Para elegir bien:</p>
+      <h2>Mentoring y coaching: en qué se diferencian.</h2>
+      <p>Se confunden a menudo, y es normal: en los dos hay confianza, escucha y buenas preguntas. Cambia lo que aporta quien te acompaña.</p>
+    </div>
+    <table class="mvc" role="table" aria-label="Diferencias entre mentoring y coaching">
+<thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Mentoring</th><th scope="col" role="columnheader">Coaching</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Para qué sirve</th><td role="cell" data-t="Mentoring">Para crecer en tu profesión o en tu negocio apoyándote en la experiencia de otra persona.</td><td role="cell" data-t="Coaching">Para lograr un objetivo concreto o superar un bloqueo.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Quién te acompaña</th><td role="cell" data-t="Mentoring">Alguien que ha recorrido antes que tú un camino parecido.</td><td role="cell" data-t="Coaching">Alguien con formación en coaching, que no tiene por qué conocer tu sector.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Cómo trabaja</th><td role="cell" data-t="Mentoring">Pregunta y escucha. También opina con claridad, cuenta sus aciertos y sus errores y comparte contactos.</td><td role="cell" data-t="Coaching">Pregunta, escucha y te devuelve lo que observa. No aconseja: las respuestas las encuentras tú.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Cuánto dura</th><td role="cell" data-t="Mentoring">Suele durar meses y se adapta a lo que vas necesitando.</td><td role="cell" data-t="Coaching">Suele ser más breve, con sesiones y metas fijadas desde el principio.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Qué te llevas</th><td role="cell" data-t="Mentoring">Perspectiva y criterio para decidir mejor.</td><td role="cell" data-t="Coaching">Claridad, confianza en tus recursos y un plan de acción.</td></tr>
+</tbody>
+    </table>
+    <div class="grid g2 mvc-cierre">
+      <div class="card">
+        <h3>¿Cuál necesitas?</h3>
+        <p>Si te falta experiencia en el terreno que pisas, busca mentoring. Si sabes del tema pero no consigues avanzar, el coaching puede ayudarte más.</p>
+      </div>
+      <div class="card calido">
+        <h3>Yo hago mentoring.</h3>
+        <p>En 1993, mientras hacía 3.º de BUP, dediqué 400 horas a aprender informática: WordPerfect, hojas de cálculo con Lotus 1-2-3 y bases de datos con dBase. Después vino Empresariales, y nunca dejé de estar al día en tecnología. No es que adivine el futuro: es que me pongo a andar pronto.</p>
+        <p>Por eso, cuando te acompaño, muchas veces ya he pasado por ahí. Te pregunto mucho, te digo lo que veo y te cuento lo que me ha funcionado y lo que no. La decisión siempre es tuya.</p>
+      </div>
+    </div>
   </div>
 </section>
 
