@@ -718,3 +718,13 @@
 .mvc tr:last-child{border-bottom:0}
 .mvc td::before{content:attr(data-t);display:block;font-weight:700;color:var(--brand)}
 }
+
+/* Recorrido en dos columnas y acreditaciones debajo, a todo el ancho */
+@media(min-width:900px){
+.m-recorrido .timeline{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:1fr;column-gap:40px}
+.m-recorrido .timeline::before{display:none}
+.m-recorrido .timeline>li::before{z-index:1}
+.m-recorrido .timeline>li:not(:nth-child(4n))::after{content:"";position:absolute;left:11px;top:6px;bottom:-6px;width:2px;background:var(--line)}
+.m-recorrido .sellos{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+}
+.m-recorrido .acred{margin-top:16px}
