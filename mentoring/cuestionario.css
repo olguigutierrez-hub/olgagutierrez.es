@@ -728,3 +728,8 @@
 .m-recorrido .sellos{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 }
 .m-recorrido .acred{margin-top:16px}
+
+/* Reserva en Cal.com */
+.m-fmt-cta .m-reserva-nota{max-width:60ch;margin:0 auto 14px;font-size:.95rem}
+.orient-reserva{margin-top:18px;padding:16px 18px;background:var(--oro-soft);border:1px solid #ecdcb6;border-radius:var(--radius)}
+.orient-reserva p{margin:0 0 12px}

@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/estilo.css?v=20261220i">
 
-<link rel="stylesheet" href="/mentoring/cuestionario.css?v=6">
+<link rel="stylesheet" href="/mentoring/cuestionario.css?v=7">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -151,15 +151,17 @@
       </div>
       <div class="m-tarifa-nota">
         <h3>Tarifa transparente antes de reservar.</h3>
-        <p>La tarifa se confirma siempre por correo o WhatsApp antes de reservar hueco, una vez visto tu caso y el formato que mejor encaja.</p>
+        <p>La tarifa se confirma siempre por correo o WhatsApp antes de cerrar la reserva, una vez visto tu caso y el formato que mejor encaja.</p>
       </div>
     </div>
     <div class="m-fmt-cta">
       <p class="m-fmt-cta-tit">¿Ya sabes qué formato te encaja?</p>
       <div class="btns">
-        <a class="btn primary" href="mailto:yo@olgagutierrez.es?subject=Consulta%20de%20mentoring">Pedir hueco por correo</a>
+        <a class="btn primary" href="https://cal.com/olgagutierrez/mentoria-consultoria" target="_blank" rel="noopener noreferrer">Elegir día y hora</a>
+        <a class="btn orient-outline" href="mailto:yo@olgagutierrez.es?subject=Consulta%20de%20mentoring">Escribir un correo</a>
         <a class="btn orient-outline" href="https://wa.me/34985330480?text=Hola%20Olga%2C%20te%20escribo%20desde%20tu%20p%C3%A1gina%20de%20mentoring%20para%20valorar%20una%20sesi%C3%B3n." target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 1.8.8-.3 1.6c-3.8.3-7.7-3.6-7.4-7.4l1.6-.3.8 1.8z"/></svg> Escribir por WhatsApp</a>
       </div>
+      <p class="m-reserva-nota">Sesiones de 2 horas, martes y jueves por la tarde. Tu hueco queda pendiente hasta que veo tu caso y te confirmo la tarifa. La reserva se hace en Cal.com (<a href="/privacidad/">privacidad</a>).</p>
       <p>¿Aún no lo tienes claro? <a href="#orientador">Sigue leyendo</a>: con cinco preguntas rápidas te digo por dónde empezar.</p>
     </div>
   </div>
@@ -203,7 +205,7 @@
           <button type="button" id="orient-back" class="orient-back" disabled>← Anterior</button>
           <button type="button" id="orient-calc" class="btn primary" hidden>Ver recomendación</button>
         </div>
-        <p id="orient-privacy" class="orient-privacy">El cálculo ocurre solo en tu navegador: tus respuestas no se guardan ni se envían a ningún sitio hasta que tú decidas escribirme.</p>
+        <p id="orient-privacy" class="orient-privacy">El cálculo ocurre solo en tu navegador: tus respuestas no se guardan ni se envían a ningún sitio hasta que tú decidas escribirme o reservar.</p>
 
         <div id="orient-result" aria-live="polite" hidden>
           <span id="orient-res-badge" class="orient-res-badge"></span>
@@ -236,12 +238,17 @@
             <a id="orient-wa" class="btn orient-outline" href="https://wa.me/34985330480" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 1.8.8-.3 1.6c-3.8.3-7.7-3.6-7.4-7.4l1.6-.3.8 1.8z"/></svg> Enviar por WhatsApp</a>
           </div>
 
+          <div id="orient-reserva" class="orient-reserva" hidden>
+            <p><b>¿Prefieres elegir ya día y hora?</b> Al pulsar se copia tu resumen: pégalo en las notas de la reserva. Se abre Cal.com en otra pestaña.</p>
+            <a id="orient-cal" class="btn orient-outline" href="https://cal.com/olgagutierrez/mentoria-consultoria" target="_blank" rel="noopener noreferrer">Copiar resumen y elegir hueco</a>
+          </div>
+
           <div class="orient-links">
             <button type="button" id="orient-copy" class="orient-link-btn">Copiar resumen</button>
             <button type="button" id="orient-restart" class="orient-link-btn">Volver a hacer el cuestionario</button>
             <span id="orient-copy-status" class="orient-copy-status" role="status" aria-live="polite"></span>
           </div>
-          <p class="orient-privacy">El cálculo ocurre solo en tu navegador: tus respuestas no se guardan ni se envían a ningún sitio hasta que tú decidas escribirme.</p>
+          <p class="orient-privacy">El cálculo ocurre solo en tu navegador: tus respuestas no se guardan ni se envían a ningún sitio hasta que tú decidas escribirme o reservar.</p>
         </div>
       </div>
 
@@ -343,7 +350,7 @@
       <details>
         <summary>¿Cómo se fija la tarifa y cómo se reserva?</summary>
         <div class="m-faq-body">
-          <p>Me envías tu resumen por correo o WhatsApp, reviso que el formato encaje con lo que necesitas y te confirmo la tarifa exacta y los huecos disponibles antes de formalizar la reserva.</p>
+          <p>Eliges día y hora en el calendario, o me escribes por correo o WhatsApp. Reviso que el formato encaje con lo que necesitas y te confirmo la tarifa exacta. Hasta entonces tu hueco queda pendiente y no te compromete a nada.</p>
         </div>
       </details>
     </div>
@@ -431,6 +438,6 @@
 </footer>
 <script src="/assets/web.js?v=20261209e" defer></script>
 <script src="/assets/visitas.js" defer></script>
-<script src="/mentoring/cuestionario.js?v=1" defer></script>
+<script src="/mentoring/cuestionario.js?v=2" defer></script>
 </body>
 </html>

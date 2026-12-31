@@ -236,6 +236,8 @@
     var mailtoLink = document.getElementById("orient-mailto");
     var waLink = document.getElementById("orient-wa");
     var copyBtn = document.getElementById("orient-copy");
+    var reservaBox = document.getElementById("orient-reserva");
+    var calLink = document.getElementById("orient-cal");
     var copyStatus = document.getElementById("orient-copy-status");
     var restartBtn = document.getElementById("orient-restart");
 
@@ -389,6 +391,8 @@
 
       summaryArea.value = buildSummaryText(result, state.answers, state.note);
       mailtoLink.textContent = cfg.ctaLabel;
+      // El calendario solo ofrece sesiones de 2 h: se muestra solo en el resultado A
+      reservaBox.hidden = result.code !== "A";
       copyStatus.textContent = "";
       updateLinksFromSummary();
 
@@ -428,7 +432,7 @@
 
     summaryArea.addEventListener("input", updateLinksFromSummary);
 
-    copyBtn.addEventListener("click", function () {
+    function copySummary() {
       var text = summaryArea.value;
       function done() {
         copyStatus.textContent = "Resumen copiado al portapapeles.";
@@ -444,7 +448,11 @@
         document.execCommand("copy");
         done();
       }
-    });
+    }
+
+    copyBtn.addEventListener("click", copySummary);
+    // El resumen nunca viaja en la URL: se copia y la persona decide si lo pega
+    calLink.addEventListener("click", copySummary);
 
     restartBtn.addEventListener("click", function () {
       state.step = 0;
