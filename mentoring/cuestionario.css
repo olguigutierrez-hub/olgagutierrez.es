@@ -702,7 +702,12 @@
 .mvc tbody td{width:40%}
 .mvc thead td{width:20%;border-bottom:3px solid var(--oro)}
 .mvc tbody td:nth-child(2){background:var(--oro-soft)}
-.mvc-cierre{margin-top:28px;align-items:start}
+.mvc-cierre{margin-top:28px}
+@media(min-width:760px){
+.mvc-cierre{grid-template-columns:1fr}
+.mvc-cierre .calido{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.mvc-cierre .calido h3{grid-column:1/-1}
+}
 .mvc-cierre h3{margin-top:0;color:var(--ocre)}
 @media (max-width:700px){
 .mvc,.mvc tbody,.mvc tr,.mvc tbody th,.mvc tbody td{display:block;width:auto}
