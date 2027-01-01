@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://olgagutierrez.goatcounter.com; font-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; form-action 'self' mailto: https://*.sibforms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla «Herramientas, propietario y accesos» · Olga Gutiérrez González</title>
+<meta name="description" content="Plantilla gratuita en Excel para saber qué herramientas usa tu empresa, de quién es cada cuenta y quién tiene acceso. Te dice qué resolver primero.">
+<meta name="author" content="Olga Gutiérrez González">
+<link rel="canonical" href="https://olgagutierrez.es/herramientas/plantilla-accesos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Plantilla «Herramientas, propietario y accesos» · Olga Gutiérrez González">
+<meta property="og:description" content="Plantilla gratuita en Excel para saber qué herramientas usa tu empresa, de quién es cada cuenta y quién tiene acceso. Te dice qué resolver primero.">
+<meta property="og:url" content="https://olgagutierrez.es/herramientas/plantilla-accesos/">
+<meta property="og:image" content="https://olgagutierrez.es/assets/olga-gutierrez-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=20261220i">
+
+<style>
+.pa-volver{margin:0 0 14px;font-size:.95rem}
+.pa-hoja{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--oro);border-radius:var(--radius);overflow-x:auto}
+.pa-hoja table{width:100%;min-width:660px;border-collapse:collapse;font-size:.95rem;line-height:1.35}
+.pa-hoja caption{text-align:left;padding:14px 16px;color:var(--ocre);font-weight:600}
+.pa-hoja th,.pa-hoja td{text-align:left;padding:12px 16px;border-top:1px solid var(--line)}
+.pa-hoja thead th{background:var(--brand);color:#fff}
+.pa-hoja thead th:last-child{background:var(--ocre)}
+.pa-hoja tbody th{font-weight:600}
+.pa-e{display:inline-block;padding:3px 10px;border-radius:8px;font-weight:600;font-size:.88rem;background:#fff3cd;color:#7a4b00}
+.pa-e.ok{background:#e2efd9;color:#3b6b1f}
+.pa-e.no{background:#fbe3e1;color:#a12622}
+.pa-nota{margin:14px 0 0;color:var(--muted);font-size:.93rem}
+@media (max-width:640px){
+.pa-hoja table{min-width:0;display:block}
+.pa-hoja caption,.pa-hoja tbody{display:block}
+.pa-hoja thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pa-hoja tr{display:grid;gap:6px;padding:14px 16px;border-top:1px solid var(--line)}
+.pa-hoja tbody th,.pa-hoja td{padding:0;border:0}
+.pa-hoja td[data-t]::before{content:attr(data-t) ": ";color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Olga Gutiérrez González, inicio">
+      <img class="logo-mark" src="/assets/olga-avatar.webp?v=2" width="38" height="38" alt="">
+      <span class="logo-txt">Olga Gutiérrez González<small>Transformación digital · Datos · IA</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="nav" id="menu" aria-label="Principal"><ul><li class="grp"><details><summary>Qué hago</summary><ul><li><a href="/servicios/">Servicios</a></li><li><a href="/mentoring/">Mentoring</a></li></ul></details></li><li class="grp"><details><summary>Sobre mí</summary><ul><li><a href="/sobre-mi/">Trayectoria</a></li><li><a href="/charlas/">Charlas y divulgación</a></li><li><a href="/prensa/">Prensa</a></li></ul></details></li><li class="grp active"><details><summary>Recursos</summary><ul><li><a href="/herramientas/">Caja de herramientas</a></li><li><a href="/jornada-odp/">Material jornada ODP</a></li><li><a href="/blog/">Blog</a></li><li><a href="/newsletter/">Newsletter</a></li></ul></details></li><li><a class="cta" href="/contacto/">Contacto</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="pa-volver"><a href="/herramientas/">← Caja de herramientas</a></p>
+    <p class="eyebrow">Plantilla gratuita:</p>
+    <h1>Herramientas, propietario y accesos</h1>
+    <p class="lead">Una hoja de cálculo para saber qué herramientas usa tu empresa, de quién es cada cuenta y quién tiene acceso. Y qué resolver primero.</p>
+    <div class="btns"><a class="btn primary" href="/herramientas/plantilla-accesos/plantilla-herramientas-propietario-accesos.xlsx" download>Descargar plantilla (XLSX)</a><a class="btn" href="/herramientas/plantilla-accesos/ejemplo-herramientas-propietario-accesos.xlsx" download>Descargar ejemplo relleno (XLSX)</a></div>
+    <p class="pa-nota">Sin registro. Está hecha para Excel; también puedes subirla a Google Drive y abrirla con Hojas de cálculo.</p>
+  </div>
+</section>
+<section style="padding-top:32px">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Así se ve:</p>
+      <h2>Cada cuenta, con su primer paso.</h2>
+    </div>
+    <div class="pa-hoja" tabindex="0" role="region" aria-label="Muestra de la plantilla">
+      <table>
+        <caption>Un taller inventado, resumido. La plantilla tiene más columnas.</caption>
+        <thead><tr><th scope="col">Herramienta</th><th scope="col">De quién es la cuenta</th><th scope="col">Accesos</th><th scope="col">Primer paso</th></tr></thead>
+        <tbody><tr><th scope="row">Dominio de la web</th><td data-t="De quién es">Un proveedor</td><td data-t="Accesos">1</td><td><span class="pa-e">Pasa la cuenta a nombre de la empresa</span></td></tr><tr><th scope="row">Google Analytics</th><td data-t="De quién es">No lo sé</td><td data-t="Accesos">0</td><td><span class="pa-e">Averigua de quién es la cuenta</span></td></tr><tr><th scope="row">Correo de la empresa</th><td data-t="De quién es">La empresa</td><td data-t="Accesos">2</td><td><span class="pa-e">Activa la verificación en dos pasos</span></td></tr><tr><th scope="row">Programa de facturación</th><td data-t="De quién es">La empresa</td><td data-t="Accesos">2</td><td><span class="pa-e ok">En orden</span></td></tr></tbody>
+      </table>
+    </div>
+    <p class="pa-nota">La columna «Primer paso» se calcula sola. Cuando resuelves algo, te propone lo siguiente.</p>
+  </div>
+</section>
+<section class="proceso">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cómo se usa:</p>
+      <h2>Empieza por las cuentas que recuerdes.</h2>
+    </div>
+    <ol class="pasos">
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="num">1</span><h3>Apunta.</h3><p>Una fila por cuenta: dominio, correo, redes, facturación, IA.</p></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3"/></svg></span><span class="num">2</span><h3>Busca al propietario.</h3><p>La empresa, una persona del equipo, un proveedor o «No lo sé».</p></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/></svg></span><span class="num">3</span><h3>Revisa quién entra.</h3><p>Una fila por persona, con su permiso.</p></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span class="num">4</span><h3>Da el primer paso.</h3><p>La hoja te dice qué resolver antes en cada cuenta.</p></li>
+    </ol>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Ten en cuenta:</p>
+      <h2>Esta hoja también hay que protegerla.</h2>
+    </div>
+    <div class="grid g3">
+      <article class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Sin contraseñas.</h3><p>Apunta dónde están, nunca cuáles son. Su sitio es un gestor de contraseñas.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Con acceso limitado.</h3><p>Contiene nombres y correos de personas. Compártela solo con quien la necesite.</p></article>
+      <article class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Al día.</h3><p>Revísala cada seis meses y siempre que alguien se vaya o cambies de proveedor.</p></article>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <h2>¿Has usado la plantilla?</h2>
+        <p>Cuéntame en un minuto qué tal te ha ido y si has podido usarla sin ayuda. No te pido tu nombre ni tu correo.</p>
+      </div>
+      <div class="btns" style="margin-top:0"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf3S0QG9PsYM0F4QWjuUrgZEn7GxdJ2vMFLFwpGRWz_A3iK_A/viewform" target="_blank" rel="noopener">Dar mi opinión</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Olga Gutiérrez González</h2>
+        <p>Consultora en transformación digital, gestión de proyectos (PMO) y gobernanza del dato para pymes e instituciones. Gijón, Asturias.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/34985330480?text=Hola%20Olga%2C%20te%20escribo%20desde%20tu%20web" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 1.8.8-.3 1.6c-3.8.3-7.7-3.6-7.4-7.4l1.6-.3.8 1.8z"/></svg> WhatsApp</a></li>
+          <li><a href="mailto:yo@olgagutierrez.es"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> yo@olgagutierrez.es</a></li>
+          <li><a href="https://www.linkedin.com/in/olgagutierrez/" rel="me noopener" target="_blank"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg> LinkedIn</a></li>
+          <li><a href="tel:+34686153411"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 686 15 34 11</a></li>
+          <li><a href="/contacto/#dolor">¿Cuál es tu mayor dolor de cabeza?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Web</h2>
+        <ul>
+          <li><a href="/herramientas/">Caja de herramientas</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/aviso-legal/">Aviso legal</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Olga Gutiérrez González</span>
+      <span>Web sin cookies ni rastreadores.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/web.js?v=20261209e" defer></script>
+<script src="/assets/visitas.js" defer></script>
+</body>
+</html>
